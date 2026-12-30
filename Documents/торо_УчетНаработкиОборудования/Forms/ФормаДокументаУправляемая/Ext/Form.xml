@@ -1,0 +1,431 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаШапка" id="43">
+			<Group>Horizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаШапкаРасширеннаяПодсказка" id="63"/>
+			<ChildItems>
+				<UsualGroup name="ГруппаЛеваяШапка" id="44">
+					<Group>Vertical</Group>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаЛеваяШапкаРасширеннаяПодсказка" id="64"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаНомерДата" id="42">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа номер дата</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа номер дата</v8:content>
+								</v8:item>
+							</ToolTip>
+							<HorizontalStretch>false</HorizontalStretch>
+							<Group>Horizontal</Group>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаНомерДатаРасширеннаяПодсказка" id="65"/>
+							<ChildItems>
+								<InputField name="Номер" id="1">
+									<DataPath>Объект.Number</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+									<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="66"/>
+								</InputField>
+								<InputField name="Дата" id="3">
+									<DataPath>Объект.Date</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>от</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ДатаКонтекстноеМеню" id="4"/>
+									<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="67"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<InputField name="Организация" id="11">
+							<DataPath>Объект.Организация</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ОрганизацияКонтекстноеМеню" id="12"/>
+							<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="68"/>
+						</InputField>
+						<InputField name="Подразделение" id="59">
+							<DataPath>Объект.Подразделение</DataPath>
+							<ContextMenu name="ПодразделениеКонтекстноеМеню" id="60"/>
+							<ExtendedTooltip name="ПодразделениеРасширеннаяПодсказка" id="69"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ГруппаПраваяШапка" id="45">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа правая шапка</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаПраваяШапкаРасширеннаяПодсказка" id="70"/>
+					<ChildItems>
+						<LabelField name="ДокументВыработкаОС" id="5">
+							<DataPath>ТекстГиперссылки</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<EditMode>EnterOnInput</EditMode>
+							<Hiperlink>true</Hiperlink>
+							<ContextMenu name="ДокументВыработкаОСКонтекстноеМеню" id="6"/>
+							<ExtendedTooltip name="ДокументВыработкаОСРасширеннаяПодсказка" id="71"/>
+							<Events>
+								<Event name="Click">ДокументВыработкаОСНажатие</Event>
+							</Events>
+						</LabelField>
+						<InputField name="Ответственный" id="9">
+							<DataPath>Объект.Ответственный</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ОтветственныйКонтекстноеМеню" id="10"/>
+							<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="72"/>
+						</InputField>
+						<InputField name="ПодразделениеОрганизации" id="13">
+							<DataPath>Объект.ПодразделениеОрганизации</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ПодразделениеОрганизацииКонтекстноеМеню" id="14"/>
+							<ExtendedTooltip name="ПодразделениеОрганизацииРасширеннаяПодсказка" id="73"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<Table name="НаработкаОбъектов" id="15">
+			<Representation>List</Representation>
+			<TitleLocation>Top</TitleLocation>
+			<SkipOnInput>false</SkipOnInput>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Объект.НаработкаОбъектов</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Наработка оборудования</v8:content>
+				</v8:item>
+			</Title>
+			<TitleFont ref="style:TextFont" bold="true" italic="false" underline="true" strikeout="false" kind="StyleItem"/>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="НаработкаОбъектовКонтекстноеМеню" id="16"/>
+			<AutoCommandBar name="НаработкаОбъектовКоманднаяПанель" id="17">
+				<ChildItems>
+					<Popup name="ПодменюЗаполнить" id="57">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Заполнить</v8:content>
+							</v8:item>
+						</Title>
+						<ToolTip>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Подменю заполнить</v8:content>
+							</v8:item>
+						</ToolTip>
+						<ExtendedTooltip name="ПодменюЗаполнитьРасширеннаяПодсказка" id="74"/>
+						<ChildItems>
+							<Button name="НаработкаОбъектовЗаполнитьПоПлановойНаработке" id="58">
+								<Type>CommandBarButton</Type>
+								<CommandName>Form.Command.ЗаполнитьПоПлановойНаработке</CommandName>
+								<ExtendedTooltip name="НаработкаОбъектовЗаполнитьПоПлановойНаработкеРасширеннаяПодсказка" id="75"/>
+							</Button>
+						</ChildItems>
+					</Popup>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="НаработкаОбъектовРасширеннаяПодсказка" id="76"/>
+			<SearchStringAddition name="НаработкаОбъектовСтрокаПоиска" id="77">
+				<AdditionSource>
+					<Item>НаработкаОбъектов</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="НаработкаОбъектовСтрокаПоискаКонтекстноеМеню" id="78"/>
+				<ExtendedTooltip name="НаработкаОбъектовСтрокаПоискаРасширеннаяПодсказка" id="79"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="НаработкаОбъектовСостояниеПросмотра" id="80">
+				<AdditionSource>
+					<Item>НаработкаОбъектов</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="НаработкаОбъектовСостояниеПросмотраКонтекстноеМеню" id="81"/>
+				<ExtendedTooltip name="НаработкаОбъектовСостояниеПросмотраРасширеннаяПодсказка" id="82"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="НаработкаОбъектовУправлениеПоиском" id="83">
+				<AdditionSource>
+					<Item>НаработкаОбъектов</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="НаработкаОбъектовУправлениеПоискомКонтекстноеМеню" id="84"/>
+				<ExtendedTooltip name="НаработкаОбъектовУправлениеПоискомРасширеннаяПодсказка" id="85"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="BeforeAddRow">НаработкаОбъектовПередНачаломДобавления</Event>
+			</Events>
+			<ChildItems>
+				<LabelField name="НаработкаОбъектовНомерСтроки" id="18">
+					<DataPath>Объект.НаработкаОбъектов.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НаработкаОбъектовНомерСтрокиКонтекстноеМеню" id="19"/>
+					<ExtendedTooltip name="НаработкаОбъектовНомерСтрокиРасширеннаяПодсказка" id="86"/>
+				</LabelField>
+				<ColumnGroup name="Группа1" id="46">
+					<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="87"/>
+					<ChildItems>
+						<InputField name="НаработкаОбъектовОбъект" id="20">
+							<DataPath>Объект.НаработкаОбъектов.Объект</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="НаработкаОбъектовОбъектКонтекстноеМеню" id="21"/>
+							<ExtendedTooltip name="НаработкаОбъектовОбъектРасширеннаяПодсказка" id="88"/>
+						</InputField>
+						<ColumnGroup name="Группа2" id="47">
+							<Group>Horizontal</Group>
+							<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="89"/>
+							<ChildItems>
+								<CheckBoxField name="НаработкаОбъектовФиксироватьНаработкуОС" id="34">
+									<DataPath>Объект.НаработкаОбъектов.ФиксироватьНаработкуОС</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Выработка ОС</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>фиксировать наработку ОС</v8:content>
+										</v8:item>
+									</ToolTip>
+									<EditMode>EnterOnInput</EditMode>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="НаработкаОбъектовФиксироватьНаработкуОСКонтекстноеМеню" id="35"/>
+									<ExtendedTooltip name="НаработкаОбъектовФиксироватьНаработкуОСРасширеннаяПодсказка" id="90"/>
+								</CheckBoxField>
+								<InputField name="НаработкаОбъектовПоказатель" id="22">
+									<DataPath>Объект.НаработкаОбъектов.Показатель</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="НаработкаОбъектовПоказательКонтекстноеМеню" id="23"/>
+									<ExtendedTooltip name="НаработкаОбъектовПоказательРасширеннаяПодсказка" id="91"/>
+									<Events>
+										<Event name="OnChange">НаработкаОбъектовПоказательПриИзменении</Event>
+									</Events>
+								</InputField>
+								<InputField name="ЕдИзм" id="48">
+									<DataPath>Объект.НаработкаОбъектов.Показатель.ЕдиницаИзмерения</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Ед. изм.</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ЕдИзмКонтекстноеМеню" id="49"/>
+									<ExtendedTooltip name="ЕдИзмРасширеннаяПодсказка" id="92"/>
+								</InputField>
+							</ChildItems>
+						</ColumnGroup>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="Группа3" id="50">
+					<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="93"/>
+					<ChildItems>
+						<InputField name="ИнвНомер" id="51">
+							<DataPath>Объект.НаработкаОбъектов.Объект.ИнвентарныйНомер</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Инв. №</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ИнвНомерКонтекстноеМеню" id="52"/>
+							<ExtendedTooltip name="ИнвНомерРасширеннаяПодсказка" id="94"/>
+						</InputField>
+						<InputField name="ТехНомер" id="53">
+							<DataPath>Объект.НаработкаОбъектов.Объект.ТехНомер</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Тех. №</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТехНомерКонтекстноеМеню" id="54"/>
+							<ExtendedTooltip name="ТехНомерРасширеннаяПодсказка" id="95"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="Группа4" id="55">
+					<ExtendedTooltip name="Группа4РасширеннаяПодсказка" id="96"/>
+					<ChildItems>
+						<InputField name="НаработкаОбъектовДатаРаботыС" id="24">
+							<DataPath>Объект.НаработкаОбъектов.ДатаРаботыС</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="НаработкаОбъектовДатаРаботыСКонтекстноеМеню" id="25"/>
+							<ExtendedTooltip name="НаработкаОбъектовДатаРаботыСРасширеннаяПодсказка" id="97"/>
+						</InputField>
+						<InputField name="НаработкаОбъектовСтароеЗначение" id="28">
+							<DataPath>Объект.НаработкаОбъектов.СтароеЗначение</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Текущее значение</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="НаработкаОбъектовСтароеЗначениеКонтекстноеМеню" id="29"/>
+							<ExtendedTooltip name="НаработкаОбъектовСтароеЗначениеРасширеннаяПодсказка" id="98"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<InputField name="НаработкаОбъектовНаработка" id="38">
+					<DataPath>Объект.НаработкаОбъектов.Наработка</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НаработкаОбъектовНаработкаКонтекстноеМеню" id="39"/>
+					<ExtendedTooltip name="НаработкаОбъектовНаработкаРасширеннаяПодсказка" id="99"/>
+					<Events>
+						<Event name="OnChange">НаработкаОбъектовНаработкаПриИзменении</Event>
+					</Events>
+				</InputField>
+				<ColumnGroup name="Группа5" id="56">
+					<ExtendedTooltip name="Группа5РасширеннаяПодсказка" id="100"/>
+					<ChildItems>
+						<InputField name="НаработкаОбъектовДатаРаботыПо" id="26">
+							<DataPath>Объект.НаработкаОбъектов.ДатаРаботыПо</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="НаработкаОбъектовДатаРаботыПоКонтекстноеМеню" id="27"/>
+							<ExtendedTooltip name="НаработкаОбъектовДатаРаботыПоРасширеннаяПодсказка" id="101"/>
+						</InputField>
+						<InputField name="НаработкаОбъектовНовоеЗначение" id="30">
+							<DataPath>Объект.НаработкаОбъектов.НовоеЗначение</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="НаработкаОбъектовНовоеЗначениеКонтекстноеМеню" id="31"/>
+							<ExtendedTooltip name="НаработкаОбъектовНовоеЗначениеРасширеннаяПодсказка" id="102"/>
+							<Events>
+								<Event name="OnChange">НаработкаОбъектовНовоеЗначениеПриИзменении</Event>
+							</Events>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<InputField name="НаработкаОбъектовНаработкаСНачалаЭксплуатации" id="32">
+					<DataPath>Объект.НаработкаОбъектов.НаработкаСНачалаЭксплуатации</DataPath>
+					<Visible>false</Visible>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НаработкаОбъектовНаработкаСНачалаЭксплуатацииКонтекстноеМеню" id="33"/>
+					<ExtendedTooltip name="НаработкаОбъектовНаработкаСНачалаЭксплуатацииРасширеннаяПодсказка" id="103"/>
+				</InputField>
+				<InputField name="НаработкаОбъектовДокументВыработкаОС" id="36">
+					<DataPath>Объект.НаработкаОбъектов.ДокументВыработкаОС</DataPath>
+					<Visible>false</Visible>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НаработкаОбъектовДокументВыработкаОСКонтекстноеМеню" id="37"/>
+					<ExtendedTooltip name="НаработкаОбъектовДокументВыработкаОСРасширеннаяПодсказка" id="104"/>
+				</InputField>
+				<InputField name="НаработкаОбъектовНаработкаСНачалаЭксплуатацииНачало" id="40">
+					<DataPath>Объект.НаработкаОбъектов.НаработкаСНачалаЭксплуатацииНачало</DataPath>
+					<Visible>false</Visible>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НаработкаОбъектовНаработкаСНачалаЭксплуатацииНачалоКонтекстноеМеню" id="41"/>
+					<ExtendedTooltip name="НаработкаОбъектовНаработкаСНачалаЭксплуатацииНачалоРасширеннаяПодсказка" id="105"/>
+				</InputField>
+				<CheckBoxField name="НаработкаОбъектовРаспространятьНаПодчиненных" id="61">
+					<DataPath>Объект.НаработкаОбъектов.РаспространятьНаПодчиненных</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="НаработкаОбъектовРаспространятьНаПодчиненныхКонтекстноеМеню" id="62"/>
+					<ExtendedTooltip name="НаработкаОбъектовРаспространятьНаПодчиненныхРасширеннаяПодсказка" id="106"/>
+				</CheckBoxField>
+			</ChildItems>
+		</Table>
+		<InputField name="Комментарий" id="7">
+			<DataPath>Объект.Комментарий</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="КомментарийКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="107"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.торо_УчетНаработкиОборудования</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.Ref</Field>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+		<Attribute name="ТекстГиперссылки" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Текст гиперссылки</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="мЕстьДокументВыработкиОС" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Есть документ выработки ОС</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ЗаполнитьПоПлановойНаработке" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить по плановой наработке</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить по плановой наработке</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаполнитьПоПлановойНаработке</Action>
+		</Command>
+	</Commands>
+</Form>

@@ -1,0 +1,961 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидРемонтныхРабот</dataPath>
+			<field>ВидРемонтныхРабот</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вид ремонтных работ</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Квалификация</dataPath>
+			<field>Квалификация</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Квалификация</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Объект</dataPath>
+			<field>Объект</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Объект</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КоличествоШтат</dataPath>
+			<field>КоличествоШтат</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество в  штате, чел</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КоличествоПоПлану</dataPath>
+			<field>КоличествоПоПлану</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество по плану</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КоличествоПоТехКарте</dataPath>
+			<field>КоличествоПоТехКарте</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество по тех карте</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КоличествоПоФакту</dataPath>
+			<field>КоличествоПоФакту</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество по факту</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>МаксимальнаПотребностьПоПлану</dataPath>
+			<field>МаксимальнаПотребностьПоПлану</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Плановая потребность, чел</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>МаксимальнаяПотребностьПоТехКарте</dataPath>
+			<field>МаксимальнаяПотребностьПоТехКарте</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Потребность по тех.карте, чел</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>МаксимальнаяПотребостьПоФакту</dataPath>
+			<field>МаксимальнаяПотребостьПоФакту</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Фактическое количество, чел</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВремяРаботыПоПлану</dataPath>
+			<field>ВремяРаботыПоПлану</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Время работы по плану, час</v8:content>
+				</v8:item>
+			</title>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">ЧДЦ=2</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВремяРаботыПоТехКарте</dataPath>
+			<field>ВремяРаботыПоТехКарте</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Время работы по тех. карте, час</v8:content>
+				</v8:item>
+			</title>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">ЧДЦ=2</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВремяРаботыПоФакту</dataPath>
+			<field>ВремяРаботыПоФакту</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Время работы по факту, час</v8:content>
+				</v8:item>
+			</title>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">ЧДЦ=2</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ВЫБОР
+		КОГДА торо_Ремонты.Регистратор ЕСТЬ NULL 
+			ТОГДА торо_ПланГрафикРемонта.ДатаНачалаРемонтныхРабот
+		ИНАЧЕ торо_Ремонты.ДатаНачалаПлан
+	КОНЕЦ КАК ДатаРемонта,
+	торо_ПланГрафикРемонта.ОбъектРемонтныхРабот КАК Объект,
+	торо_ПланГрафикРемонта.ВидРемонтныхРабот КАК ВидРемонтныхРабот,
+	ВЫБОР
+		КОГДА торо_Ремонты.Регистратор ЕСТЬ NULL 
+			ТОГДА торо_ПланГрафикРемонта.ДатаОкончанияРемонтныхРабот
+		ИНАЧЕ торо_Ремонты.ДатаОкончанияПлан
+	КОНЕЦ КАК ДатаОкончания,
+	торо_Ремонты.Регистратор КАК Смета,
+	торо_ПланГрафикРемонта.ID
+ПОМЕСТИТЬ ТабИсхДанные
+ИЗ
+	РегистрСведений.торо_ПлановыеРемонтныеРаботы.СрезПоследних КАК торо_ПланГрафикРемонта
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.торо_Ремонты КАК торо_Ремонты
+		ПО торо_ПланГрафикРемонта.ID = торо_Ремонты.ID
+			И (торо_Ремонты.Регистратор ССЫЛКА Документ.торо_ЗаявкаНаРемонт)
+ГДЕ
+	НЕ торо_ПланГрафикРемонта.Отменен
+	И НЕ торо_ПланГрафикРемонта.Замещен
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ТабИсхДанных.Объект,
+	ТабИсхДанных.ВидРемонтныхРабот,
+	ТабИсхДанных.ДатаРемонта,
+	ТабИсхДанных.ДатаОкончания,
+	ТабИсхДанных.Смета,
+	ТабИсхДанных.ID
+ПОМЕСТИТЬ ТабДанные
+ИЗ
+	ТабИсхДанные КАК ТабИсхДанных
+ГДЕ
+	ТабИсхДанных.ДатаРемонта &lt;= &amp;ОкончаниеПериода
+	И ТабИсхДанных.ДатаРемонта &gt;= &amp;НачалоПериода
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ РАЗЛИЧНЫЕ
+	ТабДанные.Объект,
+	ТабДанные.ВидРемонтныхРабот,
+	торо_НормативныеРемонтыОборудования.НормативныйРемонт,
+	торо_НормативныеРемонтыОборудования.ГрафикРемонтныхРабот,
+	0 КАК Приоритет
+ПОМЕСТИТЬ ТабНормативовПриоритеты
+ИЗ
+	ТабДанные КАК ТабДанные
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.торо_НормативныеРемонтыОборудования КАК торо_НормативныеРемонтыОборудования
+		ПО ТабДанные.Объект = торо_НормативныеРемонтыОборудования.ГруппаОбьектовРемонтов
+			И ТабДанные.ВидРемонтныхРабот = торо_НормативныеРемонтыОборудования.ВидРемонта
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	ТабДанные.Объект,
+	ТабДанные.ВидРемонтныхРабот,
+	торо_НормативныеРемонтыОборудования.НормативныйРемонт,
+	торо_НормативныеРемонтыОборудования.ГрафикРемонтныхРабот,
+	1
+ИЗ
+	ТабДанные КАК ТабДанные
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.торо_НормативныеРемонтыОборудования КАК торо_НормативныеРемонтыОборудования
+		ПО ТабДанные.Объект.РемонтнаяГруппа = торо_НормативныеРемонтыОборудования.ГруппаОбьектовРемонтов
+			И ТабДанные.ВидРемонтныхРабот = торо_НормативныеРемонтыОборудования.ВидРемонта
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ТабНормативовПриоритеты.Объект,
+	ТабНормативовПриоритеты.ВидРемонтныхРабот,
+	МИНИМУМ(ТабНормативовПриоритеты.Приоритет) КАК Приоритет
+ПОМЕСТИТЬ ТабМинимальныхПриоритетов
+ИЗ
+	ТабНормативовПриоритеты КАК ТабНормативовПриоритеты
+
+СГРУППИРОВАТЬ ПО
+	ТабНормативовПриоритеты.Объект,
+	ТабНормативовПриоритеты.ВидРемонтныхРабот
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ТабНормативовПриоритеты.НормативныйРемонт КАК НормативныйРемонт,
+	ТабНормативовПриоритеты.ГрафикРемонтныхРабот КАК ГрафикРемонтныхРабот,
+	ТабДанные.Объект,
+	ТабДанные.ВидРемонтныхРабот,
+	ТабДанные.ДатаРемонта,
+	ТабДанные.ДатаОкончания,
+	РАЗНОСТЬДАТ(НАЧАЛОПЕРИОДА(ТабДанные.ДатаРемонта, ДЕНЬ), КОНЕЦПЕРИОДА(ТабДанные.ДатаОкончания, ДЕНЬ), ДЕНЬ) + 1 КАК КоличествоДней,
+	ТабДанные.Смета,
+	ТабДанные.ID
+ПОМЕСТИТЬ БазаОтчета_Ремонты
+ИЗ
+	ТабДанные КАК ТабДанные
+		ЛЕВОЕ СОЕДИНЕНИЕ ТабНормативовПриоритеты КАК ТабНормативовПриоритеты
+			ВНУТРЕННЕЕ СОЕДИНЕНИЕ ТабМинимальныхПриоритетов КАК ТабМинимальныхПриоритетов
+			ПО ТабНормативовПриоритеты.Объект = ТабМинимальныхПриоритетов.Объект
+				И ТабНормативовПриоритеты.ВидРемонтныхРабот = ТабМинимальныхПриоритетов.ВидРемонтныхРабот
+				И ТабНормативовПриоритеты.Приоритет = ТабМинимальныхПриоритетов.Приоритет
+		ПО ТабДанные.Объект = ТабНормативовПриоритеты.Объект
+			И ТабДанные.ВидРемонтныхРабот = ТабНормативовПриоритеты.ВидРемонтныхРабот
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	торо_РегламентныеМероприятияИСпискиОбъектов.НормативныйРемонт,
+	торо_РегламентныеМероприятияИСпискиОбъектов.ГрафикРемонтныхРабот,
+	торо_МаршрутыРегламентныхМероприятий.ОбъектРемонта,
+	торо_ПлановыеМероприятия.ВидМероприятия,
+	торо_ПлановыеМероприятия.ДатаНачала,
+	торо_ПлановыеМероприятия.ДатаОкончания,
+	РАЗНОСТЬДАТ(НАЧАЛОПЕРИОДА(торо_ПлановыеМероприятия.ДатаНачала, ДЕНЬ), КОНЕЦПЕРИОДА(торо_ПлановыеМероприятия.ДатаОкончания, ДЕНЬ), ДЕНЬ) + 1,
+	NULL,
+	NULL
+ИЗ
+	РегистрСведений.торо_ПлановыеМероприятия КАК торо_ПлановыеМероприятия
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.торо_МаршрутыРегламентныхМероприятий КАК торо_МаршрутыРегламентныхМероприятий
+		ПО торо_ПлановыеМероприятия.СписокОбъектов = торо_МаршрутыРегламентныхМероприятий.СписокОбъектов
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.торо_РегламентныеМероприятияИСпискиОбъектов КАК торо_РегламентныеМероприятияИСпискиОбъектов
+		ПО торо_ПлановыеМероприятия.СписокОбъектов = торо_РегламентныеМероприятияИСпискиОбъектов.СписокОбъектов
+			И торо_ПлановыеМероприятия.ВидМероприятия = торо_РегламентныеМероприятияИСпискиОбъектов.ВидМероприятия
+ГДЕ
+	торо_ПлановыеМероприятия.ДатаНачала &lt;= &amp;ОкончаниеПериода
+	И торо_ПлановыеМероприятия.ДатаНачала &gt;= &amp;НачалоПериода
+
+ИНДЕКСИРОВАТЬ ПО
+	НормативныйРемонт,
+	ГрафикРемонтныхРабот
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	БазаОтчета_Ремонты.НормативныйРемонт,
+	БазаОтчета_Ремонты.ГрафикРемонтныхРабот,
+	БазаОтчета_Ремонты.Объект,
+	БазаОтчета_Ремонты.ВидРемонтныхРабот,
+	БазаОтчета_Ремонты.ДатаРемонта,
+	БазаОтчета_Ремонты.ДатаОкончания,
+	БазаОтчета_Ремонты.КоличествоДней,
+	БазаОтчета_Ремонты.Смета,
+	торо_Состав.Состав КАК ТехКарта,
+	торо_Состав.Количество КАК Количество,
+	БазаОтчета_Ремонты.ID
+ПОМЕСТИТЬ БазаОтчета
+ИЗ
+	БазаОтчета_Ремонты КАК БазаОтчета_Ремонты
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.торо_СоставИерархическихТехкартРемонтов КАК торо_Состав
+		ПО БазаОтчета_Ремонты.НормативныйРемонт = торо_Состав.Техкарта
+
+ОБЪЕДИНИТЬ
+
+ВЫБРАТЬ
+	БазаОтчета_Ремонты.НормативныйРемонт,
+	БазаОтчета_Ремонты.ГрафикРемонтныхРабот,
+	БазаОтчета_Ремонты.Объект,
+	БазаОтчета_Ремонты.ВидРемонтныхРабот,
+	БазаОтчета_Ремонты.ДатаРемонта,
+	БазаОтчета_Ремонты.ДатаОкончания,
+	БазаОтчета_Ремонты.КоличествоДней,
+	БазаОтчета_Ремонты.Смета,
+	БазаОтчета_Ремонты.НормативныйРемонт,
+	1,
+	БазаОтчета_Ремонты.ID
+ИЗ
+	БазаОтчета_Ремонты КАК БазаОтчета_Ремонты
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	торо_Ремонты.ОбъектРемонта,
+	торо_Ремонты.ВидРемонта,
+	торо_Ремонты.ID
+ПОМЕСТИТЬ БазаНеплан
+ИЗ
+	РегистрСведений.торо_Ремонты КАК торо_Ремонты
+ГДЕ
+	торо_Ремонты.ВидРемонта = &amp;ВнеплановыйРемонт
+	И торо_Ремонты.ДатаНачалаФакт МЕЖДУ &amp;НачалоПериода И &amp;ОкончаниеПериода
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ РаботникиОрганизацийСрезПоследних.Сотрудник) КАК КоличествоШтат,
+	торо_КвалификацияРемонтногоПерсоналаСрезПоследних.Квалификация
+ПОМЕСТИТЬ КоличествоРаботниковПоКвалификациям
+ИЗ
+	РегистрСведений.РаботникиОрганизаций.СрезПоследних(&amp;НачалоПериода, ) КАК РаботникиОрганизацийСрезПоследних
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.торо_КвалификацияРемонтногоПерсонала.СрезПоследних(&amp;НачалоПериода, ) КАК торо_КвалификацияРемонтногоПерсоналаСрезПоследних
+		ПО РаботникиОрганизацийСрезПоследних.Сотрудник = торо_КвалификацияРемонтногоПерсоналаСрезПоследних.Сотрудник
+
+СГРУППИРОВАТЬ ПО
+	торо_КвалификацияРемонтногоПерсоналаСрезПоследних.Квалификация
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	БазаОтчета.Объект,
+	БазаОтчета.ВидРемонтныхРабот,
+	торо_РемонтыТрудовыеЗатраты.Квалификация,
+	торо_РемонтыТрудовыеЗатраты.Количество КАК КоличествоПоТехКарте,
+	торо_РемонтыТрудовыеЗатраты.Количество КАК МаксимальнаяПотребностьПоТехКарте,
+	торо_РемонтыТрудовыеЗатраты.ВремяРаботы * БазаОтчета.Количество / БазаОтчета.КоличествоДней КАК ВремяРаботыПоТехКарте,
+	0 КАК ВремяРаботыПоПлану,
+	0 КАК КоличествоПоПлану,
+	0 КАК МаксимальнаПотребностьПоПлану,
+	0 КАК ВремяРаботыПоФакту,
+	0 КАК КоличествоПоФакту,
+	0 КАК МаксимальнаяПотребостьПоФакту
+ПОМЕСТИТЬ ИтогБезФакта
+ИЗ
+	БазаОтчета КАК БазаОтчета
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Справочник.торо_Ремонты.ТрудовыеЗатраты КАК торо_РемонтыТрудовыеЗатраты
+		ПО БазаОтчета.ТехКарта = торо_РемонтыТрудовыеЗатраты.Ссылка
+
+СГРУППИРОВАТЬ ПО
+	БазаОтчета.Объект,
+	БазаОтчета.ВидРемонтныхРабот,
+	торо_РемонтыТрудовыеЗатраты.Квалификация,
+	торо_РемонтыТрудовыеЗатраты.Количество,
+	торо_РемонтыТрудовыеЗатраты.ВремяРаботы * БазаОтчета.Количество / БазаОтчета.КоличествоДней,
+	торо_РемонтыТрудовыеЗатраты.Количество
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	БазаОтчета.Объект,
+	БазаОтчета.ВидРемонтныхРабот,
+	торо_ЗаявкаНаРемонтТрудовыеЗатраты.Квалификация,
+	0,
+	0,
+	0,
+	торо_ЗаявкаНаРемонтТрудовыеЗатраты.ВремяРаботы,
+	торо_ЗаявкаНаРемонтТрудовыеЗатраты.Количество,
+	торо_ЗаявкаНаРемонтТрудовыеЗатраты.Количество,
+	0,
+	0,
+	0
+ИЗ
+	БазаОтчета КАК БазаОтчета
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Документ.торо_ЗаявкаНаРемонт.ТрудовыеЗатраты КАК торо_ЗаявкаНаРемонтТрудовыеЗатраты
+		ПО БазаОтчета.ID = торо_ЗаявкаНаРемонтТрудовыеЗатраты.РемонтыОборудования_ID
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	БазаОтчета.Объект,
+	БазаОтчета.ВидРемонтныхРабот,
+	торо_АктОВыполненииЭтапаРаботТрудовыеЗатраты.Квалификация,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	СУММА(торо_АктОВыполненииЭтапаРаботТрудовыеЗатраты.ВремяРаботы),
+	КОЛИЧЕСТВО(торо_АктОВыполненииЭтапаРаботТрудовыеЗатраты.Квалификация),
+	КОЛИЧЕСТВО(торо_АктОВыполненииЭтапаРаботТрудовыеЗатраты.Квалификация)
+ИЗ
+	БазаОтчета КАК БазаОтчета
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Документ.торо_АктОВыполненииЭтапаРабот.ТрудовыеЗатраты КАК торо_АктОВыполненииЭтапаРаботТрудовыеЗатраты
+		ПО БазаОтчета.ID = торо_АктОВыполненииЭтапаРаботТрудовыеЗатраты.РемонтыОборудования_ID
+
+СГРУППИРОВАТЬ ПО
+	торо_АктОВыполненииЭтапаРаботТрудовыеЗатраты.Квалификация,
+	БазаОтчета.Объект,
+	БазаОтчета.ВидРемонтныхРабот
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	БазаНеплан.ОбъектРемонта,
+	БазаНеплан.ВидРемонта,
+	торо_АктОВыполненииЭтапаРаботТрудовыеЗатраты.Квалификация,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	СУММА(торо_АктОВыполненииЭтапаРаботТрудовыеЗатраты.ВремяРаботы),
+	КОЛИЧЕСТВО(торо_АктОВыполненииЭтапаРаботТрудовыеЗатраты.Квалификация),
+	КОЛИЧЕСТВО(торо_АктОВыполненииЭтапаРаботТрудовыеЗатраты.Квалификация)
+ИЗ
+	БазаНеплан КАК БазаНеплан
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Документ.торо_АктОВыполненииЭтапаРабот.ТрудовыеЗатраты КАК торо_АктОВыполненииЭтапаРаботТрудовыеЗатраты
+		ПО БазаНеплан.ID = торо_АктОВыполненииЭтапаРаботТрудовыеЗатраты.РемонтыОборудования_ID
+
+СГРУППИРОВАТЬ ПО
+	торо_АктОВыполненииЭтапаРаботТрудовыеЗатраты.Квалификация,
+	БазаНеплан.ОбъектРемонта,
+	БазаНеплан.ВидРемонта
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ИтогБезФакта.Объект,
+	ИтогБезФакта.ВидРемонтныхРабот,
+	ИтогБезФакта.Квалификация,
+	ИтогБезФакта.КоличествоПоТехКарте,
+	ИтогБезФакта.МаксимальнаяПотребностьПоТехКарте,
+	ИтогБезФакта.ВремяРаботыПоТехКарте / 3600 КАК ВремяРаботыПоТехКарте,
+	ИтогБезФакта.ВремяРаботыПоПлану / 3600 КАК ВремяРаботыПоПлану,
+	ИтогБезФакта.КоличествоПоПлану,
+	ИтогБезФакта.МаксимальнаПотребностьПоПлану,
+	ИтогБезФакта.ВремяРаботыПоФакту / 3600 КАК ВремяРаботыПоФакту,
+	ИтогБезФакта.КоличествоПоФакту,
+	ИтогБезФакта.МаксимальнаяПотребостьПоФакту,
+	КоличествоРаботниковПоКвалификациям.КоличествоШтат
+ИЗ
+	ИтогБезФакта КАК ИтогБезФакта
+		ЛЕВОЕ СОЕДИНЕНИЕ КоличествоРаботниковПоКвалификациям КАК КоличествоРаботниковПоКвалификациям
+		ПО ИтогБезФакта.Квалификация = КоличествоРаботниковПоКвалификациям.Квалификация</query>
+	</dataSet>
+	<calculatedField>
+		<dataPath>Отклонение</dataPath>
+		<expression>МаксимальнаяПотребостьПоФакту-МаксимальнаяПотребностьПоТехКарте</expression>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Отклонение потребности по тех.карте от фактическоq, чел</v8:content>
+			</v8:item>
+		</title>
+		<appearance>
+			<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+				<dcscor:parameter>ВыделятьОтрицательные</dcscor:parameter>
+				<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+			</dcscor:item>
+		</appearance>
+	</calculatedField>
+	<totalField>
+		<dataPath>КоличествоШтат</dataPath>
+		<expression>Сумма(КоличествоШтат)</expression>
+		<group>Квалификация</group>
+		<group>Квалификация Иерархия</group>
+	</totalField>
+	<totalField>
+		<dataPath>КоличествоПоПлану</dataPath>
+		<expression>Сумма(КоличествоПоПлану)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>КоличествоПоТехКарте</dataPath>
+		<expression>Сумма(КоличествоПоТехКарте)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>КоличествоПоФакту</dataPath>
+		<expression>Сумма(КоличествоПоФакту)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>МаксимальнаПотребностьПоПлану</dataPath>
+		<expression>Максимум(МаксимальнаПотребностьПоПлану)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>МаксимальнаяПотребностьПоТехКарте</dataPath>
+		<expression>Максимум(МаксимальнаяПотребностьПоТехКарте)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>МаксимальнаяПотребостьПоФакту</dataPath>
+		<expression>Максимум(МаксимальнаяПотребостьПоФакту)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ВремяРаботыПоПлану</dataPath>
+		<expression>Сумма(ВремяРаботыПоПлану)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ВремяРаботыПоТехКарте</dataPath>
+		<expression>Сумма(ВремяРаботыПоТехКарте)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ВремяРаботыПоФакту</dataPath>
+		<expression>Сумма(ВремяРаботыПоФакту)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>Отклонение</dataPath>
+		<expression>Минимум(Отклонение)</expression>
+	</totalField>
+	<parameter>
+		<name>ПериодОтчета</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период отчета</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>v8:StandardPeriod</v8:Type>
+		</valueType>
+		<value xsi:type="v8:StandardPeriod">
+			<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+			<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+			<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+		</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>НачалоПериода</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Начало периода</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+		<expression>&amp;ПериодОтчета.ДатаНачала</expression>
+	</parameter>
+	<parameter>
+		<name>ОкончаниеПериода</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Окончание периода</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+		<expression>&amp;ПериодОтчета.ДатаОкончания</expression>
+	</parameter>
+	<parameter>
+		<name>Период</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+		<availableAsField>false</availableAsField>
+	</parameter>
+	<parameter>
+		<name>ВнеплановыйРемонт</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Внеплановый ремонт</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.торо_ВидыРемонтов</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>ПоКвалификациям</dcsset:name>
+		<dcsset:presentation xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>По квалификациям</v8:content>
+			</v8:item>
+		</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ВидРемонтныхРабот</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Квалификация</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Объект</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>МаксимальнаяПотребностьПоТехКарте</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>КоличествоШтат</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>МаксимальнаПотребностьПоПлану</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>МаксимальнаяПотребостьПоФакту</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ВремяРаботыПоТехКарте</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ВремяРаботыПоПлану</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ВремяРаботыПоФакту</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:field>КоличествоПоТехКарте</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:field>КоличествоПоПлану</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:field>КоличествоПоФакту</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Отклонение</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:filter>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Объект.Организация</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>86ba5437-fbdd-4011-9bd7-b6097fd5745f</dcsset:userSettingID>
+					<dcsset:userSettingPresentation xsi:type="xs:string">Организация</dcsset:userSettingPresentation>
+				</dcsset:item>
+			</dcsset:filter>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ПериодОтчета</dcscor:parameter>
+					<dcscor:value xsi:type="v8:StandardPeriod">
+						<v8:variant xsi:type="v8:StandardPeriodVariant">LastMonth</v8:variant>
+					</dcscor:value>
+					<dcsset:userSettingID>3b1f6529-9957-4ed3-b4f3-82af794182e4</dcsset:userSettingID>
+					<dcsset:userSettingPresentation xsi:type="xs:string">Период отчета</dcsset:userSettingPresentation>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>Квалификация</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+			</dcsset:order>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>МакетОформления</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">Зеленый</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>ГоризонтальноеРасположениеОбщихИтогов</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DataCompositionTotalPlacement">None</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьЗаголовок</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">Auto</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Заголовок</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">Анализ занятости сотрудников для ремонтных работ</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьПараметрыДанных</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">Auto</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьОтбор</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:groupItems>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>Квалификация</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+				</dcsset:groupItems>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+				<dcsset:item xsi:type="dcsset:StructureItemGroup">
+					<dcsset:groupItems>
+						<dcsset:item xsi:type="dcsset:GroupItemField">
+							<dcsset:field>Объект</dcsset:field>
+							<dcsset:groupType>Items</dcsset:groupType>
+							<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+							<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+							<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+						</dcsset:item>
+					</dcsset:groupItems>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+					</dcsset:selection>
+					<dcsset:item xsi:type="dcsset:StructureItemGroup">
+						<dcsset:groupItems>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>ВидРемонтныхРабот</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+						</dcsset:groupItems>
+						<dcsset:order>
+							<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+						</dcsset:order>
+						<dcsset:selection>
+							<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+						</dcsset:selection>
+					</dcsset:item>
+				</dcsset:item>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+	<settingsVariant>
+		<dcsset:name>ПоОР</dcsset:name>
+		<dcsset:presentation xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>По объектам ремонта</v8:content>
+			</v8:item>
+		</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ВидРемонтныхРабот</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Квалификация</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Объект</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>МаксимальнаяПотребностьПоТехКарте</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>КоличествоШтат</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>МаксимальнаПотребностьПоПлану</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>МаксимальнаяПотребостьПоФакту</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ВремяРаботыПоТехКарте</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ВремяРаботыПоПлану</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ВремяРаботыПоФакту</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:field>КоличествоПоТехКарте</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:field>КоличествоПоПлану</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:field>КоличествоПоФакту</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Отклонение</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:filter>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Объект.Организация</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>b7c2b7b3-1dd9-417a-82af-f72cf8751429</dcsset:userSettingID>
+					<dcsset:userSettingPresentation xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Организация</v8:content>
+						</v8:item>
+					</dcsset:userSettingPresentation>
+				</dcsset:item>
+			</dcsset:filter>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ПериодОтчета</dcscor:parameter>
+					<dcscor:value xsi:type="v8:StandardPeriod">
+						<v8:variant xsi:type="v8:StandardPeriodVariant">LastMonth</v8:variant>
+					</dcscor:value>
+					<dcsset:userSettingID>d0fbfd7f-d6b5-4916-af9f-7f93d6746c9b</dcsset:userSettingID>
+					<dcsset:userSettingPresentation xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Период отчета</v8:content>
+						</v8:item>
+					</dcsset:userSettingPresentation>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>Квалификация</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+			</dcsset:order>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>МакетОформления</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">Море</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>ГоризонтальноеРасположениеОбщихИтогов</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DataCompositionTotalPlacement">None</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьЗаголовок</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">Auto</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Заголовок</dcscor:parameter>
+					<dcscor:value xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Анализ занятости сотрудников для ремонтных работ</v8:content>
+						</v8:item>
+					</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьПараметрыДанных</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">Auto</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьОтбор</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:groupItems>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>Объект</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+				</dcsset:groupItems>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+				<dcsset:item xsi:type="dcsset:StructureItemGroup">
+					<dcsset:groupItems>
+						<dcsset:item xsi:type="dcsset:GroupItemField">
+							<dcsset:field>ВидРемонтныхРабот</dcsset:field>
+							<dcsset:groupType>Items</dcsset:groupType>
+							<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+							<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+							<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+						</dcsset:item>
+					</dcsset:groupItems>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+					</dcsset:selection>
+					<dcsset:item xsi:type="dcsset:StructureItemGroup">
+						<dcsset:groupItems>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>Квалификация</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+						</dcsset:groupItems>
+						<dcsset:order>
+							<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+						</dcsset:order>
+						<dcsset:selection>
+							<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+						</dcsset:selection>
+					</dcsset:item>
+				</dcsset:item>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

@@ -1,0 +1,709 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="ChoiceProcessing">ОбработкаВыбора1</Event>
+		<Event name="OnOpen">ПриОткрытии</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Родитель" id="7">
+			<DataPath>Объект.Parent</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="РодительКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="РодительРасширеннаяПодсказка" id="9"/>
+		</InputField>
+		<UsualGroup name="ГруппаШапка" id="59">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа шапка</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа шапка</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Horizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаШапкаРасширеннаяПодсказка" id="60"/>
+			<ChildItems>
+				<UsualGroup name="ГруппаШапкаПравая" id="61">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа шапка правая</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа шапка правая</v8:content>
+						</v8:item>
+					</ToolTip>
+					<HorizontalStretch>true</HorizontalStretch>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаШапкаПраваяРасширеннаяПодсказка" id="62"/>
+					<ChildItems>
+						<InputField name="Наименование" id="4">
+							<DataPath>Объект.Description</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
+							<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="6"/>
+							<Events>
+								<Event name="OnChange">НаименованиеПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="Артикул" id="63">
+							<DataPath>Объект.Артикул</DataPath>
+							<ContextMenu name="АртикулКонтекстноеМеню" id="64"/>
+							<ExtendedTooltip name="АртикулРасширеннаяПодсказка" id="65"/>
+						</InputField>
+						<InputField name="итКаталожныйНомер" id="34">
+							<DataPath>Объект.итКаталожныйНомер</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="итКаталожныйНомерКонтекстноеМеню" id="35"/>
+							<ExtendedTooltip name="итКаталожныйНомерРасширеннаяПодсказка" id="36"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ГруппаШапкаЛевая" id="43">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа шапка левая</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа шапка левая</v8:content>
+						</v8:item>
+					</ToolTip>
+					<HorizontalStretch>false</HorizontalStretch>
+					<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+					<Group>Vertical</Group>
+					<HorizontalAlign>Left</HorizontalAlign>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаШапкаЛеваяРасширеннаяПодсказка" id="44"/>
+					<ChildItems>
+						<InputField name="Код" id="1">
+							<DataPath>Объект.Code</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="КодКонтекстноеМеню" id="2"/>
+							<ExtendedTooltip name="КодРасширеннаяПодсказка" id="3"/>
+						</InputField>
+						<InputField name="ВидНоменклатуры" id="13">
+							<DataPath>Объект.ВидНоменклатуры</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<Width>11</Width>
+							<ContextMenu name="ВидНоменклатурыКонтекстноеМеню" id="14"/>
+							<ExtendedTooltip name="ВидНоменклатурыРасширеннаяПодсказка" id="15"/>
+							<Events>
+								<Event name="OnChange">ВидНоменклатурыПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="итНТД" id="37">
+							<DataPath>Объект.итНТД</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>НТД (ГОСТ,ТУ)</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<Width>22</Width>
+							<ContextMenu name="итНТДКонтекстноеМеню" id="38"/>
+							<ExtendedTooltip name="итНТДРасширеннаяПодсказка" id="39"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="НаименованиеПолное" id="25">
+			<DataPath>Объект.НаименованиеПолное</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="НаименованиеПолноеКонтекстноеМеню" id="26"/>
+			<ExtendedTooltip name="НаименованиеПолноеРасширеннаяПодсказка" id="27"/>
+		</InputField>
+		<CheckBoxField name="ВестиУчетПоХарактеристикам" id="102">
+			<DataPath>Объект.ВестиУчетПоХарактеристикам</DataPath>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="ВестиУчетПоХарактеристикамКонтекстноеМеню" id="103"/>
+			<ExtendedTooltip name="ВестиУчетПоХарактеристикамРасширеннаяПодсказка" id="104"/>
+			<Events>
+				<Event name="OnChange">ВестиУчетПоХарактеристикамПриИзменении</Event>
+			</Events>
+		</CheckBoxField>
+		<Pages name="Страницы" id="49">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы</v8:content>
+				</v8:item>
+			</ToolTip>
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="СтраницыРасширеннаяПодсказка" id="50"/>
+			<ChildItems>
+				<Page name="Единицы" id="53">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Единицы</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Единицы</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ЕдиницыРасширеннаяПодсказка" id="54"/>
+					<ChildItems>
+						<UsualGroup name="ЕдиницыИзмерения" id="66">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Единицы измерения</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Единицы измерения</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Horizontal</Group>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ЕдиницыИзмеренияРасширеннаяПодсказка" id="67"/>
+							<ChildItems>
+								<InputField name="БазоваяЕдиницаИзмерения" id="10">
+									<DataPath>Объект.БазоваяЕдиницаИзмерения</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Базовая</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="БазоваяЕдиницаИзмеренияКонтекстноеМеню" id="11"/>
+									<ExtendedTooltip name="БазоваяЕдиницаИзмеренияРасширеннаяПодсказка" id="12"/>
+								</InputField>
+								<InputField name="ЕдиницаХраненияОстатков" id="16">
+									<DataPath>Объект.ЕдиницаХраненияОстатков</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Остатков</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ЕдиницаХраненияОстатковКонтекстноеМеню" id="17"/>
+									<ExtendedTooltip name="ЕдиницаХраненияОстатковРасширеннаяПодсказка" id="18"/>
+								</InputField>
+								<InputField name="ЕдиницаДляОтчетов" id="19">
+									<DataPath>Объект.ЕдиницаДляОтчетов</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Отчетов</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ЕдиницаДляОтчетовКонтекстноеМеню" id="20"/>
+									<ExtendedTooltip name="ЕдиницаДляОтчетовРасширеннаяПодсказка" id="21"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<Table name="СписокЕдиницыИзмерения" id="68">
+							<UseAlternationRowColor>true</UseAlternationRowColor>
+							<EnableStartDrag>true</EnableStartDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>ЕдиницыИзмерения</DataPath>
+							<RowPictureDataPath>ЕдиницыИзмерения.DefaultPicture</RowPictureDataPath>
+							<AutoRefresh>false</AutoRefresh>
+							<AutoRefreshPeriod>60</AutoRefreshPeriod>
+							<Period>
+								<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+								<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+								<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+							</Period>
+							<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+							<RestoreCurrentRow>false</RestoreCurrentRow>
+							<TopLevelParent xsi:nil="true"/>
+							<ShowRoot>true</ShowRoot>
+							<AllowRootChoice>false</AllowRootChoice>
+							<UpdateOnDataChange>Auto</UpdateOnDataChange>
+							<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+							<ContextMenu name="СписокЕдиницыИзмеренияКонтекстноеМеню" id="69"/>
+							<AutoCommandBar name="СписокЕдиницыИзмеренияКоманднаяПанель" id="70"/>
+							<ExtendedTooltip name="СписокЕдиницыИзмеренияРасширеннаяПодсказка" id="71"/>
+							<SearchStringAddition name="СписокЕдиницыИзмеренияСтрокаПоиска" id="72">
+								<AdditionSource>
+									<Item>СписокЕдиницыИзмерения</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СписокЕдиницыИзмеренияСтрокаПоискаКонтекстноеМеню" id="73"/>
+								<ExtendedTooltip name="СписокЕдиницыИзмеренияСтрокаПоискаРасширеннаяПодсказка" id="74"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="СписокЕдиницыИзмеренияСостояниеПросмотра" id="75">
+								<AdditionSource>
+									<Item>СписокЕдиницыИзмерения</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СписокЕдиницыИзмеренияСостояниеПросмотраКонтекстноеМеню" id="76"/>
+								<ExtendedTooltip name="СписокЕдиницыИзмеренияСостояниеПросмотраРасширеннаяПодсказка" id="77"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="СписокЕдиницыИзмеренияУправлениеПоиском" id="78">
+								<AdditionSource>
+									<Item>СписокЕдиницыИзмерения</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="СписокЕдиницыИзмеренияУправлениеПоискомКонтекстноеМеню" id="79"/>
+								<ExtendedTooltip name="СписокЕдиницыИзмеренияУправлениеПоискомРасширеннаяПодсказка" id="80"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="СписокЕдиницыИзмеренияКод" id="84">
+									<DataPath>ЕдиницыИзмерения.Code</DataPath>
+									<ContextMenu name="СписокЕдиницыИзмеренияКодКонтекстноеМеню" id="85"/>
+									<ExtendedTooltip name="СписокЕдиницыИзмеренияКодРасширеннаяПодсказка" id="86"/>
+								</LabelField>
+								<LabelField name="СписокЕдиницыИзмеренияЕдиницаПоКлассификатору" id="90">
+									<DataPath>ЕдиницыИзмерения.ЕдиницаПоКлассификатору</DataPath>
+									<ContextMenu name="СписокЕдиницыИзмеренияЕдиницаПоКлассификаторуКонтекстноеМеню" id="91"/>
+									<ExtendedTooltip name="СписокЕдиницыИзмеренияЕдиницаПоКлассификаторуРасширеннаяПодсказка" id="92"/>
+								</LabelField>
+								<LabelField name="СписокЕдиницыИзмеренияНаименование" id="81">
+									<DataPath>ЕдиницыИзмерения.Description</DataPath>
+									<ContextMenu name="СписокЕдиницыИзмеренияНаименованиеКонтекстноеМеню" id="82"/>
+									<ExtendedTooltip name="СписокЕдиницыИзмеренияНаименованиеРасширеннаяПодсказка" id="83"/>
+								</LabelField>
+								<LabelField name="СписокЕдиницыИзмеренияВес" id="93">
+									<DataPath>ЕдиницыИзмерения.Вес</DataPath>
+									<ContextMenu name="СписокЕдиницыИзмеренияВесКонтекстноеМеню" id="94"/>
+									<ExtendedTooltip name="СписокЕдиницыИзмеренияВесРасширеннаяПодсказка" id="95"/>
+								</LabelField>
+								<LabelField name="СписокЕдиницыИзмеренияОбъем" id="96">
+									<DataPath>ЕдиницыИзмерения.Объем</DataPath>
+									<ContextMenu name="СписокЕдиницыИзмеренияОбъемКонтекстноеМеню" id="97"/>
+									<ExtendedTooltip name="СписокЕдиницыИзмеренияОбъемРасширеннаяПодсказка" id="98"/>
+								</LabelField>
+								<LabelField name="СписокЕдиницыИзмеренияКоэффициент" id="99">
+									<DataPath>ЕдиницыИзмерения.Коэффициент</DataPath>
+									<ContextMenu name="СписокЕдиницыИзмеренияКоэффициентКонтекстноеМеню" id="100"/>
+									<ExtendedTooltip name="СписокЕдиницыИзмеренияКоэффициентРасширеннаяПодсказка" id="101"/>
+								</LabelField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="Основная" id="51">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Основная</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Основная</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ОсновнаяРасширеннаяПодсказка" id="52"/>
+					<ChildItems>
+						<InputField name="ит_НормируемыйМатериал" id="28">
+							<DataPath>Объект.ит_НормируемыйМатериал</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ит_НормируемыйМатериалКонтекстноеМеню" id="29"/>
+							<ExtendedTooltip name="ит_НормируемыйМатериалРасширеннаяПодсказка" id="30"/>
+						</InputField>
+						<InputField name="ит_ПроисхождениеНоменклатуры" id="31">
+							<DataPath>Объект.ит_ПроисхождениеНоменклатуры</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ит_ПроисхождениеНоменклатурыКонтекстноеМеню" id="32"/>
+							<ExtendedTooltip name="ит_ПроисхождениеНоменклатурыРасширеннаяПодсказка" id="33"/>
+						</InputField>
+						<CheckBoxField name="ит_СуществуетНеснижаемыйЗапас" id="40">
+							<DataPath>Объект.ит_СуществуетНеснижаемыйЗапас</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ит_СуществуетНеснижаемыйЗапасКонтекстноеМеню" id="41"/>
+							<ExtendedTooltip name="ит_СуществуетНеснижаемыйЗапасРасширеннаяПодсказка" id="42"/>
+						</CheckBoxField>
+						<InputField name="итПлановыйСрокЗакупки" id="126">
+							<DataPath>Объект.итПлановыйСрокЗакупки</DataPath>
+							<ChoiceList>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>0</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xs:decimal">0</Value>
+									</xr:Value>
+								</xr:Item>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>15</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xs:decimal">15</Value>
+									</xr:Value>
+								</xr:Item>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>30</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xs:decimal">30</Value>
+									</xr:Value>
+								</xr:Item>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>45</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xs:decimal">45</Value>
+									</xr:Value>
+								</xr:Item>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>60</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xs:decimal">60</Value>
+									</xr:Value>
+								</xr:Item>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>90</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xs:decimal">90</Value>
+									</xr:Value>
+								</xr:Item>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>120</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xs:decimal">120</Value>
+									</xr:Value>
+								</xr:Item>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>150</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xs:decimal">150</Value>
+									</xr:Value>
+								</xr:Item>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>180</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xs:decimal">180</Value>
+									</xr:Value>
+								</xr:Item>
+							</ChoiceList>
+							<ChoiceListButton>true</ChoiceListButton>
+							<ContextMenu name="итПлановыйСрокЗакупкиКонтекстноеМеню" id="127"/>
+							<ExtendedTooltip name="итПлановыйСрокЗакупкиРасширеннаяПодсказка" id="128"/>
+						</InputField>
+						<CheckBoxField name="ит_КонтрольЗаполнениеПроизводителя" id="129">
+							<DataPath>Объект.ит_КонтрольЗаполненияПроизводителя</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Контроль заполнения  производителя</v8:content>
+								</v8:item>
+							</Title>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ит_КонтрольЗаполнениеПроизводителяКонтекстноеМеню" id="130"/>
+							<ExtendedTooltip name="ит_КонтрольЗаполнениеПроизводителяРасширеннаяПодсказка" id="131"/>
+						</CheckBoxField>
+						<CheckBoxField name="ит_ЗакупкаЧерезМаркетПлейс" id="132">
+							<DataPath>Объект.ит_ЗакупкаЧерезМаркетПлейс</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ит_ЗакупкаЧерезМаркетПлейсКонтекстноеМеню" id="133"/>
+							<ExtendedTooltip name="ит_ЗакупкаЧерезМаркетПлейсРасширеннаяПодсказка" id="134"/>
+						</CheckBoxField>
+					</ChildItems>
+				</Page>
+				<Page name="Характеристики" id="105">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Характеристики</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Характеристики</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ХарактеристикиРасширеннаяПодсказка" id="106"/>
+					<ChildItems>
+						<Table name="ХарактеристикиНоменклатуры" id="110">
+							<UseAlternationRowColor>true</UseAlternationRowColor>
+							<EnableStartDrag>true</EnableStartDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>ХарактеристикиНоменклатуры</DataPath>
+							<RowPictureDataPath>ХарактеристикиНоменклатуры.DefaultPicture</RowPictureDataPath>
+							<AutoRefresh>false</AutoRefresh>
+							<AutoRefreshPeriod>60</AutoRefreshPeriod>
+							<Period>
+								<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+								<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+								<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+							</Period>
+							<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+							<RestoreCurrentRow>false</RestoreCurrentRow>
+							<TopLevelParent xsi:nil="true"/>
+							<ShowRoot>true</ShowRoot>
+							<AllowRootChoice>false</AllowRootChoice>
+							<UpdateOnDataChange>Auto</UpdateOnDataChange>
+							<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+							<ContextMenu name="ХарактеристикиНоменклатурыКонтекстноеМеню" id="111"/>
+							<AutoCommandBar name="ХарактеристикиНоменклатурыКоманднаяПанель" id="112"/>
+							<ExtendedTooltip name="ХарактеристикиНоменклатурыРасширеннаяПодсказка" id="113"/>
+							<SearchStringAddition name="ХарактеристикиНоменклатурыСтрокаПоиска" id="114">
+								<AdditionSource>
+									<Item>ХарактеристикиНоменклатуры</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ХарактеристикиНоменклатурыСтрокаПоискаКонтекстноеМеню" id="115"/>
+								<ExtendedTooltip name="ХарактеристикиНоменклатурыСтрокаПоискаРасширеннаяПодсказка" id="116"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ХарактеристикиНоменклатурыСостояниеПросмотра" id="117">
+								<AdditionSource>
+									<Item>ХарактеристикиНоменклатуры</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ХарактеристикиНоменклатурыСостояниеПросмотраКонтекстноеМеню" id="118"/>
+								<ExtendedTooltip name="ХарактеристикиНоменклатурыСостояниеПросмотраРасширеннаяПодсказка" id="119"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ХарактеристикиНоменклатурыУправлениеПоиском" id="120">
+								<AdditionSource>
+									<Item>ХарактеристикиНоменклатуры</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ХарактеристикиНоменклатурыУправлениеПоискомКонтекстноеМеню" id="121"/>
+								<ExtendedTooltip name="ХарактеристикиНоменклатурыУправлениеПоискомРасширеннаяПодсказка" id="122"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="Selection">ХарактеристикиНоменклатурыВыбор</Event>
+								<Event name="BeforeAddRow">ХарактеристикиНоменклатурыПередНачаломДобавления</Event>
+								<Event name="ChoiceProcessing">ХарактеристикиНоменклатурыОбработкаВыбора</Event>
+							</Events>
+							<ChildItems>
+								<LabelField name="НаименованиеХарактеристики" id="123">
+									<DataPath>ХарактеристикиНоменклатуры.Description</DataPath>
+									<ContextMenu name="НаименованиеХарактеристикиКонтекстноеМеню" id="124"/>
+									<ExtendedTooltip name="НаименованиеХарактеристикиРасширеннаяПодсказка" id="125"/>
+									<Events>
+										<Event name="OnChange">НаименованиеХарактеристикиПриИзменении</Event>
+									</Events>
+								</LabelField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+		<InputField name="Комментарий" id="22">
+			<DataPath>Объект.Комментарий</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="КомментарийКонтекстноеМеню" id="23"/>
+			<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="24"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.Номенклатура</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="ЕдиницыИзмерения" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Единицы измерения</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>false</ManualQuery>
+				<DynamicDataRead>true</DynamicDataRead>
+				<MainTable>Catalog.ЕдиницыИзмерения</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+		<Attribute name="ХарактеристикиНоменклатуры" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Характеристики номенклатуры</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<Edit>
+				<xr:Common>true</xr:Common>
+				<xr:Value name="Role.АдминистраторСистемы">true</xr:Value>
+				<xr:Value name="Role.АдминистраторПользователей">true</xr:Value>
+				<xr:Value name="Role.Администрирование">true</xr:Value>
+				<xr:Value name="Role.БазовыеПрава">true</xr:Value>
+				<xr:Value name="Role.ВыполнениеОбменовДанными">true</xr:Value>
+				<xr:Value name="Role.ВыводНаПринтерФайлБуферОбмена">true</xr:Value>
+				<xr:Value name="Role.ДобавлениеИзменениеБазовойНСИ">true</xr:Value>
+				<xr:Value name="Role.ДобавлениеИзменениеВнешнихПользователей">true</xr:Value>
+				<xr:Value name="Role.КадровикРегламентированныхДанных">true</xr:Value>
+				<xr:Value name="Role.ДобавлениеИзменениеОбщейБазовойНСИ">true</xr:Value>
+				<xr:Value name="Role.ДобавлениеИзменениеПользователей">true</xr:Value>
+				<xr:Value name="Role.ЗапускAutomation">true</xr:Value>
+				<xr:Value name="Role.ЗапускВебКлиента">true</xr:Value>
+				<xr:Value name="Role.ЗапускВнешнегоСоединения">true</xr:Value>
+				<xr:Value name="Role.ЗапускТолстогоКлиента">true</xr:Value>
+				<xr:Value name="Role.ЗапускТонкогоКлиента">true</xr:Value>
+				<xr:Value name="Role.ИзменениеДополнительныхСведений">true</xr:Value>
+				<xr:Value name="Role.ИзменениеТекущегоПользователя">true</xr:Value>
+				<xr:Value name="Role.ИзменениеТекущегоВнешнегоПользователя">true</xr:Value>
+				<xr:Value name="Role.ИзменениеУчастниковГруппДоступа">true</xr:Value>
+				<xr:Value name="Role.ИнтерактивноеОткрытиеВнешнихОтчетовИОбработок">true</xr:Value>
+				<xr:Value name="Role.ИспользованиеЭЦП">true</xr:Value>
+				<xr:Value name="Role.Кладовщик">true</xr:Value>
+				<xr:Value name="Role.МенеджерПоЗакупкам">true</xr:Value>
+				<xr:Value name="Role.МенеджерПоПродажам">true</xr:Value>
+				<xr:Value name="Role.НастройкаНСИ">true</xr:Value>
+				<xr:Value name="Role.ДобавлениеИзменениеОбменовДанными">true</xr:Value>
+				<xr:Value name="Role.ОбновлениеКонфигурацииБазыДанных">true</xr:Value>
+				<xr:Value name="Role.ПолныеПрава">true</xr:Value>
+				<xr:Value name="Role.Пользователь">true</xr:Value>
+				<xr:Value name="Role.ПросмотрЖурналаРегистрации">true</xr:Value>
+				<xr:Value name="Role.ПросмотрОписанияИзмененийПрограммы">true</xr:Value>
+				<xr:Value name="Role.РаботаСПапкамиФайлов">true</xr:Value>
+				<xr:Value name="Role.РежимВсеФункции">true</xr:Value>
+				<xr:Value name="Role.СохранениеДанныхПользователя">true</xr:Value>
+				<xr:Value name="Role.ТОиР">true</xr:Value>
+				<xr:Value name="Role.УдаленныйДоступБазоваяФункциональность">true</xr:Value>
+				<xr:Value name="Role.УчетОСиНМА">true</xr:Value>
+				<xr:Value name="Role.ЧтениеВерсийОбъектов">true</xr:Value>
+				<xr:Value name="Role.ЧтениеВнешнихПользователей">true</xr:Value>
+				<xr:Value name="Role.ЧтениеДополнительныхСведений">true</xr:Value>
+				<xr:Value name="Role.ЧтениеИнформацииОВерсияхОбъектов">true</xr:Value>
+				<xr:Value name="Role.ЧтениеБазовойНСИ">true</xr:Value>
+				<xr:Value name="Role.ЭкономистЦеха">true</xr:Value>
+				<xr:Value name="Role.торо_Диспетчер">true</xr:Value>
+			</Edit>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>false</ManualQuery>
+				<DynamicDataRead>true</DynamicDataRead>
+				<MainTable>Catalog.ХарактеристикиНоменклатуры</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+	</Attributes>
+	<CommandInterface>
+		<NavigationPanel>
+			<Item>
+				<Command>InformationRegister.ит_ИсключаемаяНоменклатура.StandardCommand.OpenByValue.Номенклатура</Command>
+				<Type>Added</Type>
+				<Attribute>Объект.Ref</Attribute>
+				<CommandGroup>FormNavigationPanelGoTo</CommandGroup>
+				<DefaultVisible>false</DefaultVisible>
+			</Item>
+		</NavigationPanel>
+	</CommandInterface>
+</Form>

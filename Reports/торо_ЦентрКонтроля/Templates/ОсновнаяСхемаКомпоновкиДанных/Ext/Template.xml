@@ -1,0 +1,439 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НСФЗ</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидСрокаНСФЗ</dataPath>
+			<field>ВидСрокаНСФЗ</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вид срока НСФЗ</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОбщСуммаНСФЗ</dataPath>
+			<field>ОбщСуммаНСФЗ</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Общ сумма НСФЗ</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ РАЗЛИЧНЫЕ
+	ВЫБОР
+		КОГДА -РАЗНОСТЬДАТ(торо_ПланГрафикРемонта.ДатаНачалаРемонтныхРабот, &amp;ДатаРемонта, ДЕНЬ) &gt; 0
+			ТОГДА "Срок наступает"
+		КОГДА -РАЗНОСТЬДАТ(торо_ПланГрафикРемонта.ДатаНачалаРемонтныхРабот, &amp;ДатаРемонта, ДЕНЬ) = 0
+			ТОГДА "Срок подошел"
+		ИНАЧЕ "Срок прошел"
+	КОНЕЦ КАК ВидСрокаНСФЗ,
+	СУММА(1) КАК ОбщСуммаНСФЗ
+ИЗ
+	РегистрСведений.торо_ПлановыеРемонтныеРаботы.СрезПоследних КАК торо_ПланГрафикРемонта
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.торо_ЗавершенныеРемонтныеРаботы КАК торо_ЗавершенныеРемонтныеРаботы
+		ПО торо_ПланГрафикРемонта.ID = торо_ЗавершенныеРемонтныеРаботы.ID
+ГДЕ
+	торо_ЗавершенныеРемонтныеРаботы.Регистратор Есть Null
+	И НЕ торо_ПланГрафикРемонта.Отменен И НЕ торо_ПланГрафикРемонта.Замещен
+
+СГРУППИРОВАТЬ ПО
+	ВЫБОР
+		КОГДА -РАЗНОСТЬДАТ(торо_ПланГрафикРемонта.ДатаНачалаРемонтныхРабот, &amp;ДатаРемонта, ДЕНЬ) &gt; 0
+			ТОГДА "Срок наступает"
+		КОГДА -РАЗНОСТЬДАТ(торо_ПланГрафикРемонта.ДатаНачалаРемонтныхРабот, &amp;ДатаРемонта, ДЕНЬ) = 0
+			ТОГДА "Срок подошел"
+		ИНАЧЕ "Срок прошел"
+	КОНЕЦ</query>
+	</dataSet>
+	<dataSet xsi:type="DataSetQuery">
+		<name>КПВР</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидСрокаКПВР</dataPath>
+			<field>ВидСрокаКПВР</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вид срока КПВР</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОбщСуммаКПВР</dataPath>
+			<field>ОбщСуммаКПВР</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Общ сумма КПВР</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	торо_ЗавершенныеРемонтныеРаботы.ОбъектРемонта КАК Объект,
+	торо_ЗавершенныеРемонтныеРаботы.ВидРемонтныхРабот КАК ВидРемонта,
+	торо_ЗавершенныеРемонтныеРаботы.ОбъектРемонта.РемонтнаяГруппа КАК РемонтнаяГруппа,
+	МИНИМУМ(торо_ПериодыВыполненияРемонтныхРабот.Период) КАК ДатаНачала,
+	торо_ЗавершенныеРемонтныеРаботы.ДатаОкончания КАК ДатаОкончания
+ПОМЕСТИТЬ ТабДанные
+ИЗ
+	РегистрСведений.торо_ЗавершенныеРемонтныеРаботы КАК торо_ЗавершенныеРемонтныеРаботы
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.торо_ПериодыВыполненияРемонтныхРабот КАК торо_ПериодыВыполненияРемонтныхРабот
+		ПО торо_ЗавершенныеРемонтныеРаботы.ID = торо_ПериодыВыполненияРемонтныхРабот.РемонтыОборудования_ID
+ГДЕ
+	торо_ПериодыВыполненияРемонтныхРабот.СтатусВыполненияРемонтныхРабот = ЗНАЧЕНИЕ(Перечисление.торо_СтатусыВыполненияРемонтныхРабот.РаботыНачаты)
+
+СГРУППИРОВАТЬ ПО
+	торо_ЗавершенныеРемонтныеРаботы.ДатаОкончания,
+	торо_ЗавершенныеРемонтныеРаботы.ОбъектРемонта,
+	торо_ЗавершенныеРемонтныеРаботы.ВидРемонтныхРабот,
+	торо_ЗавершенныеРемонтныеРаботы.ОбъектРемонта.РемонтнаяГруппа
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ РАЗЛИЧНЫЕ
+	ТабДанные.Объект,
+	ТабДанные.ВидРемонта,
+	торо_НормативныеРемонтыОборудования.НормативныйРемонт,
+	торо_НормативныеРемонтыОборудования.ГрафикРемонтныхРабот,
+	0 КАК Приоритет
+ПОМЕСТИТЬ ТабНормативовПриоритеты
+ИЗ
+	ТабДанные КАК ТабДанные
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.торо_НормативныеРемонтыОборудования КАК торо_НормативныеРемонтыОборудования
+		ПО ТабДанные.Объект = торо_НормативныеРемонтыОборудования.ГруппаОбьектовРемонтов
+			И ТабДанные.ВидРемонта = торо_НормативныеРемонтыОборудования.ВидРемонта
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	ТабДанные.Объект,
+	ТабДанные.ВидРемонта,
+	торо_НормативныеРемонтыОборудования.НормативныйРемонт,
+	торо_НормативныеРемонтыОборудования.ГрафикРемонтныхРабот,
+	1
+ИЗ
+	ТабДанные КАК ТабДанные
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.торо_НормативныеРемонтыОборудования КАК торо_НормативныеРемонтыОборудования
+		ПО ТабДанные.РемонтнаяГруппа = торо_НормативныеРемонтыОборудования.ГруппаОбьектовРемонтов
+			И ТабДанные.ВидРемонта = торо_НормативныеРемонтыОборудования.ВидРемонта
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ТабНормативовПриоритеты.Объект,
+	ТабНормативовПриоритеты.ВидРемонта,
+	МИНИМУМ(ТабНормативовПриоритеты.Приоритет) КАК Приоритет
+ПОМЕСТИТЬ ТабМинимальныхПриоритетов
+ИЗ
+	ТабНормативовПриоритеты КАК ТабНормативовПриоритеты
+
+СГРУППИРОВАТЬ ПО
+	ТабНормативовПриоритеты.Объект,
+	ТабНормативовПриоритеты.ВидРемонта
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ТабНормативовПриоритеты.НормативныйРемонт,
+	ТабНормативовПриоритеты.НормативныйРемонт.НормаВремени КАК НормаВремени,
+	ТабНормативовПриоритеты.ГрафикРемонтныхРабот,
+	ТабДанные.Объект,
+	ТабДанные.РемонтнаяГруппа,
+	ТабДанные.ВидРемонта,
+	ТабДанные.ДатаНачала,
+	ТабДанные.ДатаОкончания
+ПОМЕСТИТЬ ТабДанныеНорм
+ИЗ
+	ТабДанные КАК ТабДанные
+		ЛЕВОЕ СОЕДИНЕНИЕ ТабНормативовПриоритеты КАК ТабНормативовПриоритеты
+			ВНУТРЕННЕЕ СОЕДИНЕНИЕ ТабМинимальныхПриоритетов КАК ТабМинимальныхПриоритетов
+			ПО ТабНормативовПриоритеты.Объект = ТабМинимальныхПриоритетов.Объект
+				И ТабНормативовПриоритеты.ВидРемонта = ТабМинимальныхПриоритетов.ВидРемонта
+				И ТабНормативовПриоритеты.Приоритет = ТабМинимальныхПриоритетов.Приоритет
+		ПО ТабДанные.Объект = ТабНормативовПриоритеты.Объект
+			И ТабДанные.ВидРемонта = ТабНормативовПриоритеты.ВидРемонта
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ТабДанныеНорм.НормативныйРемонт,
+	ТабДанныеНорм.НормаВремени,
+	ТабДанныеНорм.ГрафикРемонтныхРабот,
+	ТабДанныеНорм.Объект,
+	ТабДанныеНорм.РемонтнаяГруппа,
+	ТабДанныеНорм.ВидРемонта,
+	ТабДанныеНорм.ДатаНачала,
+	ТабДанныеНорм.ДатаОкончания,
+	СУММА(ЕстьNULL(ГрафикиРаботыПоСменам.Часы,0) * 3600) КАК Часы
+Поместить ТабЧасов
+ИЗ
+	ТабДанныеНорм КАК ТабДанныеНорм
+		Левое СОЕДИНЕНИЕ РегистрСведений.ГрафикиРаботыПоСменам КАК ГрафикиРаботыПоСменам
+		ПО ТабДанныеНорм.ГрафикРемонтныхРабот = ГрафикиРаботыПоСменам.ГрафикРаботы
+			И ТабДанныеНорм.ДатаОкончания &gt;= ГрафикиРаботыПоСменам.Дата
+			И ТабДанныеНорм.ДатаНачала &lt;= ГрафикиРаботыПоСменам.Дата
+
+СГРУППИРОВАТЬ ПО
+	ТабДанныеНорм.НормативныйРемонт,
+	ТабДанныеНорм.ГрафикРемонтныхРабот,
+	ТабДанныеНорм.Объект,
+	ТабДанныеНорм.РемонтнаяГруппа,
+	ТабДанныеНорм.ВидРемонта,
+	ТабДанныеНорм.ДатаНачала,
+	ТабДанныеНорм.ДатаОкончания,
+	ТабДанныеНорм.НормаВремени
+;
+
+////////////////////////////////////////////////////////////////////////////////
+Выбрать
+	ВЫБОР
+		КОГДА ТабЧасов.Часы &gt; ТабЧасов.НормаВремени
+			ТОГДА "Установленный срок превышен"
+		ИНАЧЕ "В пределах установленного срока"
+	КОНЕЦ КАК ВидСрокаКПВР,
+	СУММА(1) КАК ОбщСуммаКПВР
+ИЗ ТабЧасов КАК ТабЧасов
+СГРУППИРОВАТЬ ПО
+	ВЫБОР
+		КОГДА ТабЧасов.Часы &gt; ТабЧасов.НормаВремени
+			ТОГДА "Установленный срок превышен"
+		ИНАЧЕ "В пределах установленного срока"
+	КОНЕЦ
+</query>
+	</dataSet>
+	<totalField>
+		<dataPath>ОбщСуммаКПВР</dataPath>
+		<expression>Сумма(ОбщСуммаКПВР)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ОбщСуммаНСФЗ</dataPath>
+		<expression>Сумма(ОбщСуммаНСФЗ)</expression>
+	</totalField>
+	<parameter>
+		<name>ДатаРемонта</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Дата ремонта</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+		<expression>ТекущаяДата()</expression>
+	</parameter>
+	<parameter>
+		<name>Период</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ВидСрокаНСФЗ</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ОбщСуммаНСФЗ</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ТипДиаграммы</dcscor:parameter>
+					<dcscor:value xsi:type="v8ui:ChartType">Pie</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Заголовок</dcscor:parameter>
+					<dcscor:value xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Подготовка плановых ремонтов по графику</v8:content>
+						</v8:item>
+					</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemChart">
+				<dcsset:series>
+					<dcsset:groupItems>
+						<dcsset:item xsi:type="dcsset:GroupItemField">
+							<dcsset:field>ВидСрокаНСФЗ</dcsset:field>
+							<dcsset:groupType>Items</dcsset:groupType>
+							<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+							<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+							<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+						</dcsset:item>
+					</dcsset:groupItems>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>ВидСрокаНСФЗ</dcsset:field>
+						</dcsset:item>
+					</dcsset:selection>
+					<dcsset:conditionalAppearance>
+						<dcsset:item>
+							<dcsset:selection/>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">ВидСрокаНСФЗ</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="xs:string">Срок наступает</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>ЦветВДиаграмме</dcscor:parameter>
+									<dcscor:value xsi:type="v8ui:Color">web:Chartreuse</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:selection/>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">ВидСрокаНСФЗ</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="xs:string">Срок подошел</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>ЦветВДиаграмме</dcscor:parameter>
+									<dcscor:value xsi:type="v8ui:Color">web:Yellow</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:selection/>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">ВидСрокаНСФЗ</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="xs:string">Срок прошел</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>ЦветВДиаграмме</dcscor:parameter>
+									<dcscor:value xsi:type="v8ui:Color">web:Red</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+					</dcsset:conditionalAppearance>
+				</dcsset:series>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+				<dcsset:outputParameters>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ТипДиаграммы</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:ChartType">Pie3D</dcscor:value>
+					</dcscor:item>
+				</dcsset:outputParameters>
+			</dcsset:item>
+			<dcsset:item xsi:type="dcsset:StructureItemChart">
+				<dcsset:series>
+					<dcsset:groupItems>
+						<dcsset:item xsi:type="dcsset:GroupItemField">
+							<dcsset:field>ВидСрокаКПВР</dcsset:field>
+							<dcsset:groupType>Items</dcsset:groupType>
+							<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+							<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+							<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+						</dcsset:item>
+					</dcsset:groupItems>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>ВидСрокаКПВР</dcsset:field>
+						</dcsset:item>
+					</dcsset:selection>
+					<dcsset:conditionalAppearance>
+						<dcsset:item>
+							<dcsset:selection/>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">ВидСрокаКПВР</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="xs:string">Установленный срок превышен</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>ЦветВДиаграмме</dcscor:parameter>
+									<dcscor:value xsi:type="v8ui:Color">web:Red</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:selection/>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">ВидСрокаКПВР</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="xs:string">В пределах установленного срока</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>ЦветВДиаграмме</dcscor:parameter>
+									<dcscor:value xsi:type="v8ui:Color">web:Chartreuse</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+					</dcsset:conditionalAppearance>
+				</dcsset:series>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ОбщСуммаКПВР</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:outputParameters>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ТипДиаграммы</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:ChartType">Pie3D</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Заголовок</dcscor:parameter>
+						<dcscor:value xsi:type="v8:LocalStringType">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Контроль простоя в ремонте</v8:content>
+							</v8:item>
+						</dcscor:value>
+					</dcscor:item>
+				</dcsset:outputParameters>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

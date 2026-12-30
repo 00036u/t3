@@ -1,0 +1,204 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Перемещение объектов ремонта</v8:content>
+		</v8:item>
+	</Title>
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<ChildItems>
+		<UsualGroup name="ШапкаДокумента" id="45">
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Шапка документа</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Horizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ШапкаДокументаРасширеннаяПодсказка" id="46"/>
+			<ChildItems>
+				<InputField name="Номер" id="1">
+					<DataPath>Объект.Number</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="3"/>
+				</InputField>
+				<InputField name="Дата" id="4">
+					<DataPath>Объект.Date</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="5"/>
+					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="6"/>
+				</InputField>
+				<InputField name="Организация" id="7">
+					<DataPath>Объект.Организация</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ОрганизацияКонтекстноеМеню" id="8"/>
+					<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="9"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<Table name="ОбъектыРемонта" id="10">
+			<Representation>List</Representation>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Объект.ОбъектыРемонта</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="ОбъектыРемонтаКонтекстноеМеню" id="11"/>
+			<AutoCommandBar name="ОбъектыРемонтаКоманднаяПанель" id="12"/>
+			<ExtendedTooltip name="ОбъектыРемонтаРасширеннаяПодсказка" id="13"/>
+			<SearchStringAddition name="ОбъектыРемонтаСтрокаПоиска" id="14">
+				<AdditionSource>
+					<Item>ОбъектыРемонта</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ОбъектыРемонтаСтрокаПоискаКонтекстноеМеню" id="15"/>
+				<ExtendedTooltip name="ОбъектыРемонтаСтрокаПоискаРасширеннаяПодсказка" id="16"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ОбъектыРемонтаСостояниеПросмотра" id="17">
+				<AdditionSource>
+					<Item>ОбъектыРемонта</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ОбъектыРемонтаСостояниеПросмотраКонтекстноеМеню" id="18"/>
+				<ExtendedTooltip name="ОбъектыРемонтаСостояниеПросмотраРасширеннаяПодсказка" id="19"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ОбъектыРемонтаУправлениеПоиском" id="20">
+				<AdditionSource>
+					<Item>ОбъектыРемонта</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ОбъектыРемонтаУправлениеПоискомКонтекстноеМеню" id="21"/>
+				<ExtendedTooltip name="ОбъектыРемонтаУправлениеПоискомРасширеннаяПодсказка" id="22"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="BeforeAddRow">ОбъектыРемонтаПередНачаломДобавления</Event>
+				<Event name="BeforeDeleteRow">ОбъектыРемонтаПередУдалением</Event>
+			</Events>
+			<ChildItems>
+				<LabelField name="ОбъектыРемонтаНомерСтроки" id="23">
+					<DataPath>Объект.ОбъектыРемонта.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ОбъектыРемонтаНомерСтрокиКонтекстноеМеню" id="24"/>
+					<ExtendedTooltip name="ОбъектыРемонтаНомерСтрокиРасширеннаяПодсказка" id="25"/>
+				</LabelField>
+				<InputField name="ОбъектыРемонтаОбъектРемонта" id="26">
+					<DataPath>Объект.ОбъектыРемонта.ОбъектРемонта</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ОбъектыРемонтаОбъектРемонтаКонтекстноеМеню" id="27"/>
+					<ExtendedTooltip name="ОбъектыРемонтаОбъектРемонтаРасширеннаяПодсказка" id="28"/>
+					<Events>
+						<Event name="OnChange">ОбъектыРемонтаОбъектРемонтаПриИзменении</Event>
+					</Events>
+				</InputField>
+				<LabelField name="ОбъектыРемонтаОбъектРемонтаКод" id="56">
+					<DataPath>Объект.ОбъектыРемонта.ОбъектРемонта.Code</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ОбъектыРемонтаОбъектРемонтаКодКонтекстноеМеню" id="57"/>
+					<ExtendedTooltip name="ОбъектыРемонтаОбъектРемонтаКодРасширеннаяПодсказка" id="58"/>
+				</LabelField>
+				<ColumnGroup name="ГруппаОрганизации" id="41">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа организации</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа организации</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ГруппаОрганизацииРасширеннаяПодсказка" id="42"/>
+					<ChildItems>
+						<InputField name="ОбъектыРемонтаТекущаяОрганизация" id="29">
+							<DataPath>Объект.ОбъектыРемонта.ТекущаяОрганизация</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ОбъектыРемонтаТекущаяОрганизацияКонтекстноеМеню" id="30"/>
+							<ExtendedTooltip name="ОбъектыРемонтаТекущаяОрганизацияРасширеннаяПодсказка" id="31"/>
+						</InputField>
+						<InputField name="ОбъектыРемонтаНоваяОрганизация" id="32">
+							<DataPath>Объект.ОбъектыРемонта.НоваяОрганизация</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ОбъектыРемонтаНоваяОрганизацияКонтекстноеМеню" id="33"/>
+							<ExtendedTooltip name="ОбъектыРемонтаНоваяОрганизацияРасширеннаяПодсказка" id="34"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="ГруппаПодразделения" id="43">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа подразделения</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа подразделения</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ГруппаПодразделенияРасширеннаяПодсказка" id="44"/>
+					<ChildItems>
+						<InputField name="ОбъектыРемонтаТекущееПодразделение" id="35">
+							<DataPath>Объект.ОбъектыРемонта.ТекущееПодразделение</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ОбъектыРемонтаТекущееПодразделениеКонтекстноеМеню" id="36"/>
+							<ExtendedTooltip name="ОбъектыРемонтаТекущееПодразделениеРасширеннаяПодсказка" id="37"/>
+						</InputField>
+						<InputField name="ОбъектыРемонтаНовоеПодразделение" id="38">
+							<DataPath>Объект.ОбъектыРемонта.НовоеПодразделение</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ОбъектыРемонтаНовоеПодразделениеКонтекстноеМеню" id="39"/>
+							<ExtendedTooltip name="ОбъектыРемонтаНовоеПодразделениеРасширеннаяПодсказка" id="40"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<InputField name="ОбъектыРемонтаДатаПеремещения" id="50">
+					<DataPath>Объект.ОбъектыРемонта.ДатаПеремещения</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ОбъектыРемонтаДатаПеремещенияКонтекстноеМеню" id="51"/>
+					<ExtendedTooltip name="ОбъектыРемонтаДатаПеремещенияРасширеннаяПодсказка" id="52"/>
+					<Events>
+						<Event name="OnChange">ОбъектыРемонтаДатаПеремещенияПриИзменении</Event>
+					</Events>
+				</InputField>
+			</ChildItems>
+		</Table>
+		<InputField name="Ответственный" id="47">
+			<DataPath>Объект.Ответственный</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<OpenButton>false</OpenButton>
+			<ContextMenu name="ОтветственныйКонтекстноеМеню" id="48"/>
+			<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="49"/>
+		</InputField>
+		<InputField name="Комментарий" id="53">
+			<DataPath>Объект.Комментарий</DataPath>
+			<ContextMenu name="КомментарийКонтекстноеМеню" id="54"/>
+			<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="55"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.ит_ПеремещениеОбъектовРемонта</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+	</Attributes>
+</Form>

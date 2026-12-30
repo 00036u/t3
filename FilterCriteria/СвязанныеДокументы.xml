@@ -1,0 +1,85 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<FilterCriterion uuid="3ea32c65-895c-4b3f-9a00-b8a4a06639f5">
+		<InternalInfo>
+			<xr:GeneratedType name="FilterCriterionManager.СвязанныеДокументы" category="Manager">
+				<xr:TypeId>9164656a-e47b-404b-84cf-e68e73ddb83d</xr:TypeId>
+				<xr:ValueId>3a8a02ae-6564-4dfa-bf83-bf5764b68d6a</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="FilterCriterionList.СвязанныеДокументы" category="List">
+				<xr:TypeId>ca827a86-2114-4929-a398-5820c8ce71b4</xr:TypeId>
+				<xr:ValueId>c622f4c1-df57-4906-b95a-032133712a3c</xr:ValueId>
+			</xr:GeneratedType>
+		</InternalInfo>
+		<Properties>
+			<Name>СвязанныеДокументы</Name>
+			<Synonym>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Связанные документы</v8:content>
+				</v8:item>
+			</Synonym>
+			<Comment/>
+			<Type>
+				<v8:TypeSet>cfg:DocumentRef</v8:TypeSet>
+			</Type>
+			<UseStandardCommands>false</UseStandardCommands>
+			<Content>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.ВнутреннийЗаказ.Attribute.ДокументОснование</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.ЗаказПокупателя.Attribute.ДокументОснование</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.ЗаказПоставщику.Attribute.ДокументОснование</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.КорректировкаВнутреннегоЗаказа.Attribute.ВнутреннийЗаказ</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.ПеремещениеТоваров.Attribute.ВнутреннийЗаказ</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.ПеремещениеТоваров.Attribute.ДокументОснование</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.ПоступлениеТоваровУслуг.TabularSection.Товары.Attribute.ЗаказПоставщику</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.ПриходныйОрдерНаТовары.Attribute.ЗаказПоставщику</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.РасходныйОрдерНаТовары.Attribute.ДокументОснование</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.ТребованиеНакладная.Attribute.ДокументОснование</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.торо_АктОВыполненииЭтапаРабот.TabularSection.ДокументыОснования.Attribute.ДокументОснование</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.торо_ВыявленныеДефекты.Attribute.ДокументОснование</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.торо_ВыявленныеДефекты.TabularSection.ДокументыОснования.Attribute.ДокументОснование</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.торо_ЗаявкаНаРемонт.Attribute.ДокументОснование</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.торо_ЗаявкаНаРемонт.TabularSection.ДокументыОснования.Attribute.ДокументОснование</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.торо_НарядНаВыполнениеРемонтныхРабот.Attribute.ЗаявкаНаРемонт</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.торо_НарядНаВыполнениеРемонтныхРабот.TabularSection.ДокументыОснования.Attribute.ДокументОснование</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.торо_ПланГрафикРемонта.Attribute.ДокументОснование</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.торо_ПланГрафикРемонтаИстория.Attribute.ДействующийГрафик</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.торо_СостоянияОбъектовРемонта.Attribute.ДокументОснование</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.торо_УчетКонтролируемыхПоказателей.Attribute.ДокументОснование</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.торо_УчетНаработкиОборудования.Attribute.ДокументОснование</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.торо_КорректировкаЗаявкиНаВыполнениеРемонтныхРабот.Attribute.ДокументОснование</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.торо_НарядНаРегламентноеМероприятие.TabularSection.ДокументыОснования.Attribute.ДокументОснование</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.торо_АктОВыполненииРегламентногоМероприятия.TabularSection.ДокументыОснования.Attribute.ДокументОснование</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.торо_ЗакрытиеЗаявокИРемонтов.TabularSection.ЗакрываемыеЗаявки.Attribute.Заявка</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.этпЛот.Attribute.ДокументОснование</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.этпТорговаяПроцедура.Attribute.ДокументОснование</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.этпТорговаяПроцедура.Attribute.ит_ДокументПланирования</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.ит_АктОРасследованииАварий.Attribute.ДокументОснование</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.ит_БюджетРемонтов.Attribute.ДокументОснование</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.ит_БюджетРемонтов.TabularSection.ДокументыОснования.Attribute.ДокументОснование</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.итВнутригрупповоеПеремещение.Attribute.ДокументОснование</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.ит_КонкурентныйЛист.Attribute.ДокументОснование</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.ит_ПланЗакупок.Attribute.БюджетРемонтов</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.ит_ПланЗакупок.TabularSection.Потребности.Attribute.ДокументОснование</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.ит_СпецификацияПоставщика.Attribute.ДокументОснование</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.ит_СпецификацияПоставщика.TabularSection.Номенклатура.Attribute.КонкурентныйЛист</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.ит_СпецификацияПоставщика.TabularSection.Номенклатура.Attribute.ПланЗакупок</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.ит_СпецификацияПоставщика.TabularSection.Номенклатура.Attribute.ДокументКорректировки</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.ит_ЗаявкаНаОперацию.TabularSection.Номенклатура.Attribute.ВнутреннийЗаказ</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.ит_ЗаявкаНаОплату.TabularSection.УИДСпецификаций.Attribute.Спецификация</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.ит_ЗаявкаНаОплату.TabularSection.УИДПоступлений.Attribute.Поступление</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.ит_АктВходногоКонтроля.Attribute.Спецификация</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.ит_ЗаданиеНаОтгрузку.Attribute.Спецификация</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.ит_ЗаявкаНаПеревозку.Attribute.ДокументОснование</xr:Item>
+			</Content>
+			<DefaultForm>FilterCriterion.СвязанныеДокументы.Form.ФормаСписка</DefaultForm>
+			<AuxiliaryForm/>
+			<ListPresentation/>
+			<ExtendedListPresentation/>
+			<Explanation/>
+		</Properties>
+		<ChildObjects>
+			<Form>ФормаСписка</Form>
+		</ChildObjects>
+	</FilterCriterion>
+</MetaDataObject>

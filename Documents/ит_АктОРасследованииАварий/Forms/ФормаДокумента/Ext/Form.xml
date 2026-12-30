@@ -1,0 +1,821 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Акт о расследовании аварии</v8:content>
+		</v8:item>
+	</Title>
+	<Group>Horizontal</Group>
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаРегистрСведенийит_СогласованиеОткрытьПоЗначениюДокумент" id="169">
+				<Type>CommandBarButton</Type>
+				<Representation>PictureAndText</Representation>
+				<CommandName>InformationRegister.ит_Согласование.StandardCommand.OpenByValue.Документ</CommandName>
+				<DataPath>Объект.Ref</DataPath>
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Согласование</v8:content>
+					</v8:item>
+				</Title>
+				<ExtendedTooltip name="ФормаРегистрСведенийит_СогласованиеОткрытьПоЗначениюДокументРасширеннаяПодсказка" id="170"/>
+			</Button>
+			<Button name="ФормаПечать" id="91">
+				<Type>CommandBarButton</Type>
+				<Representation>PictureAndText</Representation>
+				<CommandName>Form.Command.Печать</CommandName>
+				<Picture>
+					<xr:Ref>StdPicture.Print</xr:Ref>
+					<xr:LoadTransparent>true</xr:LoadTransparent>
+				</Picture>
+				<ExtendedTooltip name="ФормаПечатьРасширеннаяПодсказка" id="92"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnReadAtServer">ПриЧтенииНаСервере</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<Pages name="Страницы" id="32">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы</v8:content>
+				</v8:item>
+			</ToolTip>
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="СтраницыРасширеннаяПодсказка" id="33"/>
+			<ChildItems>
+				<Page name="грОбщее" id="34">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Общее</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Гр общее</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="грОбщееРасширеннаяПодсказка" id="35"/>
+					<ChildItems>
+						<UsualGroup name="Группа6" id="36">
+							<Group>Horizontal</Group>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа6РасширеннаяПодсказка" id="37"/>
+							<ChildItems>
+								<UsualGroup name="Группа1" id="22">
+									<Group>Vertical</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="23"/>
+									<ChildItems>
+										<InputField name="Номер" id="1">
+											<DataPath>Объект.Number</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+											<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="3"/>
+										</InputField>
+										<InputField name="Дата" id="4">
+											<DataPath>Объект.Date</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ДатаКонтекстноеМеню" id="5"/>
+											<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="6"/>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="Группа2" id="24">
+									<Group>Vertical</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="25"/>
+									<ChildItems>
+										<InputField name="Организация" id="7">
+											<DataPath>Объект.Организация</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ОрганизацияКонтекстноеМеню" id="8"/>
+											<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="9"/>
+										</InputField>
+										<InputField name="ПодразделениеОрганизации" id="10">
+											<DataPath>Объект.Подразделение</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ПодразделениеОрганизацииКонтекстноеМеню" id="11"/>
+											<ExtendedTooltip name="ПодразделениеОрганизацииРасширеннаяПодсказка" id="12"/>
+										</InputField>
+										<InputField name="ДокументОснование" id="171">
+											<DataPath>Объект.ДокументОснование</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<ContextMenu name="ДокументОснованиеКонтекстноеМеню" id="172"/>
+											<ExtendedTooltip name="ДокументОснованиеРасширеннаяПодсказка" id="173"/>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="Группа3" id="26">
+							<Group>Horizontal</Group>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="27"/>
+							<ChildItems>
+								<InputField name="ДатаИнцидента" id="163">
+									<DataPath>Объект.ДатаИнцидента</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<ContextMenu name="ДатаИнцидентаКонтекстноеМеню" id="164"/>
+									<ExtendedTooltip name="ДатаИнцидентаРасширеннаяПодсказка" id="165"/>
+								</InputField>
+								<InputField name="ОбъектРемонта" id="16">
+									<DataPath>Объект.ОбъектРемонта</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ОбъектРемонтаКонтекстноеМеню" id="17"/>
+									<ExtendedTooltip name="ОбъектРемонтаРасширеннаяПодсказка" id="18"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="Группа11" id="182">
+							<Group>Horizontal</Group>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа11РасширеннаяПодсказка" id="183"/>
+							<ChildItems>
+								<LabelField name="Статус" id="179">
+									<DataPath>Статус</DataPath>
+									<HorizontalStretch>true</HorizontalStretch>
+									<TextColor>web:RoyalBlue</TextColor>
+									<ContextMenu name="СтатусКонтекстноеМеню" id="180"/>
+									<ExtendedTooltip name="СтатусРасширеннаяПодсказка" id="181"/>
+								</LabelField>
+							</ChildItems>
+						</UsualGroup>
+						<LabelDecoration name="Декорация1" id="85">
+							<VerticalStretch>true</VerticalStretch>
+							<ContextMenu name="Декорация1КонтекстноеМеню" id="86"/>
+							<ExtendedTooltip name="Декорация1РасширеннаяПодсказка" id="87"/>
+						</LabelDecoration>
+						<UsualGroup name="Группа5" id="113">
+							<Group>Vertical</Group>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа5РасширеннаяПодсказка" id="114"/>
+							<ChildItems>
+								<InputField name="Комментарий" id="174">
+									<DataPath>Объект.Комментарий</DataPath>
+									<ContextMenu name="КомментарийКонтекстноеМеню" id="175"/>
+									<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="176"/>
+								</InputField>
+								<UsualGroup name="Группа10" id="177">
+									<Group>Horizontal</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа10РасширеннаяПодсказка" id="178"/>
+									<ChildItems>
+										<InputField name="Ответственный" id="13">
+											<DataPath>Объект.Ответственный</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ОтветственныйКонтекстноеМеню" id="14"/>
+											<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="15"/>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+				<Page name="грКомиссия" id="40">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Комиссия</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Гр комиссия</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="грКомиссияРасширеннаяПодсказка" id="41"/>
+					<ChildItems>
+						<LabelDecoration name="Декорация9" id="138">
+							<Width>50</Width>
+							<TextColor>#3F5094</TextColor>
+							<Font ref="sys:DefaultGUIFont" height="9" kind="WindowsFont"/>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Укажите состав комиссии.</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="Декорация9КонтекстноеМеню" id="139"/>
+							<ExtendedTooltip name="Декорация9РасширеннаяПодсказка" id="140"/>
+						</LabelDecoration>
+						<LabelDecoration name="Декорация10" id="141">
+							<ContextMenu name="Декорация10КонтекстноеМеню" id="142"/>
+							<ExtendedTooltip name="Декорация10РасширеннаяПодсказка" id="143"/>
+						</LabelDecoration>
+						<InputField name="ПредседательКомиссии" id="42">
+							<DataPath>Объект.ПредседательКомиссии</DataPath>
+							<ContextMenu name="ПредседательКомиссииКонтекстноеМеню" id="43"/>
+							<ExtendedTooltip name="ПредседательКомиссииРасширеннаяПодсказка" id="44"/>
+						</InputField>
+						<Table name="СоставКомиссии" id="45">
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>Объект.СоставКомиссии</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="СоставКомиссииКонтекстноеМеню" id="46"/>
+							<AutoCommandBar name="СоставКомиссииКоманднаяПанель" id="47"/>
+							<ExtendedTooltip name="СоставКомиссииРасширеннаяПодсказка" id="48"/>
+							<SearchStringAddition name="СоставКомиссииСтрокаПоиска" id="49">
+								<AdditionSource>
+									<Item>СоставКомиссии</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СоставКомиссииСтрокаПоискаКонтекстноеМеню" id="52"/>
+								<ExtendedTooltip name="СоставКомиссииСтрокаПоискаРасширеннаяПодсказка" id="53"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="СоставКомиссииСостояниеПросмотра" id="54">
+								<AdditionSource>
+									<Item>СоставКомиссии</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СоставКомиссииСостояниеПросмотраКонтекстноеМеню" id="57"/>
+								<ExtendedTooltip name="СоставКомиссииСостояниеПросмотраРасширеннаяПодсказка" id="58"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="СоставКомиссииУправлениеПоиском" id="59">
+								<AdditionSource>
+									<Item>СоставКомиссии</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="СоставКомиссииУправлениеПоискомКонтекстноеМеню" id="62"/>
+								<ExtendedTooltip name="СоставКомиссииУправлениеПоискомРасширеннаяПодсказка" id="63"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="СоставКомиссииНомерСтроки" id="64">
+									<DataPath>Объект.СоставКомиссии.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СоставКомиссииНомерСтрокиКонтекстноеМеню" id="65"/>
+									<ExtendedTooltip name="СоставКомиссииНомерСтрокиРасширеннаяПодсказка" id="66"/>
+								</LabelField>
+								<InputField name="СоставКомиссииСотрудник" id="67">
+									<DataPath>Объект.СоставКомиссии.Сотрудник</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Члены комиссии:</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СоставКомиссииСотрудникКонтекстноеМеню" id="68"/>
+									<ExtendedTooltip name="СоставКомиссииСотрудникРасширеннаяПодсказка" id="69"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="грОбстоятельстваИнцидента" id="70">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Обстоятельства инцидента</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Гр обстоятельства инцидента</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="грОбстоятельстваИнцидентаРасширеннаяПодсказка" id="71"/>
+					<ChildItems>
+						<LabelDecoration name="Декорация3" id="120">
+							<TextColor>#3F5094</TextColor>
+							<Font ref="sys:DefaultGUIFont" height="9" kind="WindowsFont"/>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Указывается: время, место, вид выполняемых работ, при котором произошел инцидент.</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="Декорация3КонтекстноеМеню" id="121"/>
+							<ExtendedTooltip name="Декорация3РасширеннаяПодсказка" id="122"/>
+						</LabelDecoration>
+						<InputField name="ОбстоятельстваИнцидента" id="93">
+							<DataPath>Объект.ОбстоятельстваИнцидента</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<ContextMenu name="ОбстоятельстваИнцидентаКонтекстноеМеню" id="94"/>
+							<ExtendedTooltip name="ОбстоятельстваИнцидентаРасширеннаяПодсказка" id="95"/>
+						</InputField>
+					</ChildItems>
+				</Page>
+				<Page name="грПредшествовавшиеОбстоятельства" id="72">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Предшествовавшие обстоятельства</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Гр предшествовавшие обстоятельства</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="грПредшествовавшиеОбстоятельстваРасширеннаяПодсказка" id="73"/>
+					<ChildItems>
+						<LabelDecoration name="Декорация4" id="123">
+							<TextColor>#3F5094</TextColor>
+							<Font ref="sys:DefaultGUIFont" height="9" kind="WindowsFont"/>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Отражаются условия работы поднадзорного объекта и технического устройства до инцидента, кто руководил работой, квалификация обслуживающего персонала.</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="Декорация4КонтекстноеМеню" id="124"/>
+							<ExtendedTooltip name="Декорация4РасширеннаяПодсказка" id="125"/>
+						</LabelDecoration>
+						<InputField name="ОбстоятельстваПредшествовавшие" id="96">
+							<DataPath>Объект.ОбстоятельстваПредшествовавшие</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<ContextMenu name="ОбстоятельстваПредшествовавшиеКонтекстноеМеню" id="97"/>
+							<ExtendedTooltip name="ОбстоятельстваПредшествовавшиеРасширеннаяПодсказка" id="98"/>
+						</InputField>
+					</ChildItems>
+				</Page>
+				<Page name="грПричинаИнцидента" id="74">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Причина инцидента</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Гр причина инцидента</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="грПричинаИнцидентаРасширеннаяПодсказка" id="75"/>
+					<ChildItems>
+						<LabelDecoration name="Декорация5" id="126">
+							<TextColor>#3F5094</TextColor>
+							<Font ref="sys:DefaultGUIFont" height="9" kind="WindowsFont"/>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Указываются: неисправность, неправильная установка или конструктивные недостатки, заводской брак, несоблюдение технологии, отсутствие надлежащего технического надзора, допуск к работе необученного обслуживающего персонала, нарушения технических инструкций.</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="Декорация5КонтекстноеМеню" id="127"/>
+							<ExtendedTooltip name="Декорация5РасширеннаяПодсказка" id="128"/>
+						</LabelDecoration>
+						<InputField name="ПричинаИнцидента" id="99">
+							<DataPath>Объект.ПричинаИнцидента</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<ContextMenu name="ПричинаИнцидентаКонтекстноеМеню" id="100"/>
+							<ExtendedTooltip name="ПричинаИнцидентаРасширеннаяПодсказка" id="101"/>
+						</InputField>
+					</ChildItems>
+				</Page>
+				<Page name="грМероприятияПоУстранению" id="76">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Мероприятия по устранению причин</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Гр мероприятия по устранению</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="грМероприятияПоУстранениюРасширеннаяПодсказка" id="77"/>
+					<ChildItems>
+						<LabelDecoration name="Декорация6" id="129">
+							<TextColor>#3F5094</TextColor>
+							<Font ref="sys:DefaultGUIFont" height="9" kind="WindowsFont"/>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Предлагаемые мероприятия должны состоять из мер по ликвидации и предупреждению инцидента по аналогичным причинам. Для каждого мероприятия устанавливаются срок исполнения и ответственное лицо.</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="Декорация6КонтекстноеМеню" id="130"/>
+							<ExtendedTooltip name="Декорация6РасширеннаяПодсказка" id="131"/>
+						</LabelDecoration>
+						<InputField name="МероприятияПоУстранению" id="102">
+							<DataPath>Объект.МероприятияПоУстранению</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<ContextMenu name="МероприятияПоУстранениюКонтекстноеМеню" id="103"/>
+							<ExtendedTooltip name="МероприятияПоУстранениюРасширеннаяПодсказка" id="104"/>
+						</InputField>
+					</ChildItems>
+				</Page>
+				<Page name="грЗаключение" id="78">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Заключение</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Гр заключение</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="грЗаключениеРасширеннаяПодсказка" id="79"/>
+					<ChildItems>
+						<LabelDecoration name="Декорация7" id="132">
+							<TextColor>#3F5094</TextColor>
+							<Font ref="sys:DefaultGUIFont" height="9" kind="WindowsFont"/>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Указываются виновные лица, ответственные за свои действия или бездействие, которые привели к инциденту. Указать, какие требования нормативных правовых актов не выполнены или нарушены данными лицами.</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="Декорация7КонтекстноеМеню" id="133"/>
+							<ExtendedTooltip name="Декорация7РасширеннаяПодсказка" id="134"/>
+						</LabelDecoration>
+						<InputField name="Заключение" id="105">
+							<DataPath>Объект.Заключение</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<ContextMenu name="ЗаключениеКонтекстноеМеню" id="106"/>
+							<ExtendedTooltip name="ЗаключениеРасширеннаяПодсказка" id="107"/>
+						</InputField>
+					</ChildItems>
+				</Page>
+				<Page name="грМатериалы" id="80">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Материалы</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Гр материалы</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="грМатериалыРасширеннаяПодсказка" id="81"/>
+					<ChildItems>
+						<UsualGroup name="Группа9" id="158">
+							<Group>Horizontal</Group>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа9РасширеннаяПодсказка" id="159"/>
+							<ChildItems>
+								<UsualGroup name="Группа8" id="148">
+									<Visible>false</Visible>
+									<Group>Vertical</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа8РасширеннаяПодсказка" id="149"/>
+									<ChildItems>
+										<LabelDecoration name="Декорация2" id="117">
+											<TextColor>#3F5094</TextColor>
+											<Font ref="sys:DefaultGUIFont" height="9" kind="WindowsFont"/>
+											<ContextMenu name="Декорация2КонтекстноеМеню" id="118"/>
+											<ExtendedTooltip name="Декорация2РасширеннаяПодсказка" id="119"/>
+										</LabelDecoration>
+										<UsualGroup name="Группа4" id="144">
+											<Group>Vertical</Group>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="Группа4РасширеннаяПодсказка" id="145"/>
+											<ChildItems>
+												<Button name="ДобавитьАктРасследования" id="115">
+													<Type>UsualButton</Type>
+													<Representation>Text</Representation>
+													<CommandName>Form.Command.ДобавитьАктРасследования</CommandName>
+													<Picture>
+														<xr:Abs>Picture.png</xr:Abs>
+														<xr:LoadTransparent>false</xr:LoadTransparent>
+													</Picture>
+													<ExtendedTooltip name="ДобавитьАктРасследованияРасширеннаяПодсказка" id="116"/>
+												</Button>
+												<Button name="ОткрытьАктРасследования" id="156">
+													<Type>UsualButton</Type>
+													<Representation>Text</Representation>
+													<CommandName>Form.Command.ОткрытьАктРасследования</CommandName>
+													<Picture>
+														<xr:Abs>Picture.png</xr:Abs>
+														<xr:LoadTransparent>false</xr:LoadTransparent>
+													</Picture>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Открыть акт расследования</v8:content>
+														</v8:item>
+													</Title>
+													<ExtendedTooltip name="ОткрытьАктРасследованияРасширеннаяПодсказка" id="157"/>
+												</Button>
+											</ChildItems>
+										</UsualGroup>
+										<LabelDecoration name="Декорация8" id="135">
+											<ContextMenu name="Декорация8КонтекстноеМеню" id="136"/>
+											<ExtendedTooltip name="Декорация8РасширеннаяПодсказка" id="137"/>
+										</LabelDecoration>
+									</ChildItems>
+								</UsualGroup>
+								<LabelDecoration name="Декорация12" id="166">
+									<Width>10</Width>
+									<ContextMenu name="Декорация12КонтекстноеМеню" id="167"/>
+									<ExtendedTooltip name="Декорация12РасширеннаяПодсказка" id="168"/>
+								</LabelDecoration>
+								<UsualGroup name="Группа7" id="146">
+									<Visible>false</Visible>
+									<Group>Vertical</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа7РасширеннаяПодсказка" id="147"/>
+									<ChildItems>
+										<LabelDecoration name="Декорация11" id="160">
+											<TextColor>#3F5094</TextColor>
+											<Font ref="sys:DefaultGUIFont" height="9" kind="WindowsFont"/>
+											<ContextMenu name="Декорация11КонтекстноеМеню" id="161"/>
+											<ExtendedTooltip name="Декорация11РасширеннаяПодсказка" id="162"/>
+										</LabelDecoration>
+										<Button name="ДобавитьМатериалыРасследования" id="108">
+											<Type>UsualButton</Type>
+											<Representation>Text</Representation>
+											<CommandName>Form.Command.ДобавитьМатериалыРасследования</CommandName>
+											<Picture>
+												<xr:Abs>Picture.png</xr:Abs>
+												<xr:LoadTransparent>false</xr:LoadTransparent>
+											</Picture>
+											<ExtendedTooltip name="ДобавитьМатериалыРасследованияРасширеннаяПодсказка" id="109"/>
+										</Button>
+										<Button name="СкачатьМатериалыРасследования" id="154">
+											<Type>UsualButton</Type>
+											<Representation>Text</Representation>
+											<CommandName>Form.Command.СкачатьМатериалыРасследования</CommandName>
+											<Picture>
+												<xr:Abs>Picture.png</xr:Abs>
+												<xr:LoadTransparent>false</xr:LoadTransparent>
+											</Picture>
+											<ExtendedTooltip name="СкачатьМатериалыРасследованияРасширеннаяПодсказка" id="155"/>
+										</Button>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="Группа12" id="214">
+							<Group>Horizontal</Group>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа12РасширеннаяПодсказка" id="215"/>
+							<ChildItems>
+								<Button name="ОбщаяКомандаПрисоединенныеФайлы" id="216">
+									<Type>UsualButton</Type>
+									<Height>1</Height>
+									<CommandName>CommonCommand.ПрисоединенныеФайлы</CommandName>
+									<DataPath>Объект.Ref</DataPath>
+									<ExtendedTooltip name="ОбщаяКомандаПрисоединенныеФайлыРасширеннаяПодсказка" id="217"/>
+								</Button>
+								<LabelDecoration name="Декорация14" id="218">
+									<ContextMenu name="Декорация14КонтекстноеМеню" id="219"/>
+									<ExtendedTooltip name="Декорация14РасширеннаяПодсказка" id="220"/>
+								</LabelDecoration>
+								<InputField name="ПриложениеКоличествоЛистов" id="110">
+									<DataPath>Объект.ПриложениеКоличествоЛистов</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Приложение (количество листов)</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ПриложениеКоличествоЛистовКонтекстноеМеню" id="111"/>
+									<ExtendedTooltip name="ПриложениеКоличествоЛистовРасширеннаяПодсказка" id="112"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+				<Page name="грОтветственныеЗаРемонт" id="184">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Ответственные за гарантийный ремонт</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Гр ответственные за ремонт</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="грОтветственныеЗаРемонтРасширеннаяПодсказка" id="185"/>
+					<ChildItems>
+						<LabelDecoration name="Декорация13" id="205">
+							<TextColor>#3F5094</TextColor>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Ответственные за гарантийный ремонт:</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="Декорация13КонтекстноеМеню" id="206"/>
+							<ExtendedTooltip name="Декорация13РасширеннаяПодсказка" id="207"/>
+						</LabelDecoration>
+						<Table name="ОтветственныеЗаРемонт" id="186">
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>Объект.ОтветственныеЗаРемонт</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ОтветственныеЗаРемонтКонтекстноеМеню" id="187"/>
+							<AutoCommandBar name="ОтветственныеЗаРемонтКоманднаяПанель" id="188">
+								<Autofill>false</Autofill>
+							</AutoCommandBar>
+							<ExtendedTooltip name="ОтветственныеЗаРемонтРасширеннаяПодсказка" id="189"/>
+							<SearchStringAddition name="ОтветственныеЗаРемонтСтрокаПоиска" id="190">
+								<AdditionSource>
+									<Item>ОтветственныеЗаРемонт</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ОтветственныеЗаРемонтСтрокаПоискаКонтекстноеМеню" id="191"/>
+								<ExtendedTooltip name="ОтветственныеЗаРемонтСтрокаПоискаРасширеннаяПодсказка" id="192"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ОтветственныеЗаРемонтСостояниеПросмотра" id="193">
+								<AdditionSource>
+									<Item>ОтветственныеЗаРемонт</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ОтветственныеЗаРемонтСостояниеПросмотраКонтекстноеМеню" id="194"/>
+								<ExtendedTooltip name="ОтветственныеЗаРемонтСостояниеПросмотраРасширеннаяПодсказка" id="195"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ОтветственныеЗаРемонтУправлениеПоиском" id="196">
+								<AdditionSource>
+									<Item>ОтветственныеЗаРемонт</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ОтветственныеЗаРемонтУправлениеПоискомКонтекстноеМеню" id="197"/>
+								<ExtendedTooltip name="ОтветственныеЗаРемонтУправлениеПоискомРасширеннаяПодсказка" id="198"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="OnEditEnd">ОтветственныеЗаРемонтПриОкончанииРедактирования</Event>
+								<Event name="OnStartEdit">ОтветственныеЗаРемонтПриНачалеРедактирования</Event>
+							</Events>
+							<ChildItems>
+								<LabelField name="ОтветственныеЗаРемонтНомерСтроки" id="199">
+									<DataPath>Объект.ОтветственныеЗаРемонт.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ОтветственныеЗаРемонтНомерСтрокиКонтекстноеМеню" id="200"/>
+									<ExtendedTooltip name="ОтветственныеЗаРемонтНомерСтрокиРасширеннаяПодсказка" id="201"/>
+								</LabelField>
+								<InputField name="ОтветственныеЗаРемонтСотрудник" id="202">
+									<DataPath>Объект.ОтветственныеЗаРемонт.Сотрудник</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ОтветственныеЗаРемонтСотрудникКонтекстноеМеню" id="203"/>
+									<ExtendedTooltip name="ОтветственныеЗаРемонтСотрудникРасширеннаяПодсказка" id="204"/>
+								</InputField>
+								<InputField name="ОтветственныеЗаРемонтКвалификация" id="208">
+									<DataPath>Объект.ОтветственныеЗаРемонт.Квалификация</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ОтветственныеЗаРемонтКвалификацияКонтекстноеМеню" id="209"/>
+									<ExtendedTooltip name="ОтветственныеЗаРемонтКвалификацияРасширеннаяПодсказка" id="210"/>
+								</InputField>
+								<InputField name="ОтветственныеЗаРемонтРазряд" id="211">
+									<DataPath>Объект.ОтветственныеЗаРемонт.Разряд</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ОтветственныеЗаРемонтРазрядКонтекстноеМеню" id="212"/>
+									<ExtendedTooltip name="ОтветственныеЗаРемонтРазрядРасширеннаяПодсказка" id="213"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.ит_АктОРасследованииАварий</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+		<Attribute name="Статус" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Статус</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:EnumRef.ит_СтатусыСогласования</v8:Type>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="Печать" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Печать</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Печать</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Печать</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ДобавитьМатериалыРасследования" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Добавить материалы технического расследования</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Добавить материалы расследования</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ДобавитьМатериалыРасследования</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ДобавитьАктРасследования" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Добавить акт расследования</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Добавить акт расследования</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ДобавитьАктРасследования</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="СкачатьМатериалыРасследования" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Скачать материалы расследования</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Скачать материалы расследования</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СкачатьМатериалыРасследования</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ОткрытьАктРасследования" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть акт расследования</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть акт расследования</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СкачатьАктРасследования</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

@@ -1,0 +1,358 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаОтменаПроведения" id="84">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.UndoPosting</CommandName>
+				<ExtendedTooltip name="ФормаОтменаПроведенияРасширеннаяПодсказка" id="85"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="BeforeClose">ПередЗакрытием</Event>
+		<Event name="BeforeWrite">ПередЗаписью</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Группа3" id="92">
+			<Group>Vertical</Group>
+			<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="93"/>
+		</UsualGroup>
+		<UsualGroup name="Группа1" id="77">
+			<Group>Horizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="78"/>
+			<ChildItems>
+				<InputField name="Номер" id="1">
+					<DataPath>Объект.Number</DataPath>
+					<Visible>false</Visible>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="3"/>
+				</InputField>
+				<InputField name="Дата" id="4">
+					<DataPath>Объект.Date</DataPath>
+					<Visible>false</Visible>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="5"/>
+					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="6"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Группа2" id="79">
+			<Group>Horizontal</Group>
+			<Representation>StrongSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="80"/>
+			<ChildItems>
+				<InputField name="Организация" id="10">
+					<DataPath>Объект.Организация</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ОрганизацияКонтекстноеМеню" id="11"/>
+					<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="12"/>
+					<Events>
+						<Event name="OnChange">ОрганизацияПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="ПериодПланирования" id="81">
+					<DataPath>Объект.ПериодПланирования</DataPath>
+					<ContextMenu name="ПериодПланированияКонтекстноеМеню" id="82"/>
+					<ExtendedTooltip name="ПериодПланированияРасширеннаяПодсказка" id="83"/>
+					<Events>
+						<Event name="OnChange">ПериодПланированияПриИзменении</Event>
+					</Events>
+				</InputField>
+				<LabelField name="ПериодПланированияНадпись" id="89">
+					<DataPath>Объект.ПериодПланирования</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content> </v8:content>
+						</v8:item>
+					</Title>
+					<TitleLocation>None</TitleLocation>
+					<Width>5</Width>
+					<Format>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ДФ=yyyy</v8:content>
+						</v8:item>
+					</Format>
+					<TextColor>web:MediumSeaGreen</TextColor>
+					<Font ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+					<ContextMenu name="ПериодПланированияНадписьКонтекстноеМеню" id="90"/>
+					<ExtendedTooltip name="ПериодПланированияНадписьРасширеннаяПодсказка" id="91"/>
+				</LabelField>
+				<LabelDecoration name="Декорация1" id="100">
+					<HorizontalStretch>true</HorizontalStretch>
+					<ContextMenu name="Декорация1КонтекстноеМеню" id="101"/>
+					<ExtendedTooltip name="Декорация1РасширеннаяПодсказка" id="102"/>
+				</LabelDecoration>
+				<CheckBoxField name="Заблокирован" id="97">
+					<DataPath>Объект.Заблокирован</DataPath>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЗаблокированКонтекстноеМеню" id="98"/>
+					<ExtendedTooltip name="ЗаблокированРасширеннаяПодсказка" id="99"/>
+					<Events>
+						<Event name="OnChange">УтвержденПриИзменении</Event>
+					</Events>
+				</CheckBoxField>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="ТипДанных" id="7">
+			<DataPath>Объект.ТипДанныхЖурнал</DataPath>
+			<Visible>false</Visible>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ТипДанныхКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="ТипДанныхРасширеннаяПодсказка" id="9"/>
+		</InputField>
+		<Table name="ДанныеПланирования" id="16">
+			<Representation>List</Representation>
+			<Width>10</Width>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Объект.ДанныеПланирования</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="ДанныеПланированияКонтекстноеМеню" id="17"/>
+			<AutoCommandBar name="ДанныеПланированияКоманднаяПанель" id="18"/>
+			<ExtendedTooltip name="ДанныеПланированияРасширеннаяПодсказка" id="19"/>
+			<SearchStringAddition name="ДанныеПланированияСтрокаПоиска" id="20">
+				<AdditionSource>
+					<Item>ДанныеПланирования</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ДанныеПланированияСтрокаПоискаКонтекстноеМеню" id="23"/>
+				<ExtendedTooltip name="ДанныеПланированияСтрокаПоискаРасширеннаяПодсказка" id="24"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ДанныеПланированияСостояниеПросмотра" id="25">
+				<AdditionSource>
+					<Item>ДанныеПланирования</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ДанныеПланированияСостояниеПросмотраКонтекстноеМеню" id="28"/>
+				<ExtendedTooltip name="ДанныеПланированияСостояниеПросмотраРасширеннаяПодсказка" id="29"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ДанныеПланированияУправлениеПоиском" id="30">
+				<AdditionSource>
+					<Item>ДанныеПланирования</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ДанныеПланированияУправлениеПоискомКонтекстноеМеню" id="33"/>
+				<ExtendedTooltip name="ДанныеПланированияУправлениеПоискомРасширеннаяПодсказка" id="34"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="OnEditEnd">ДанныеПланированияПриОкончанииРедактирования</Event>
+			</Events>
+			<ChildItems>
+				<LabelField name="ДанныеПланированияНомерСтроки" id="35">
+					<DataPath>Объект.ДанныеПланирования.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<Width>3</Width>
+					<ContextMenu name="ДанныеПланированияНомерСтрокиКонтекстноеМеню" id="36"/>
+					<ExtendedTooltip name="ДанныеПланированияНомерСтрокиРасширеннаяПодсказка" id="37"/>
+				</LabelField>
+				<InputField name="ДанныеПланированияПоказатель" id="38">
+					<DataPath>Объект.ДанныеПланирования.Показатель</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДанныеПланированияПоказательКонтекстноеМеню" id="39"/>
+					<ExtendedTooltip name="ДанныеПланированияПоказательРасширеннаяПодсказка" id="40"/>
+				</InputField>
+				<LabelField name="ДанныеПланированияПоказательЕдиницаИзмерения" id="86">
+					<DataPath>Объект.ДанныеПланирования.Показатель.ЕдиницаИзмерения</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<Width>10</Width>
+					<ContextMenu name="ДанныеПланированияПоказательЕдиницаИзмеренияКонтекстноеМеню" id="87"/>
+					<ExtendedTooltip name="ДанныеПланированияПоказательЕдиницаИзмеренияРасширеннаяПодсказка" id="88"/>
+				</LabelField>
+				<InputField name="ДанныеПланированияКоличество1" id="41">
+					<DataPath>Объект.ДанныеПланирования.Количество1</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Январь</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<Width>10</Width>
+					<ContextMenu name="ДанныеПланированияКоличество1КонтекстноеМеню" id="42"/>
+					<ExtendedTooltip name="ДанныеПланированияКоличество1РасширеннаяПодсказка" id="43"/>
+				</InputField>
+				<InputField name="ДанныеПланированияКоличество2" id="44">
+					<DataPath>Объект.ДанныеПланирования.Количество2</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Февраль</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<Width>10</Width>
+					<ContextMenu name="ДанныеПланированияКоличество2КонтекстноеМеню" id="45"/>
+					<ExtendedTooltip name="ДанныеПланированияКоличество2РасширеннаяПодсказка" id="46"/>
+				</InputField>
+				<InputField name="ДанныеПланированияКоличество3" id="47">
+					<DataPath>Объект.ДанныеПланирования.Количество3</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Март</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<Width>10</Width>
+					<ContextMenu name="ДанныеПланированияКоличество3КонтекстноеМеню" id="48"/>
+					<ExtendedTooltip name="ДанныеПланированияКоличество3РасширеннаяПодсказка" id="49"/>
+				</InputField>
+				<InputField name="ДанныеПланированияКоличество4" id="50">
+					<DataPath>Объект.ДанныеПланирования.Количество4</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Апрель</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<Width>10</Width>
+					<ContextMenu name="ДанныеПланированияКоличество4КонтекстноеМеню" id="51"/>
+					<ExtendedTooltip name="ДанныеПланированияКоличество4РасширеннаяПодсказка" id="52"/>
+				</InputField>
+				<InputField name="ДанныеПланированияКоличество5" id="53">
+					<DataPath>Объект.ДанныеПланирования.Количество5</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Май</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<Width>10</Width>
+					<ContextMenu name="ДанныеПланированияКоличество5КонтекстноеМеню" id="54"/>
+					<ExtendedTooltip name="ДанныеПланированияКоличество5РасширеннаяПодсказка" id="55"/>
+				</InputField>
+				<InputField name="ДанныеПланированияКоличество6" id="56">
+					<DataPath>Объект.ДанныеПланирования.Количество6</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Июнь</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<Width>10</Width>
+					<ContextMenu name="ДанныеПланированияКоличество6КонтекстноеМеню" id="57"/>
+					<ExtendedTooltip name="ДанныеПланированияКоличество6РасширеннаяПодсказка" id="58"/>
+				</InputField>
+				<InputField name="ДанныеПланированияКоличество7" id="59">
+					<DataPath>Объект.ДанныеПланирования.Количество7</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Июль</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<Width>10</Width>
+					<ContextMenu name="ДанныеПланированияКоличество7КонтекстноеМеню" id="60"/>
+					<ExtendedTooltip name="ДанныеПланированияКоличество7РасширеннаяПодсказка" id="61"/>
+				</InputField>
+				<InputField name="ДанныеПланированияКоличество8" id="62">
+					<DataPath>Объект.ДанныеПланирования.Количество8</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Август</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<Width>10</Width>
+					<ContextMenu name="ДанныеПланированияКоличество8КонтекстноеМеню" id="63"/>
+					<ExtendedTooltip name="ДанныеПланированияКоличество8РасширеннаяПодсказка" id="64"/>
+				</InputField>
+				<InputField name="ДанныеПланированияКоличество9" id="65">
+					<DataPath>Объект.ДанныеПланирования.Количество9</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сентябрь</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<Width>11</Width>
+					<ContextMenu name="ДанныеПланированияКоличество9КонтекстноеМеню" id="66"/>
+					<ExtendedTooltip name="ДанныеПланированияКоличество9РасширеннаяПодсказка" id="67"/>
+				</InputField>
+				<InputField name="ДанныеПланированияКоличество10" id="68">
+					<DataPath>Объект.ДанныеПланирования.Количество10</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Октябрь</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<Width>10</Width>
+					<ContextMenu name="ДанныеПланированияКоличество10КонтекстноеМеню" id="69"/>
+					<ExtendedTooltip name="ДанныеПланированияКоличество10РасширеннаяПодсказка" id="70"/>
+				</InputField>
+				<InputField name="ДанныеПланированияКоличество11" id="71">
+					<DataPath>Объект.ДанныеПланирования.Количество11</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Ноябрь</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<Width>10</Width>
+					<ContextMenu name="ДанныеПланированияКоличество11КонтекстноеМеню" id="72"/>
+					<ExtendedTooltip name="ДанныеПланированияКоличество11РасширеннаяПодсказка" id="73"/>
+				</InputField>
+				<InputField name="ДанныеПланированияКоличество12" id="74">
+					<DataPath>Объект.ДанныеПланирования.Количество12</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Декабрь</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<Width>10</Width>
+					<ContextMenu name="ДанныеПланированияКоличество12КонтекстноеМеню" id="75"/>
+					<ExtendedTooltip name="ДанныеПланированияКоличество12РасширеннаяПодсказка" id="76"/>
+				</InputField>
+				<InputField name="ДанныеПланированияИтого" id="94">
+					<DataPath>Объект.ДанныеПланирования.Итого</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<Width>18</Width>
+					<ContextMenu name="ДанныеПланированияИтогоКонтекстноеМеню" id="95"/>
+					<ExtendedTooltip name="ДанныеПланированияИтогоРасширеннаяПодсказка" id="96"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.ит_ПроизводственныеПоказателиГод</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+			<Columns>
+				<AdditionalColumns table="Объект.ДанныеПланирования"/>
+			</Columns>
+		</Attribute>
+	</Attributes>
+</Form>

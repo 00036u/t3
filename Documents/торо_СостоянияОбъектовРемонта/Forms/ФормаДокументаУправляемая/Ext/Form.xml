@@ -1,0 +1,1154 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Popup name="ПодменюВидОперации" id="34">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Вид операции</v8:content>
+					</v8:item>
+				</Title>
+				<ToolTip>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Подменю вид операции</v8:content>
+					</v8:item>
+				</ToolTip>
+				<ExtendedTooltip name="ПодменюВидОперацииРасширеннаяПодсказка" id="104"/>
+				<ChildItems>
+					<Button name="ФормаИспытаниеОборудования" id="35">
+						<Type>CommandBarButton</Type>
+						<Visible>false</Visible>
+						<Enabled>false</Enabled>
+						<CommandName>Form.Command.ИспытаниеОборудования</CommandName>
+						<ExtendedTooltip name="ФормаИспытаниеОборудованияРасширеннаяПодсказка" id="105"/>
+					</Button>
+					<Button name="ФормаПередачаОборудованияНаИспытания" id="36">
+						<Type>CommandBarButton</Type>
+						<Visible>false</Visible>
+						<Enabled>false</Enabled>
+						<CommandName>Form.Command.ПередачаОборудованияНаИспытания</CommandName>
+						<ExtendedTooltip name="ФормаПередачаОборудованияНаИспытанияРасширеннаяПодсказка" id="106"/>
+					</Button>
+					<Button name="ФормаПриемОборудованияИзИспытаний" id="37">
+						<Type>CommandBarButton</Type>
+						<Visible>false</Visible>
+						<Enabled>false</Enabled>
+						<CommandName>Form.Command.ПриемОборудованияИзИспытаний</CommandName>
+						<ExtendedTooltip name="ФормаПриемОборудованияИзИспытанийРасширеннаяПодсказка" id="107"/>
+					</Button>
+					<Button name="ФормаПриказОбОстановеОборудования" id="38">
+						<Type>CommandBarButton</Type>
+						<Visible>false</Visible>
+						<Enabled>false</Enabled>
+						<CommandName>Form.Command.ПриказОбОстановеОборудования</CommandName>
+						<ExtendedTooltip name="ФормаПриказОбОстановеОборудованияРасширеннаяПодсказка" id="108"/>
+					</Button>
+					<Button name="ФормаПриказОЗапускеОборудования" id="39">
+						<Type>CommandBarButton</Type>
+						<Visible>false</Visible>
+						<Enabled>false</Enabled>
+						<CommandName>Form.Command.ПриказОЗапускеОборудования</CommandName>
+						<ExtendedTooltip name="ФормаПриказОЗапускеОборудованияРасширеннаяПодсказка" id="109"/>
+					</Button>
+					<Button name="ФормаПростойОборудования" id="40">
+						<Type>CommandBarButton</Type>
+						<Visible>false</Visible>
+						<Enabled>false</Enabled>
+						<CommandName>Form.Command.ПростойОборудования</CommandName>
+						<ExtendedTooltip name="ФормаПростойОборудованияРасширеннаяПодсказка" id="110"/>
+					</Button>
+					<Button name="ФормаСостояниеНаДату" id="100">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ВидЭксплуатации</CommandName>
+						<ExtendedTooltip name="ФормаСостояниеНаДатуРасширеннаяПодсказка" id="111"/>
+					</Button>
+					<Button name="ФормаСстояниеНаПериод" id="101">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ВидЭксплуатацииНаПериод</CommandName>
+						<ExtendedTooltip name="ФормаСстояниеНаПериодРасширеннаяПодсказка" id="112"/>
+					</Button>
+				</ChildItems>
+			</Popup>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="AfterWrite">ПослеЗаписи</Event>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ШапкаДокумента" id="28">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Шапка документа</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Шапка документа</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Horizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ШапкаДокументаРасширеннаяПодсказка" id="113"/>
+			<ChildItems>
+				<UsualGroup name="ЛеваяПанель" id="29">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Левая панель</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Левая панель</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ЛеваяПанельРасширеннаяПодсказка" id="114"/>
+					<ChildItems>
+						<UsualGroup name="НомерДата" id="31">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Номер дата</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Номер дата</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Horizontal</Group>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="НомерДатаРасширеннаяПодсказка" id="115"/>
+							<ChildItems>
+								<InputField name="Дата" id="3">
+									<DataPath>Объект.Date</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ДатаКонтекстноеМеню" id="4"/>
+									<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="116"/>
+								</InputField>
+								<InputField name="Номер" id="1">
+									<DataPath>Объект.Number</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+									<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="117"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<InputField name="Организация" id="9">
+							<DataPath>Объект.Организация</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ClearButton>true</ClearButton>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ContextMenu name="ОрганизацияКонтекстноеМеню" id="10"/>
+							<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="118"/>
+						</InputField>
+						<InputField name="Подразделение" id="41">
+							<DataPath>Объект.Подразделение</DataPath>
+							<ClearButton>true</ClearButton>
+							<OpenButton>false</OpenButton>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ContextMenu name="ПодразделениеКонтекстноеМеню" id="42"/>
+							<ExtendedTooltip name="ПодразделениеРасширеннаяПодсказка" id="119"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ПраваяПанель" id="30">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Правая панель</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Левая панель</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ПраваяПанельРасширеннаяПодсказка" id="120"/>
+					<ChildItems>
+						<InputField name="Ответственный" id="11">
+							<DataPath>Объект.Ответственный</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ClearButton>true</ClearButton>
+							<OpenButton>false</OpenButton>
+							<ContextMenu name="ОтветственныйКонтекстноеМеню" id="12"/>
+							<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="121"/>
+						</InputField>
+						<InputField name="ВидЭксплуатацииШапка" id="43">
+							<DataPath>Объект.ВидЭксплуатации</DataPath>
+							<ClearButton>true</ClearButton>
+							<OpenButton>false</OpenButton>
+							<ContextMenu name="ВидЭксплуатацииШапкаКонтекстноеМеню" id="44"/>
+							<ExtendedTooltip name="ВидЭксплуатацииШапкаРасширеннаяПодсказка" id="122"/>
+							<Events>
+								<Event name="OnChange">ВидЭксплуатацииШапкаПриИзменении</Event>
+							</Events>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="ВидОперации" id="5">
+			<DataPath>Объект.ВидОперации</DataPath>
+			<Visible>false</Visible>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ВидОперацииКонтекстноеМеню" id="6"/>
+			<ExtendedTooltip name="ВидОперацииРасширеннаяПодсказка" id="123"/>
+		</InputField>
+		<Table name="ОбъектыРемонта" id="15">
+			<Representation>List</Representation>
+			<SkipOnInput>false</SkipOnInput>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Объект.ОбъектыРемонта</DataPath>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="ОбъектыРемонтаКонтекстноеМеню" id="16"/>
+			<AutoCommandBar name="ОбъектыРемонтаКоманднаяПанель" id="17">
+				<ChildItems>
+					<Button name="ОбъектыРемонтаПоказыватьПоложение" id="65">
+						<Type>CommandBarButton</Type>
+						<Representation>Picture</Representation>
+						<CommandName>Form.Command.ПоказыватьПоложение</CommandName>
+						<Picture>
+							<xr:Ref>StdPicture.HierarchicalView</xr:Ref>
+							<xr:LoadTransparent>true</xr:LoadTransparent>
+						</Picture>
+						<ExtendedTooltip name="ОбъектыРемонтаПоказыватьПоложениеРасширеннаяПодсказка" id="124"/>
+					</Button>
+					<Button name="ОбъектыРемонтаНастройкаИерархии" id="80">
+						<Type>CommandBarButton</Type>
+						<Visible>false</Visible>
+						<CommandName>Form.Command.НастройкаИерархии</CommandName>
+						<ExtendedTooltip name="ОбъектыРемонтаНастройкаИерархииРасширеннаяПодсказка" id="125"/>
+					</Button>
+					<Button name="ОбъектыРемонтаПоказатьПоложение" id="81">
+						<Type>CommandBarButton</Type>
+						<Visible>false</Visible>
+						<CommandName>Form.Command.ПоказатьПоложение</CommandName>
+						<ExtendedTooltip name="ОбъектыРемонтаПоказатьПоложениеРасширеннаяПодсказка" id="126"/>
+					</Button>
+					<Button name="ОбъектыРемонтаЗаполнитьПоУмолчанию" id="82">
+						<Type>CommandBarButton</Type>
+						<Visible>false</Visible>
+						<CommandName>Form.Command.ЗаполнитьПоУмолчанию</CommandName>
+						<ExtendedTooltip name="ОбъектыРемонтаЗаполнитьПоУмолчаниюРасширеннаяПодсказка" id="127"/>
+					</Button>
+					<Button name="ОбъектыРемонтаПодбор" id="83">
+						<Type>CommandBarButton</Type>
+						<Visible>false</Visible>
+						<CommandName>Form.Command.Подбор</CommandName>
+						<ExtendedTooltip name="ОбъектыРемонтаПодборРасширеннаяПодсказка" id="128"/>
+					</Button>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="ОбъектыРемонтаРасширеннаяПодсказка" id="129"/>
+			<SearchStringAddition name="ОбъектыРемонтаСтрокаПоиска" id="130">
+				<AdditionSource>
+					<Item>ОбъектыРемонта</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ОбъектыРемонтаСтрокаПоискаКонтекстноеМеню" id="131"/>
+				<ExtendedTooltip name="ОбъектыРемонтаСтрокаПоискаРасширеннаяПодсказка" id="132"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ОбъектыРемонтаСостояниеПросмотра" id="133">
+				<AdditionSource>
+					<Item>ОбъектыРемонта</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ОбъектыРемонтаСостояниеПросмотраКонтекстноеМеню" id="134"/>
+				<ExtendedTooltip name="ОбъектыРемонтаСостояниеПросмотраРасширеннаяПодсказка" id="135"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ОбъектыРемонтаУправлениеПоиском" id="136">
+				<AdditionSource>
+					<Item>ОбъектыРемонта</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ОбъектыРемонтаУправлениеПоискомКонтекстноеМеню" id="137"/>
+				<ExtendedTooltip name="ОбъектыРемонтаУправлениеПоискомРасширеннаяПодсказка" id="138"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="ChoiceProcessing">ОбъектыРемонтаОбработкаВыбора</Event>
+				<Event name="OnStartEdit">ОбъектыРемонтаПриНачалеРедактирования</Event>
+			</Events>
+			<ChildItems>
+				<LabelField name="ОбъектыРемонтаНомерСтроки" id="18">
+					<DataPath>Объект.ОбъектыРемонта.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ОбъектыРемонтаНомерСтрокиКонтекстноеМеню" id="19"/>
+					<ExtendedTooltip name="ОбъектыРемонтаНомерСтрокиРасширеннаяПодсказка" id="139"/>
+				</LabelField>
+				<ColumnGroup name="ПоложениеОбъектыРемонта" id="45">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Положение объекты ремонта</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Положение объекты ремонта</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ПоложениеОбъектыРемонтаРасширеннаяПодсказка" id="140"/>
+					<ChildItems>
+						<InputField name="Положение" id="46">
+							<DataPath>Объект.ОбъектыРемонта.Положение</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ПоложениеКонтекстноеМеню" id="47"/>
+							<ExtendedTooltip name="ПоложениеРасширеннаяПодсказка" id="141"/>
+						</InputField>
+						<InputField name="ОбъектыРемонтаОбъектРемонта" id="24">
+							<DataPath>Объект.ОбъектыРемонта.ОбъектРемонта</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ClearButton>true</ClearButton>
+							<ContextMenu name="ОбъектыРемонтаОбъектРемонтаКонтекстноеМеню" id="25"/>
+							<ExtendedTooltip name="ОбъектыРемонтаОбъектРемонтаРасширеннаяПодсказка" id="142"/>
+							<Events>
+								<Event name="OnChange">ОбъектыРемонтаОбъектРемонтаПриИзменении</Event>
+							</Events>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="ГруппаОрганизация" id="66">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа организация</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа организация</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ГруппаОрганизацияРасширеннаяПодсказка" id="143"/>
+					<ChildItems>
+						<LabelField name="ОбъектРемонтаОрганизация" id="92">
+							<DataPath>Объект.ОбъектыРемонта.ОбъектРемонта.Организация</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Организация</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ОбъектРемонтаОрганизацияКонтекстноеМеню" id="93"/>
+							<ExtendedTooltip name="ОбъектРемонтаОрганизацияРасширеннаяПодсказка" id="144"/>
+						</LabelField>
+						<LabelField name="ОбъектРемонтаКонтрагент" id="94">
+							<DataPath>Объект.ОбъектыРемонта.ОбъектРемонта.Контрагент</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ОбъектРемонтаКонтрагентКонтекстноеМеню" id="95"/>
+							<ExtendedTooltip name="ОбъектРемонтаКонтрагентРасширеннаяПодсказка" id="145"/>
+						</LabelField>
+						<LabelField name="ОбъектРемонтаПодразделение" id="96">
+							<DataPath>Объект.ОбъектыРемонта.ОбъектРемонта.Подразделение</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Подразделение</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ОбъектРемонтаПодразделениеКонтекстноеМеню" id="97"/>
+							<ExtendedTooltip name="ОбъектРемонтаПодразделениеРасширеннаяПодсказка" id="146"/>
+						</LabelField>
+						<LabelField name="ОбъектРемонтаДоговорКонтрагента" id="98">
+							<DataPath>Объект.ОбъектыРемонта.ОбъектРемонта.ДоговорКонтрагента</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Договор</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ОбъектРемонтаДоговорКонтрагентаКонтекстноеМеню" id="99"/>
+							<ExtendedTooltip name="ОбъектРемонтаДоговорКонтрагентаРасширеннаяПодсказка" id="147"/>
+						</LabelField>
+						<LabelField name="Направление" id="84">
+							<DataPath>Объект.ОбъектыРемонта.ОбъектРемонта.Направление</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="НаправлениеКонтекстноеМеню" id="85"/>
+							<ExtendedTooltip name="НаправлениеРасширеннаяПодсказка" id="148"/>
+						</LabelField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="ГруппаКод" id="73">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа код</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа код</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ГруппаКодРасширеннаяПодсказка" id="149"/>
+					<ChildItems>
+						<LabelField name="Код" id="86">
+							<DataPath>Объект.ОбъектыРемонта.ОбъектРемонта.Code</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="КодКонтекстноеМеню" id="87"/>
+							<ExtendedTooltip name="КодРасширеннаяПодсказка" id="150"/>
+						</LabelField>
+						<LabelField name="ИнвентарныйНомер" id="88">
+							<DataPath>Объект.ОбъектыРемонта.ОбъектРемонта.ИнвентарныйНомер</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ИнвентарныйНомерКонтекстноеМеню" id="89"/>
+							<ExtendedTooltip name="ИнвентарныйНомерРасширеннаяПодсказка" id="151"/>
+						</LabelField>
+						<LabelField name="ТехнологическийНомер" id="90">
+							<DataPath>Объект.ОбъектыРемонта.ОбъектРемонта.ТехНомер</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТехнологическийНомерКонтекстноеМеню" id="91"/>
+							<ExtendedTooltip name="ТехнологическийНомерРасширеннаяПодсказка" id="152"/>
+						</LabelField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="ИзменитьСостояниеИерархия" id="48">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Изменить состояние иерархия</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Изменить состояние иерархия</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ИзменитьСостояниеИерархияРасширеннаяПодсказка" id="153"/>
+					<ChildItems>
+						<CheckBoxField name="ОбъектыРемонтаИзменятьСостояниеПодчиненныхОР" id="32">
+							<DataPath>Объект.ОбъектыРемонта.ИзменятьСостояниеПодчиненныхОР</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ОбъектыРемонтаИзменятьСостояниеПодчиненныхОРКонтекстноеМеню" id="33"/>
+							<ExtendedTooltip name="ОбъектыРемонтаИзменятьСостояниеПодчиненныхОРРасширеннаяПодсказка" id="154"/>
+						</CheckBoxField>
+						<InputField name="ОбъектыРемонтаИерархия" id="49">
+							<DataPath>Объект.ОбъектыРемонта.Иерархия</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ClearButton>true</ClearButton>
+							<OpenButton>false</OpenButton>
+							<ContextMenu name="ОбъектыРемонтаИерархияКонтекстноеМеню" id="50"/>
+							<ExtendedTooltip name="ОбъектыРемонтаИерархияРасширеннаяПодсказка" id="155"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="ДанныеНачала" id="51">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Данные начала</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Данные начала</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ДанныеНачалаРасширеннаяПодсказка" id="156"/>
+					<ChildItems>
+						<InputField name="ДатаНачала" id="52">
+							<DataPath>Объект.ОбъектыРемонта.ДатаНачала</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Дата и время начала периода</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ContextMenu name="ДатаНачалаКонтекстноеМеню" id="53"/>
+							<ExtendedTooltip name="ДатаНачалаРасширеннаяПодсказка" id="157"/>
+						</InputField>
+						<InputField name="ВидЭксплуатацииНаПериод" id="54">
+							<DataPath>Объект.ОбъектыРемонта.ВидЭксплуатацииНаПериод</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ClearButton>true</ClearButton>
+							<OpenButton>false</OpenButton>
+							<ContextMenu name="ВидЭксплуатацииНаПериодКонтекстноеМеню" id="55"/>
+							<ExtendedTooltip name="ВидЭксплуатацииНаПериодРасширеннаяПодсказка" id="158"/>
+							<Events>
+								<Event name="OnChange">ВидЭксплуатацииНаПериодПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="ВидПускаНаПериод" id="56">
+							<DataPath>Объект.ОбъектыРемонта.ВидПускаНаПериод</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ClearButton>true</ClearButton>
+							<OpenButton>false</OpenButton>
+							<ContextMenu name="ВидПускаНаПериодКонтекстноеМеню" id="57"/>
+							<ExtendedTooltip name="ВидПускаНаПериодРасширеннаяПодсказка" id="159"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="ДанныеОкончания" id="58">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Данные окончания</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Данные окончания</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ДанныеОкончанияРасширеннаяПодсказка" id="160"/>
+					<ChildItems>
+						<InputField name="ДатаОкончания" id="59">
+							<DataPath>Объект.ОбъектыРемонта.ДатаОкончания</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Дата и время окончания периода</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ContextMenu name="ДатаОкончанияКонтекстноеМеню" id="60"/>
+							<ExtendedTooltip name="ДатаОкончанияРасширеннаяПодсказка" id="161"/>
+						</InputField>
+						<InputField name="ВидЭксплуатации" id="61">
+							<DataPath>Объект.ОбъектыРемонта.ВидЭксплуатации</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ClearButton>true</ClearButton>
+							<OpenButton>false</OpenButton>
+							<ContextMenu name="ВидЭксплуатацииКонтекстноеМеню" id="62"/>
+							<ExtendedTooltip name="ВидЭксплуатацииРасширеннаяПодсказка" id="162"/>
+							<Events>
+								<Event name="OnChange">ВидЭксплуатацииПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="ВидПуска" id="63">
+							<DataPath>Объект.ОбъектыРемонта.ВидПуска</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ClearButton>true</ClearButton>
+							<OpenButton>false</OpenButton>
+							<ContextMenu name="ВидПускаКонтекстноеМеню" id="64"/>
+							<ExtendedTooltip name="ВидПускаРасширеннаяПодсказка" id="163"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<InputField name="ПричинаПростоя" id="26">
+					<DataPath>Объект.ОбъектыРемонта.ПричинаПростоя</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ClearButton>true</ClearButton>
+					<OpenButton>false</OpenButton>
+					<ContextMenu name="ПричинаПростояКонтекстноеМеню" id="27"/>
+					<ExtendedTooltip name="ПричинаПростояРасширеннаяПодсказка" id="164"/>
+				</InputField>
+				<InputField name="ОбъектыРемонтаПримечание" id="102">
+					<DataPath>Объект.ОбъектыРемонта.Примечание</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ОбъектыРемонтаПримечаниеКонтекстноеМеню" id="103"/>
+					<ExtendedTooltip name="ОбъектыРемонтаПримечаниеРасширеннаяПодсказка" id="165"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+		<InputField name="Комментарий" id="7">
+			<DataPath>Объект.Комментарий</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="КомментарийКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="166"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.торо_СостоянияОбъектовРемонта</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+			<Columns>
+				<AdditionalColumns table="Объект.ОбъектыРемонта">
+					<Column name="Положение" id="1">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Положение</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:string</v8:Type>
+							<v8:StringQualifiers>
+								<v8:Length>0</v8:Length>
+								<v8:AllowedLength>Variable</v8:AllowedLength>
+							</v8:StringQualifiers>
+						</Type>
+					</Column>
+				</AdditionalColumns>
+			</Columns>
+		</Attribute>
+		<Attribute name="ДоступныеОперации" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Доступные операции</v8:content>
+				</v8:item>
+			</Title>
+			<Type/>
+		</Attribute>
+		<Attribute name="ОтображатьПоложение" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отображать положение</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="СтруктураИерархии" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Структура иерархии</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.торо_СтруктурыОР</v8:Type>
+			</Type>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ВидПускаНаПериод</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.ОбъектыРемонта.ВидЭксплуатацииНаПериод</dcsset:left>
+							<dcsset:comparisonType>Filled</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.ОбъектыРемонта.ВидПускаНаПериод</dcsset:left>
+							<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.ОбъектыРемонта.ВидЭксплуатацииНаПериодОбязательностьВводаПуска</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ОтметкаНезаполненного</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ВидПуска</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.ОбъектыРемонта.ВидЭксплуатации</dcsset:left>
+							<dcsset:comparisonType>Filled</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.ОбъектыРемонта.ВидПуска</dcsset:left>
+							<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.ОбъектыРемонта.ВидЭксплуатацииОбязательностьВводаПуска</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ОтметкаНезаполненного</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ОбъектыРемонтаИерархия</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.ОбъектыРемонта.Иерархия</dcsset:left>
+						<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="v8:LocalStringType">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>&lt;Основная&gt;</v8:content>
+							</v8:item>
+						</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ПричинаПростоя</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.ОбъектыРемонта.ПричинаПростояОбязательностьЗаполнения</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ОтметкаНезаполненного</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ОбъектРемонтаДоговорКонтрагента</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ОбъектРемонтаКонтрагент</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.ОбъектыРемонта.ВнешнийОР</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Видимость</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ОбъектРемонтаОрганизация</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ОбъектРемонтаПодразделение</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.ОбъектыРемонта.ВнешнийОР</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Видимость</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">false</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ОбъектРемонтаПодразделение</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ОбъектРемонтаОрганизация</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.ОбъектыРемонта.ВнешнийОР</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Видимость</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ОбъектРемонтаКонтрагент</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ОбъектРемонтаДоговорКонтрагента</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.ОбъектыРемонта.ВнешнийОР</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Видимость</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">false</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+	<Commands>
+		<Command name="ПриказОбОстановеОборудования" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Приказ об останове оборудования</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Приказ об останове оборудования</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>УстановитьВидОперации</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ПриказОЗапускеОборудования" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Приказ о запуске оборудования</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Приказ о запуске оборудования</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>УстановитьВидОперации</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ПростойОборудования" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Простой оборудования</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Простой оборудования</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>УстановитьВидОперации</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ПередачаОборудованияНаИспытания" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Передача оборудования на испытания</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Передача оборудования на испытания</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>УстановитьВидОперации</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ПриемОборудованияИзИспытаний" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Прием оборудования из испытаний</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Прием оборудования из испытаний</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>УстановитьВидОперации</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ИспытаниеОборудования" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Испытание оборудования</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Испытание оборудования</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>УстановитьВидОперации</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ПоказыватьПоложение" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показывать положение</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показывать положение</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПоказыватьПоложение</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="НастройкаИерархии" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настройка иерархии</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настройка иерархии</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.СписокСобытий</xr:Ref>
+				<xr:LoadTransparent>false</xr:LoadTransparent>
+			</Picture>
+			<Action>НастройкаИерархии</Action>
+			<Representation>Picture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ПоказатьПоложение" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показать положение</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показать положение</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.СправкаПоказать</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+				<xr:TransparentPixel x="13" y="11"/>
+			</Picture>
+			<Action>ПоказатьПоложение</Action>
+			<Representation>Picture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ЗаполнитьПоУмолчанию" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить по умолчанию</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить по умолчанию</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаполнитьПоУмолчанию</Action>
+			<Representation>Text</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="Подбор" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подбор</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подбор</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Подбор</Action>
+			<Representation>Text</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ВидЭксплуатации" id="12">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Состояние на дату</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вид эксплуатации</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>УстановитьВидОперации</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ВидЭксплуатацииНаПериод" id="13">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Состояние на период</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вид эксплуатации на период</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>УстановитьВидОперации</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+	<CommandInterface>
+		<CommandBar>
+			<Item>
+				<Command>Form.Command.ПриказОбОстановеОборудования</Command>
+				<Type>Added</Type>
+				<DefaultVisible>false</DefaultVisible>
+			</Item>
+			<Item>
+				<Command>Form.Command.ПриказОЗапускеОборудования</Command>
+				<Type>Added</Type>
+				<Index>1</Index>
+				<DefaultVisible>false</DefaultVisible>
+			</Item>
+			<Item>
+				<Command>Form.Command.ПростойОборудования</Command>
+				<Type>Added</Type>
+				<Index>2</Index>
+				<DefaultVisible>false</DefaultVisible>
+			</Item>
+			<Item>
+				<Command>Form.Command.ПередачаОборудованияНаИспытания</Command>
+				<Type>Added</Type>
+				<Index>3</Index>
+				<DefaultVisible>false</DefaultVisible>
+			</Item>
+			<Item>
+				<Command>Form.Command.ПриемОборудованияИзИспытаний</Command>
+				<Type>Added</Type>
+				<Index>4</Index>
+				<DefaultVisible>false</DefaultVisible>
+			</Item>
+			<Item>
+				<Command>Form.Command.ИспытаниеОборудования</Command>
+				<Type>Added</Type>
+				<Index>5</Index>
+				<DefaultVisible>false</DefaultVisible>
+			</Item>
+			<Item>
+				<Command>Form.Command.ИспытаниеОборудования</Command>
+				<Type>Added</Type>
+				<Index>5</Index>
+				<DefaultVisible>false</DefaultVisible>
+			</Item>
+			<Item>
+				<Command>Form.Command.ПриказОбОстановеОборудования</Command>
+				<Type>Added</Type>
+				<DefaultVisible>false</DefaultVisible>
+			</Item>
+			<Item>
+				<Command>Form.Command.ПриказОЗапускеОборудования</Command>
+				<Type>Added</Type>
+				<Index>1</Index>
+				<DefaultVisible>false</DefaultVisible>
+			</Item>
+			<Item>
+				<Command>Form.Command.ПростойОборудования</Command>
+				<Type>Added</Type>
+				<Index>2</Index>
+				<DefaultVisible>false</DefaultVisible>
+			</Item>
+			<Item>
+				<Command>Form.Command.ПередачаОборудованияНаИспытания</Command>
+				<Type>Added</Type>
+				<Index>3</Index>
+				<DefaultVisible>false</DefaultVisible>
+			</Item>
+			<Item>
+				<Command>Form.Command.ПриемОборудованияИзИспытаний</Command>
+				<Type>Added</Type>
+				<Index>4</Index>
+				<DefaultVisible>false</DefaultVisible>
+			</Item>
+		</CommandBar>
+	</CommandInterface>
+</Form>

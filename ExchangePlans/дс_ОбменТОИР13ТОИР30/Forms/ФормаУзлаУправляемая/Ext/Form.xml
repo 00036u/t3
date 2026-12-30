@@ -1,0 +1,311 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаСоставОтправляемыхДанных" id="78">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.СоставОтправляемыхДанных</CommandName>
+				<ExtendedTooltip name="ФормаСоставОтправляемыхДанныхРасширеннаяПодсказка" id="79"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<ChildItems>
+		<InputField name="Код" id="1">
+			<DataPath>Объект.Code</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="КодКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="КодРасширеннаяПодсказка" id="3"/>
+		</InputField>
+		<InputField name="Наименование" id="4">
+			<DataPath>Объект.Description</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="6"/>
+		</InputField>
+		<InputField name="ГруппаОР" id="72">
+			<DataPath>Объект.ГруппаОР</DataPath>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="ГруппаОРКонтекстноеМеню" id="73"/>
+			<ExtendedTooltip name="ГруппаОРРасширеннаяПодсказка" id="74"/>
+		</InputField>
+		<InputField name="ГруппаТОР" id="75">
+			<DataPath>Объект.ГруппаТОР</DataPath>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="ГруппаТОРКонтекстноеМеню" id="76"/>
+			<ExtendedTooltip name="ГруппаТОРРасширеннаяПодсказка" id="77"/>
+		</InputField>
+		<Pages name="Страницы" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы</v8:content>
+				</v8:item>
+			</Title>
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="СтраницыРасширеннаяПодсказка" id="8"/>
+			<ChildItems>
+				<Page name="ГруппаГруппыНоменклатуры" id="9">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группы номенклатуры</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="ГруппаГруппыНоменклатурыРасширеннаяПодсказка" id="10"/>
+					<ChildItems>
+						<Table name="ГруппыНоменклатуры" id="11">
+							<Representation>List</Representation>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>Объект.ГруппыНоменклатуры</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ГруппыНоменклатурыКонтекстноеМеню" id="12"/>
+							<AutoCommandBar name="ГруппыНоменклатурыКоманднаяПанель" id="13"/>
+							<ExtendedTooltip name="ГруппыНоменклатурыРасширеннаяПодсказка" id="14"/>
+							<SearchStringAddition name="ГруппыНоменклатурыСтрокаПоиска" id="15">
+								<AdditionSource>
+									<Item>ГруппыНоменклатуры</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ГруппыНоменклатурыСтрокаПоискаКонтекстноеМеню" id="16"/>
+								<ExtendedTooltip name="ГруппыНоменклатурыСтрокаПоискаРасширеннаяПодсказка" id="17"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ГруппыНоменклатурыСостояниеПросмотра" id="18">
+								<AdditionSource>
+									<Item>ГруппыНоменклатуры</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ГруппыНоменклатурыСостояниеПросмотраКонтекстноеМеню" id="19"/>
+								<ExtendedTooltip name="ГруппыНоменклатурыСостояниеПросмотраРасширеннаяПодсказка" id="20"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ГруппыНоменклатурыУправлениеПоиском" id="21">
+								<AdditionSource>
+									<Item>ГруппыНоменклатуры</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ГруппыНоменклатурыУправлениеПоискомКонтекстноеМеню" id="22"/>
+								<ExtendedTooltip name="ГруппыНоменклатурыУправлениеПоискомРасширеннаяПодсказка" id="23"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="ГруппыНоменклатурыНомерСтроки" id="24">
+									<DataPath>Объект.ГруппыНоменклатуры.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ГруппыНоменклатурыНомерСтрокиКонтекстноеМеню" id="25"/>
+									<ExtendedTooltip name="ГруппыНоменклатурыНомерСтрокиРасширеннаяПодсказка" id="26"/>
+								</LabelField>
+								<InputField name="ГруппыНоменклатурыГруппаНоменклатуры" id="27">
+									<DataPath>Объект.ГруппыНоменклатуры.ГруппаНоменклатуры</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ChoiceFoldersAndItems>Folders</ChoiceFoldersAndItems>
+									<ContextMenu name="ГруппыНоменклатурыГруппаНоменклатурыКонтекстноеМеню" id="28"/>
+									<ExtendedTooltip name="ГруппыНоменклатурыГруппаНоменклатурыРасширеннаяПодсказка" id="29"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаОрганизации" id="30">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Организации</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="ГруппаОрганизацииРасширеннаяПодсказка" id="31"/>
+					<ChildItems>
+						<Table name="Организации" id="32">
+							<Representation>List</Representation>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>Объект.Организации</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ОрганизацииКонтекстноеМеню" id="33"/>
+							<AutoCommandBar name="ОрганизацииКоманднаяПанель" id="34"/>
+							<ExtendedTooltip name="ОрганизацииРасширеннаяПодсказка" id="35"/>
+							<SearchStringAddition name="ОрганизацииСтрокаПоиска" id="36">
+								<AdditionSource>
+									<Item>Организации</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ОрганизацииСтрокаПоискаКонтекстноеМеню" id="37"/>
+								<ExtendedTooltip name="ОрганизацииСтрокаПоискаРасширеннаяПодсказка" id="38"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ОрганизацииСостояниеПросмотра" id="39">
+								<AdditionSource>
+									<Item>Организации</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ОрганизацииСостояниеПросмотраКонтекстноеМеню" id="40"/>
+								<ExtendedTooltip name="ОрганизацииСостояниеПросмотраРасширеннаяПодсказка" id="41"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ОрганизацииУправлениеПоиском" id="42">
+								<AdditionSource>
+									<Item>Организации</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ОрганизацииУправлениеПоискомКонтекстноеМеню" id="43"/>
+								<ExtendedTooltip name="ОрганизацииУправлениеПоискомРасширеннаяПодсказка" id="44"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="ОрганизацииНомерСтроки" id="45">
+									<DataPath>Объект.Организации.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ОрганизацииНомерСтрокиКонтекстноеМеню" id="46"/>
+									<ExtendedTooltip name="ОрганизацииНомерСтрокиРасширеннаяПодсказка" id="47"/>
+								</LabelField>
+								<InputField name="ОрганизацииОрганизация" id="48">
+									<DataPath>Объект.Организации.Организация</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="ОрганизацииОрганизацияКонтекстноеМеню" id="49"/>
+									<ExtendedTooltip name="ОрганизацииОрганизацияРасширеннаяПодсказка" id="50"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаРазоваяВыгрузка" id="56">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Разовая выгрузка</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа разовая выгрузка</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ГруппаРазоваяВыгрузкаРасширеннаяПодсказка" id="57"/>
+					<ChildItems>
+						<InputField name="ОбъектыРемонта" id="60">
+							<DataPath>ОбъектыРемонта</DataPath>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="ОбъектыРемонтаКонтекстноеМеню" id="61"/>
+							<ExtendedTooltip name="ОбъектыРемонтаРасширеннаяПодсказка" id="62"/>
+						</InputField>
+						<InputField name="ТехКарты" id="63">
+							<DataPath>ТехКарты</DataPath>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="ТехКартыКонтекстноеМеню" id="64"/>
+							<ExtendedTooltip name="ТехКартыРасширеннаяПодсказка" id="65"/>
+						</InputField>
+						<InputField name="ТехОперации" id="66">
+							<DataPath>ТехОперации</DataPath>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="ТехОперацииКонтекстноеМеню" id="67"/>
+							<ExtendedTooltip name="ТехОперацииРасширеннаяПодсказка" id="68"/>
+						</InputField>
+						<InputField name="ТиповыеОР" id="69">
+							<DataPath>ТиповыеОР</DataPath>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="ТиповыеОРКонтекстноеМеню" id="70"/>
+							<ExtendedTooltip name="ТиповыеОРРасширеннаяПодсказка" id="71"/>
+						</InputField>
+						<Button name="ЗарегистрироватьОбъекты" id="58">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ЗарегистрироватьОбъекты</CommandName>
+							<ExtendedTooltip name="ЗарегистрироватьОбъектыРасширеннаяПодсказка" id="59"/>
+						</Button>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:ExchangePlanObject.дс_ОбменТОИР13ТОИР30</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="ОбъектыРемонта" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Объекты ремонта (с подчиненными)</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.торо_ОбъектыРемонта</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ТехКарты" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Тех. карты (с подчиненными)</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.торо_Ремонты</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ТехОперации" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Тех. операции (с подчиненными)</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.ТехнологическиеОперации</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ТиповыеОР" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Типовые ОР (с подчиненными)</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.торо_РемонтныеГруппы</v8:Type>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ЗарегистрироватьОбъекты" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Зарегистрировать объекты</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Зарегистрировать объекты</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗарегистрироватьОбъекты</Action>
+		</Command>
+		<Command name="СоставОтправляемыхДанных" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Состав отправляемых данных</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Состав отправляемых данных</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.InputFieldOpen</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СоставОтправляемыхДанных</Action>
+		</Command>
+	</Commands>
+</Form>

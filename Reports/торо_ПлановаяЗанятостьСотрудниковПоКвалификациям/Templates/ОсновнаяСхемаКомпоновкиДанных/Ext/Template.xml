@@ -1,0 +1,815 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Квалификация</dataPath>
+			<field>Квалификация</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВремяПлан</dataPath>
+			<field>ВремяПлан</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ч. по графику ППР</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВремяСотрудник</dataPath>
+			<field>ВремяСотрудник</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ч. по графику сотрудника</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>МесяцПорядок</dataPath>
+			<field>МесяцПорядок</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Процент</dataPath>
+			<field>Процент</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>%</v8:content>
+				</v8:item>
+			</title>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ГоризонтальноеПоложение</dcscor:parameter>
+					<dcscor:value xsi:type="v8ui:HorizontalAlign">Center</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВертикальноеПоложение</dcscor:parameter>
+					<dcscor:value xsi:type="v8ui:VerticalAlign">Center</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	торо_ПланГрафикРемонта.ДатаНачалаРемонтныхРабот КАК ДатаРемонта,
+	торо_ПланГрафикРемонта.ОбъектРемонтныхРабот КАК Объект,
+	торо_ПланГрафикРемонта.ВидРемонтныхРабот КАК ВидРемонтныхРабот,
+	торо_ПланГрафикРемонта.ДатаОкончанияРемонтныхРабот КАК ДатаОкончания
+ПОМЕСТИТЬ ТабДанные
+ИЗ
+	РегистрСведений.торо_ПлановыеРемонтныеРаботы.СрезПоследних КАК торо_ПланГрафикРемонта
+ГДЕ
+	НЕ торо_ПланГрафикРемонта.Отменен
+	И НЕ торо_ПланГрафикРемонта.Замещен
+	И торо_ПланГрафикРемонта.ДатаНачалаРемонтныхРабот &lt;= &amp;ОкончаниеПериода
+	И торо_ПланГрафикРемонта.ДатаНачалаРемонтныхРабот &gt;= &amp;НачалоПериода
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ РАЗЛИЧНЫЕ
+	ТабДанные.Объект,
+	ТабДанные.ВидРемонтныхРабот,
+	торо_НормативныеРемонтыОборудования.НормативныйРемонт,
+	торо_НормативныеРемонтыОборудования.ГрафикРемонтныхРабот,
+	0 КАК Приоритет
+ПОМЕСТИТЬ ТабНормативовПриоритеты
+ИЗ
+	ТабДанные КАК ТабДанные
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.торо_НормативныеРемонтыОборудования КАК торо_НормативныеРемонтыОборудования
+		ПО ТабДанные.Объект = торо_НормативныеРемонтыОборудования.ГруппаОбьектовРемонтов
+			И ТабДанные.ВидРемонтныхРабот = торо_НормативныеРемонтыОборудования.ВидРемонта
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	ТабДанные.Объект,
+	ТабДанные.ВидРемонтныхРабот,
+	торо_НормативныеРемонтыОборудования.НормативныйРемонт,
+	торо_НормативныеРемонтыОборудования.ГрафикРемонтныхРабот,
+	1
+ИЗ
+	ТабДанные КАК ТабДанные
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.торо_НормативныеРемонтыОборудования КАК торо_НормативныеРемонтыОборудования
+		ПО ТабДанные.Объект.РемонтнаяГруппа = торо_НормативныеРемонтыОборудования.ГруппаОбьектовРемонтов
+			И ТабДанные.ВидРемонтныхРабот = торо_НормативныеРемонтыОборудования.ВидРемонта
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ТабНормативовПриоритеты.Объект,
+	ТабНормативовПриоритеты.ВидРемонтныхРабот,
+	МИНИМУМ(ТабНормативовПриоритеты.Приоритет) КАК Приоритет
+ПОМЕСТИТЬ ТабМинимальныхПриоритетов
+ИЗ
+	ТабНормативовПриоритеты КАК ТабНормативовПриоритеты
+
+СГРУППИРОВАТЬ ПО
+	ТабНормативовПриоритеты.Объект,
+	ТабНормативовПриоритеты.ВидРемонтныхРабот
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ТабНормативовПриоритеты.НормативныйРемонт КАК НормативныйРемонт,
+	ТабНормативовПриоритеты.ГрафикРемонтныхРабот КАК ГрафикРемонтныхРабот,
+	ТабДанные.Объект,
+	ТабДанные.ВидРемонтныхРабот,
+	ТабДанные.ДатаРемонта,
+	ТабДанные.ДатаОкончания
+ПОМЕСТИТЬ БазаОтчета
+ИЗ
+	ТабДанные КАК ТабДанные
+		ЛЕВОЕ СОЕДИНЕНИЕ ТабНормативовПриоритеты КАК ТабНормативовПриоритеты
+			ВНУТРЕННЕЕ СОЕДИНЕНИЕ ТабМинимальныхПриоритетов КАК ТабМинимальныхПриоритетов
+			ПО ТабНормативовПриоритеты.Объект = ТабМинимальныхПриоритетов.Объект
+				И ТабНормативовПриоритеты.ВидРемонтныхРабот = ТабМинимальныхПриоритетов.ВидРемонтныхРабот
+				И ТабНормативовПриоритеты.Приоритет = ТабМинимальныхПриоритетов.Приоритет
+		ПО ТабДанные.Объект = ТабНормативовПриоритеты.Объект
+			И ТабДанные.ВидРемонтныхРабот = ТабНормативовПриоритеты.ВидРемонтныхРабот
+
+ИНДЕКСИРОВАТЬ ПО
+	НормативныйРемонт,
+	ГрафикРемонтныхРабот
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	торо_РемонтыТрудовыеЗатраты.Квалификация КАК Квалификация,
+	МЕСЯЦ(ГрафикиРаботыПоСменам.Дата) КАК Месяц,
+	СУММА(ВЫРАЗИТЬ(торо_РемонтыТрудовыеЗатраты.Количество * торо_РемонтыТрудовыеЗатраты.ВремяРаботы / 3600 КАК ЧИСЛО(10, 2))) КАК ВремяРаботы
+ПОМЕСТИТЬ ПотребностьПоГрафику
+ИЗ
+	БазаОтчета КАК БазаОтчета
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Справочник.торо_Ремонты.ТрудовыеЗатраты КАК торо_РемонтыТрудовыеЗатраты
+		ПО БазаОтчета.НормативныйРемонт = торо_РемонтыТрудовыеЗатраты.Ссылка
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.ГрафикиРаботыПоСменам КАК ГрафикиРаботыПоСменам
+		ПО БазаОтчета.ГрафикРемонтныхРабот = ГрафикиРаботыПоСменам.ГрафикРаботы
+			И (ГрафикиРаботыПоСменам.Дата &gt;= БазаОтчета.ДатаРемонта)
+			И (ГрафикиРаботыПоСменам.Дата &lt;= БазаОтчета.ДатаОкончания)
+
+СГРУППИРОВАТЬ ПО
+	торо_РемонтыТрудовыеЗатраты.Квалификация,
+	МЕСЯЦ(ГрафикиРаботыПоСменам.Дата)
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	Сотрудники.Ссылка КАК Сотрудник,
+	Сотрудники.ГрафикРаботы,
+	Сотрудники.ПодразделениеОрганизации
+ПОМЕСТИТЬ Сотрудники
+ИЗ
+	Справочник.СотрудникиОрганизаций КАК Сотрудники
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ГрафикиРаботыПоСменам.Дата,
+	ГрафикиРаботыПоСменам.Часы,
+	МЕСЯЦ(ГрафикиРаботыПоСменам.Дата) КАК Месяц,
+	ГрафикиРаботыПоСменам.ГрафикРаботы
+ПОМЕСТИТЬ РабочиеЧасыПоДатам
+ИЗ
+	РегистрСведений.ГрафикиРаботыПоСменам КАК ГрафикиРаботыПоСменам
+ГДЕ
+	ГрафикиРаботыПоСменам.Часы &gt; 0
+	И ГрафикиРаботыПоСменам.Дата &gt;= &amp;НачалоПериода
+	И ГрафикиРаботыПоСменам.Дата &lt;= &amp;ОкончаниеПериода
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ГрафикОтпусковОрганизаций.Сотрудник,
+	ГрафикОтпусковОрганизаций.Состояние,
+	ГрафикОтпусковОрганизаций.Период
+ПОМЕСТИТЬ НачалаОтпусков
+ИЗ
+	РегистрСведений.ГрафикОтпусковОрганизаций КАК ГрафикОтпусковОрганизаций
+ГДЕ
+	ГрафикОтпусковОрганизаций.Состояние = ЗНАЧЕНИЕ(Перечисление.ТипыПериодическихЗадачРаботника.ОтпускЕжегодный)
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ГрафикОтпусковОрганизаций.Сотрудник,
+	НачалаОтпусков.Период КАК ДатаНачала,
+	МИНИМУМ(ГрафикОтпусковОрганизаций.Период) КАК ДатаОкончания
+ПОМЕСТИТЬ ОтпускаПоСотрудникам
+ИЗ
+	НачалаОтпусков КАК НачалаОтпусков
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ГрафикОтпусковОрганизаций КАК ГрафикОтпусковОрганизаций
+		ПО НачалаОтпусков.Сотрудник = ГрафикОтпусковОрганизаций.Сотрудник
+			И (ГрафикОтпусковОрганизаций.Состояние = ЗНАЧЕНИЕ(Перечисление.ТипыПериодическихЗадачРаботника.Свободен))
+			И НачалаОтпусков.Период &lt;= ГрафикОтпусковОрганизаций.Период
+
+СГРУППИРОВАТЬ ПО
+	ГрафикОтпусковОрганизаций.Сотрудник,
+	НачалаОтпусков.Период
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	Сотрудники.Сотрудник,
+	Сотрудники.ГрафикРаботы,
+	Сотрудники.ПодразделениеОрганизации,
+	РабочиеЧасыПоДатам.Дата,
+	РабочиеЧасыПоДатам.Часы
+ПОМЕСТИТЬ РабочиеДниСотрудниковПлан
+ИЗ
+	Сотрудники КАК Сотрудники
+		ЛЕВОЕ СОЕДИНЕНИЕ РабочиеЧасыПоДатам КАК РабочиеЧасыПоДатам
+		ПО Сотрудники.ГрафикРаботы = РабочиеЧасыПоДатам.ГрафикРаботы
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	РабочиеДниСотрудниковПлан.Сотрудник,
+	РабочиеДниСотрудниковПлан.Дата,
+	РабочиеДниСотрудниковПлан.Часы
+ПОМЕСТИТЬ ОтпускПоДням
+ИЗ
+	РабочиеДниСотрудниковПлан КАК РабочиеДниСотрудниковПлан
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ ОтпускаПоСотрудникам КАК ОтпускаПоСотрудникам
+		ПО РабочиеДниСотрудниковПлан.Сотрудник = ОтпускаПоСотрудникам.Сотрудник
+			И (РабочиеДниСотрудниковПлан.Дата МЕЖДУ ОтпускаПоСотрудникам.ДатаНачала И ОтпускаПоСотрудникам.ДатаОкончания)
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	СУММА(ЕСТЬNULL(РабочиеДниСотрудниковПлан.Часы - ЕСТЬNULL(ОтпускПоДням.Часы, 0), 0)) КАК Часы,
+	ЕСТЬNULL(МЕСЯЦ(РабочиеДниСотрудниковПлан.Дата), МЕСЯЦ(&amp;НачалоПериода)) КАК Месяц,
+	торо_СоставРемонтныхБригадСрезПоследних.Квалификация
+ПОМЕСТИТЬ РабочееВремя
+ИЗ
+	РабочиеДниСотрудниковПлан КАК РабочиеДниСотрудниковПлан
+		ЛЕВОЕ СОЕДИНЕНИЕ ОтпускПоДням КАК ОтпускПоДням
+		ПО РабочиеДниСотрудниковПлан.Сотрудник = ОтпускПоДням.Сотрудник
+			И РабочиеДниСотрудниковПлан.Дата = ОтпускПоДням.Дата
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.торо_СоставРемонтныхБригад.СрезПоследних(&amp;НачалоПериода, ) КАК торо_СоставРемонтныхБригадСрезПоследних
+		ПО РабочиеДниСотрудниковПлан.Сотрудник = торо_СоставРемонтныхБригадСрезПоследних.Исполнитель
+ГДЕ
+	НЕ торо_СоставРемонтныхБригадСрезПоследних.Квалификация ЕСТЬ NULL 
+
+СГРУППИРОВАТЬ ПО
+	ЕСТЬNULL(МЕСЯЦ(РабочиеДниСотрудниковПлан.Дата), МЕСЯЦ(&amp;НачалоПериода)),
+	торо_СоставРемонтныхБригадСрезПоследних.Квалификация
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ПотребностьПоГрафику.Квалификация КАК Квалификация,
+	ПотребностьПоГрафику.ВремяРаботы КАК ВремяПлан,
+	ПотребностьПоГрафику.Месяц,
+	0 КАК ВремяСотрудник
+ПОМЕСТИТЬ ДанныеПоКвалификациям
+ИЗ
+	ПотребностьПоГрафику КАК ПотребностьПоГрафику
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	РабочееВремя.Квалификация,
+	0,
+	РабочееВремя.Месяц,
+	РабочееВремя.Часы
+ИЗ
+	РабочееВремя КАК РабочееВремя
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ДанныеПоКвалификациям.Квалификация КАК Квалификация,
+	СУММА(ДанныеПоКвалификациям.ВремяПлан) КАК ВремяПлан,
+	ДанныеПоКвалификациям.Месяц КАК МесяцПорядок,
+	СУММА(ДанныеПоКвалификациям.ВремяСотрудник) КАК ВремяСотрудник
+ПОМЕСТИТЬ ВремяСотрудников
+ИЗ
+	ДанныеПоКвалификациям КАК ДанныеПоКвалификациям
+
+СГРУППИРОВАТЬ ПО
+	ДанныеПоКвалификациям.Квалификация,
+	ДанныеПоКвалификациям.Месяц
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ВремяСотрудников.Квалификация,
+	ВремяСотрудников.ВремяПлан,
+	ВремяСотрудников.МесяцПорядок,
+	ВремяСотрудников.ВремяСотрудник,
+	ВЫБОР
+		КОГДА ВремяСотрудников.ВремяПлан = 0
+				ИЛИ ВремяСотрудников.ВремяСотрудник = 0
+			ТОГДА 0
+		ИНАЧЕ ВЫРАЗИТЬ(ВремяСотрудников.ВремяПлан / ВремяСотрудников.ВремяСотрудник * 100 КАК ЧИСЛО(10, 2))
+	КОНЕЦ КАК Процент
+ИЗ
+	ВремяСотрудников КАК ВремяСотрудников</query>
+	</dataSet>
+	<totalField>
+		<dataPath>ВремяПлан</dataPath>
+		<expression>ВремяПлан</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ВремяСотрудник</dataPath>
+		<expression>ВремяСотрудник</expression>
+	</totalField>
+	<totalField>
+		<dataPath>Процент</dataPath>
+		<expression>Процент</expression>
+	</totalField>
+	<parameter>
+		<name>НачалоПериода</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Начало периода</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>Date</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+		<expression>&amp;ПериодОтчета.ДатаНачала</expression>
+		<availableAsField>false</availableAsField>
+	</parameter>
+	<parameter>
+		<name>ПериодОтчета</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период отчета</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>v8:StandardPeriod</v8:Type>
+		</valueType>
+		<value xsi:type="v8:StandardPeriod">
+			<v8:variant xsi:type="v8:StandardPeriodVariant">ThisYear</v8:variant>
+		</value>
+		<useRestriction>false</useRestriction>
+		<use>Always</use>
+	</parameter>
+	<parameter>
+		<name>Период</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ОкончаниеПериода</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Окончание периода</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+		<expression>&amp;ПериодОтчета.ДатаОкончания</expression>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Квалификация</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Процент</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>МесяцПорядок</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ВремяСотрудник</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ВремяПлан</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ПериодОтчета</dcscor:parameter>
+					<dcscor:value xsi:type="v8:StandardPeriod">
+						<v8:variant xsi:type="v8:StandardPeriodVariant">ThisYear</v8:variant>
+					</dcscor:value>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>МесяцПорядок</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+			</dcsset:order>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьЗаголовок</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">Output</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Заголовок</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">Плановая занятость сотрудников по квалификациям</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemTable">
+				<dcsset:column>
+					<dcsset:groupItems>
+						<dcsset:item xsi:type="dcsset:GroupItemField">
+							<dcsset:field>МесяцПорядок</dcsset:field>
+							<dcsset:groupType>Items</dcsset:groupType>
+							<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+							<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+							<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+						</dcsset:item>
+					</dcsset:groupItems>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemAuto">
+							<dcsset:use>false</dcsset:use>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:OrderItemField">
+							<dcsset:field>МесяцПорядок</dcsset:field>
+							<dcsset:orderType>Asc</dcsset:orderType>
+						</dcsset:item>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>МесяцПорядок</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+							<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+								<dcsset:item xsi:type="dcsset:SelectedItemField">
+									<dcsset:field>ВремяСотрудник</dcsset:field>
+								</dcsset:item>
+								<dcsset:item xsi:type="dcsset:SelectedItemField">
+									<dcsset:field>ВремяПлан</dcsset:field>
+								</dcsset:item>
+								<dcsset:placement>Vertically</dcsset:placement>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:SelectedItemField">
+								<dcsset:field>Процент</dcsset:field>
+							</dcsset:item>
+							<dcsset:placement>Horizontally</dcsset:placement>
+						</dcsset:item>
+					</dcsset:selection>
+					<dcsset:conditionalAppearance>
+						<dcsset:item>
+							<dcsset:selection>
+								<dcsset:item>
+									<dcsset:field>МесяцПорядок</dcsset:field>
+								</dcsset:item>
+							</dcsset:selection>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">МесяцПорядок</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="xs:decimal">1</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>Текст</dcscor:parameter>
+									<dcscor:value xsi:type="xs:string">Январь</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:selection>
+								<dcsset:item>
+									<dcsset:field>МесяцПорядок</dcsset:field>
+								</dcsset:item>
+							</dcsset:selection>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">МесяцПорядок</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="xs:decimal">2</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>Текст</dcscor:parameter>
+									<dcscor:value xsi:type="xs:string">Февраль</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:selection>
+								<dcsset:item>
+									<dcsset:field>МесяцПорядок</dcsset:field>
+								</dcsset:item>
+							</dcsset:selection>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">МесяцПорядок</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="xs:decimal">3</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>Текст</dcscor:parameter>
+									<dcscor:value xsi:type="xs:string">Март</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:selection>
+								<dcsset:item>
+									<dcsset:field>МесяцПорядок</dcsset:field>
+								</dcsset:item>
+							</dcsset:selection>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">МесяцПорядок</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="xs:decimal">4</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>Текст</dcscor:parameter>
+									<dcscor:value xsi:type="xs:string">Апрель</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:selection>
+								<dcsset:item>
+									<dcsset:field>МесяцПорядок</dcsset:field>
+								</dcsset:item>
+							</dcsset:selection>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">МесяцПорядок</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="xs:decimal">5</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>Текст</dcscor:parameter>
+									<dcscor:value xsi:type="xs:string">Май</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:selection>
+								<dcsset:item>
+									<dcsset:field>МесяцПорядок</dcsset:field>
+								</dcsset:item>
+							</dcsset:selection>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">МесяцПорядок</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="xs:decimal">6</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>Текст</dcscor:parameter>
+									<dcscor:value xsi:type="xs:string">Июнь</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:selection>
+								<dcsset:item>
+									<dcsset:field>МесяцПорядок</dcsset:field>
+								</dcsset:item>
+							</dcsset:selection>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">МесяцПорядок</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="xs:decimal">7</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>Текст</dcscor:parameter>
+									<dcscor:value xsi:type="xs:string">Июль</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:selection>
+								<dcsset:item>
+									<dcsset:field>МесяцПорядок</dcsset:field>
+								</dcsset:item>
+							</dcsset:selection>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">МесяцПорядок</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="xs:decimal">8</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>Текст</dcscor:parameter>
+									<dcscor:value xsi:type="xs:string">Август</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:selection>
+								<dcsset:item>
+									<dcsset:field>МесяцПорядок</dcsset:field>
+								</dcsset:item>
+							</dcsset:selection>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">МесяцПорядок</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="xs:decimal">9</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>Текст</dcscor:parameter>
+									<dcscor:value xsi:type="xs:string">Сентябрь</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:selection>
+								<dcsset:item>
+									<dcsset:field>МесяцПорядок</dcsset:field>
+								</dcsset:item>
+							</dcsset:selection>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">МесяцПорядок</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="xs:decimal">10</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>Текст</dcscor:parameter>
+									<dcscor:value xsi:type="xs:string">Октябрь</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:selection>
+								<dcsset:item>
+									<dcsset:field>МесяцПорядок</dcsset:field>
+								</dcsset:item>
+							</dcsset:selection>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">МесяцПорядок</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="xs:decimal">11</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>Текст</dcscor:parameter>
+									<dcscor:value xsi:type="xs:string">Ноябрь</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:selection>
+								<dcsset:item>
+									<dcsset:field>МесяцПорядок</dcsset:field>
+								</dcsset:item>
+							</dcsset:selection>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">МесяцПорядок</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="xs:decimal">12</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>Текст</dcscor:parameter>
+									<dcscor:value xsi:type="xs:string">Декабрь</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+					</dcsset:conditionalAppearance>
+					<dcsset:outputParameters>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:use>false</dcscor:use>
+							<dcscor:parameter>РасположениеГруппировки</dcscor:parameter>
+							<dcscor:value xsi:type="dcsset:DataCompositionGroupPlacement">End</dcscor:value>
+						</dcscor:item>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:use>false</dcscor:use>
+							<dcscor:parameter>ВариантИспользованияГруппировки</dcscor:parameter>
+							<dcscor:value xsi:type="dcsset:DataCompositionGroupUseVariant">AdditionalInformation</dcscor:value>
+						</dcscor:item>
+					</dcsset:outputParameters>
+				</dcsset:column>
+				<dcsset:row>
+					<dcsset:groupItems>
+						<dcsset:item xsi:type="dcsset:GroupItemField">
+							<dcsset:field>Квалификация</dcsset:field>
+							<dcsset:groupType>Items</dcsset:groupType>
+							<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+							<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+							<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+						</dcsset:item>
+					</dcsset:groupItems>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+					</dcsset:selection>
+				</dcsset:row>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+				<dcsset:conditionalAppearance>
+					<dcsset:item>
+						<dcsset:selection>
+							<dcsset:item>
+								<dcsset:field>Процент</dcsset:field>
+							</dcsset:item>
+						</dcsset:selection>
+						<dcsset:filter>
+							<dcsset:item xsi:type="dcsset:FilterItemComparison">
+								<dcsset:left xsi:type="dcscor:Field">Процент</dcsset:left>
+								<dcsset:comparisonType>Greater</dcsset:comparisonType>
+								<dcsset:right xsi:type="xs:decimal">100</dcsset:right>
+							</dcsset:item>
+						</dcsset:filter>
+						<dcsset:appearance>
+							<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+								<dcscor:parameter>ЦветТекста</dcscor:parameter>
+								<dcscor:value xsi:type="v8ui:Color">#FF0000</dcscor:value>
+							</dcscor:item>
+						</dcsset:appearance>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:selection>
+							<dcsset:item>
+								<dcsset:field>Процент</dcsset:field>
+							</dcsset:item>
+						</dcsset:selection>
+						<dcsset:filter>
+							<dcsset:item xsi:type="dcsset:FilterItemComparison">
+								<dcsset:left xsi:type="dcscor:Field">Процент</dcsset:left>
+								<dcsset:comparisonType>Filled</dcsset:comparisonType>
+							</dcsset:item>
+						</dcsset:filter>
+						<dcsset:appearance>
+							<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+								<dcscor:parameter>ГоризонтальноеПоложение</dcscor:parameter>
+								<dcscor:value xsi:type="v8ui:HorizontalAlign">Center</dcscor:value>
+							</dcscor:item>
+							<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+								<dcscor:parameter>ВертикальноеПоложение</dcscor:parameter>
+								<dcscor:value xsi:type="v8ui:VerticalAlign">Center</dcscor:value>
+							</dcscor:item>
+						</dcsset:appearance>
+					</dcsset:item>
+				</dcsset:conditionalAppearance>
+				<dcsset:outputParameters>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ГоризонтальноеРасположениеОбщихИтогов</dcscor:parameter>
+						<dcscor:value xsi:type="dcscor:DataCompositionTotalPlacement">None</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ВертикальноеРасположениеОбщихИтогов</dcscor:parameter>
+						<dcscor:value xsi:type="dcscor:DataCompositionTotalPlacement">None</dcscor:value>
+					</dcscor:item>
+				</dcsset:outputParameters>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

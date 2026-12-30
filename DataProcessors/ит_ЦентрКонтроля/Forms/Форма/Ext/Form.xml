@@ -1,0 +1,968 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Центр контроля</v8:content>
+		</v8:item>
+	</Title>
+	<AutoTitle>false</AutoTitle>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="OnClose">ПриЗакрытии</Event>
+	</Events>
+	<ChildItems>
+		<Pages name="ГруппаСтраниц" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа страниц</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа страниц</v8:content>
+				</v8:item>
+			</ToolTip>
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="ГруппаСтраницРасширеннаяПодсказка" id="2"/>
+			<ChildItems>
+				<Page name="Страница_ОсновныеОтчеты" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Основные отчеты</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Страница основные отчеты</v8:content>
+						</v8:item>
+					</ToolTip>
+					<HorizontalStretch>true</HorizontalStretch>
+					<Group>Horizontal</Group>
+					<BackColor>win:WindowBackground</BackColor>
+					<ExtendedTooltip name="Страница_ОсновныеОтчетыРасширеннаяПодсказка" id="4"/>
+					<ChildItems>
+						<UsualGroup name="ОборудованиеИЭксплуатация" id="39">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Оборудование и эксплуатация</v8:content>
+								</v8:item>
+							</Title>
+							<TitleFont ref="style:NormalTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Оборудование и эксплуатация</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Width>110</Width>
+							<HorizontalStretch>true</HorizontalStretch>
+							<VerticalStretch>true</VerticalStretch>
+							<Group>Vertical</Group>
+							<Representation>StrongSeparation</Representation>
+							<ExtendedTooltip name="ОборудованиеИЭксплуатацияРасширеннаяПодсказка" id="40"/>
+							<ChildItems>
+								<Button name="Отчетит_ДиаграммаПростоевПоПричинамОткрыть" id="45">
+									<Type>Hyperlink</Type>
+									<Width>110</Width>
+									<Height>3</Height>
+									<CommandName>Report.ит_ДиаграммаПростоевПоПричинам.StandardCommand.Open</CommandName>
+									<Font ref="style:NormalTextFont" height="12" bold="false" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<ExtendedTooltip name="Отчетит_ДиаграммаПростоевПоПричинамОткрытьРасширеннаяПодсказка" id="46"/>
+								</Button>
+								<Button name="Отчетит_ОстаточныйПроцентРесурсаОборудованияОткрыть" id="47">
+									<Type>Hyperlink</Type>
+									<Width>110</Width>
+									<Height>3</Height>
+									<CommandName>Report.ит_ОстаточныйПроцентРесурсаОборудования.StandardCommand.Open</CommandName>
+									<Font ref="style:NormalTextFont" height="12" bold="false" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Остаточный процент ресурса оборудования</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="Отчетит_ОстаточныйПроцентРесурсаОборудованияОткрытьРасширеннаяПодсказка" id="48"/>
+								</Button>
+								<Button name="Отчетит_АнализПростоевОборудованияОткрыть" id="49">
+									<Type>Hyperlink</Type>
+									<Width>110</Width>
+									<Height>3</Height>
+									<CommandName>Report.ит_АнализПростоевОборудования.StandardCommand.Open</CommandName>
+									<Font ref="style:NormalTextFont" height="12" bold="false" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<ExtendedTooltip name="Отчетит_АнализПростоевОборудованияОткрытьРасширеннаяПодсказка" id="50"/>
+								</Button>
+								<Button name="Отчетит_ТехническоеСостояниеАвтоИСпецтранспортаОткрыть" id="53">
+									<Type>Hyperlink</Type>
+									<Width>110</Width>
+									<MaxWidth>55</MaxWidth>
+									<Height>4</Height>
+									<CommandName>Report.ит_ТехническоеСостояниеАвтоИСпецтранспорта.StandardCommand.Open</CommandName>
+									<Font ref="style:NormalTextFont" height="12" bold="false" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Техническое состояние технологического авто и спецтранспорта</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="Отчетит_ТехническоеСостояниеАвтоИСпецтранспортаОткрытьРасширеннаяПодсказка" id="54"/>
+								</Button>
+								<Button name="ОткрытьАктыКСогласованию" id="55">
+									<Type>Hyperlink</Type>
+									<Width>110</Width>
+									<Height>3</Height>
+									<CommandName>Form.Command.ОткрытьАктыКСогласованию</CommandName>
+									<Font ref="style:NormalTextFont" height="12" bold="false" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Согласование актов расследования инцидентов</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="ОткрытьАктыКСогласованиюРасширеннаяПодсказка" id="56"/>
+								</Button>
+								<Button name="ОткрытьАктыВводаВывода" id="102">
+									<Type>Hyperlink</Type>
+									<Width>110</Width>
+									<Height>3</Height>
+									<CommandName>Form.Command.ОткрытьАктыВводаВывода</CommandName>
+									<Font ref="style:NormalTextFont" height="12" kind="StyleItem"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<ExtendedTooltip name="ОткрытьАктыВводаВыводаРасширеннаяПодсказка" id="103"/>
+								</Button>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="Планирование" id="41">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Планирование</v8:content>
+								</v8:item>
+							</Title>
+							<TitleFont ref="style:NormalTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Планирование</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Width>110</Width>
+							<HorizontalStretch>true</HorizontalStretch>
+							<VerticalStretch>true</VerticalStretch>
+							<Group>Vertical</Group>
+							<Representation>StrongSeparation</Representation>
+							<ExtendedTooltip name="ПланированиеРасширеннаяПодсказка" id="42"/>
+							<ChildItems>
+								<Button name="Отчетит_ОтчетПоПотребностямНоменклатурыОткрыть" id="57">
+									<Type>Hyperlink</Type>
+									<Width>110</Width>
+									<MaxWidth>40</MaxWidth>
+									<Height>3</Height>
+									<CommandName>Report.ит_ОтчетПоПотребностямНоменклатуры.StandardCommand.Open</CommandName>
+									<Font ref="style:NormalTextFont" height="12" kind="StyleItem"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Анализ потребностей номенклатуры</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="Отчетит_ОтчетПоПотребностямНоменклатурыОткрытьРасширеннаяПодсказка" id="58"/>
+								</Button>
+								<Button name="Отчетит_АнализПотребностиТрудовыхЗатратОткрыть" id="59">
+									<Type>Hyperlink</Type>
+									<Width>110</Width>
+									<Height>3</Height>
+									<CommandName>Report.ит_АнализПотребностиТрудовыхЗатрат.StandardCommand.Open</CommandName>
+									<Font ref="style:NormalTextFont" height="12" kind="StyleItem"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Анализ потребности трудовых затрат</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="Отчетит_АнализПотребностиТрудовыхЗатратОткрытьРасширеннаяПодсказка" id="60"/>
+								</Button>
+								<Button name="Отчетит_АнализЗанятостиСотрудниковДляРемонтныхРабот2Открыть" id="61">
+									<Type>Hyperlink</Type>
+									<Width>110</Width>
+									<MaxWidth>55</MaxWidth>
+									<Height>4</Height>
+									<CommandName>Report.ит_АнализЗанятостиСотрудниковДляРемонтныхРабот2.StandardCommand.Open</CommandName>
+									<Font ref="style:NormalTextFont" height="12" kind="StyleItem"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Анализ занятости сотрудников для ремонтных работ</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="Отчетит_АнализЗанятостиСотрудниковДляРемонтныхРабот2ОткрытьРасширеннаяПодсказка" id="62"/>
+								</Button>
+								<Button name="ЖурналДокументовит_ДокументыНаСогласованиеОткрытьСписок" id="63">
+									<Type>Hyperlink</Type>
+									<Width>110</Width>
+									<Height>3</Height>
+									<CommandName>DocumentJournal.ит_ДокументыНаСогласование.StandardCommand.OpenList</CommandName>
+									<Font ref="style:NormalTextFont" height="12" kind="StyleItem"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<ExtendedTooltip name="ЖурналДокументовит_ДокументыНаСогласованиеОткрытьСписокРасширеннаяПодсказка" id="64"/>
+								</Button>
+								<Button name="ОткрытьБюджетыКсогласованию" id="65">
+									<Type>Hyperlink</Type>
+									<Width>110</Width>
+									<Height>3</Height>
+									<CommandName>Form.Command.ОткрытьБюджетыКсогласованию</CommandName>
+									<Font ref="style:NormalTextFont" height="12" kind="StyleItem"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Согласование бюджетов ремонтов</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="ОткрытьБюджетыКсогласованиюРасширеннаяПодсказка" id="66"/>
+								</Button>
+								<Button name="Документит_КорректировкаПотребностиОткрытьСписок" id="104">
+									<Type>Hyperlink</Type>
+									<Width>110</Width>
+									<Height>3</Height>
+									<CommandName>Document.ит_КорректировкаПотребности.StandardCommand.OpenList</CommandName>
+									<Font ref="style:NormalTextFont" height="12" kind="StyleItem"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<ExtendedTooltip name="Документит_КорректировкаПотребностиОткрытьСписокРасширеннаяПодсказка" id="105"/>
+								</Button>
+								<Button name="ОбработкаитРабочееМестоМастераОткрыть" id="92">
+									<Type>Hyperlink</Type>
+									<Width>110</Width>
+									<Height>3</Height>
+									<CommandName>DataProcessor.итРабочееМестоМастера.StandardCommand.Open</CommandName>
+									<Font ref="style:NormalTextFont" height="12" kind="StyleItem"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<ExtendedTooltip name="ОбработкаитРабочееМестоМастераОткрытьРасширеннаяПодсказка" id="93"/>
+								</Button>
+								<Button name="ОтчетитТрудозатратыТерминалОткрыть" id="94">
+									<Type>Hyperlink</Type>
+									<Width>110</Width>
+									<Height>3</Height>
+									<CommandName>Report.итТрудозатратыТерминал.StandardCommand.Open</CommandName>
+									<Font ref="style:NormalTextFont" height="12" kind="StyleItem"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<ExtendedTooltip name="ОтчетитТрудозатратыТерминалОткрытьРасширеннаяПодсказка" id="95"/>
+								</Button>
+								<Button name="Отчетит_ТрудозатратыПоОбъектамРемонтовОткрыть" id="96">
+									<Type>Hyperlink</Type>
+									<Width>110</Width>
+									<Height>3</Height>
+									<CommandName>Report.ит_ТрудозатратыПоОбъектамРемонтов.StandardCommand.Open</CommandName>
+									<Font ref="style:NormalTextFont" height="12" kind="StyleItem"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<ExtendedTooltip name="Отчетит_ТрудозатратыПоОбъектамРемонтовОткрытьРасширеннаяПодсказка" id="97"/>
+								</Button>
+								<Button name="Отчетит_ТрудозатратыПоТипамОборудованияОткрыть" id="98">
+									<Type>Hyperlink</Type>
+									<Width>110</Width>
+									<Height>3</Height>
+									<CommandName>Report.ит_ТрудозатратыПоТипамОборудования.StandardCommand.Open</CommandName>
+									<Font ref="style:NormalTextFont" height="12" kind="StyleItem"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<ExtendedTooltip name="Отчетит_ТрудозатратыПоТипамОборудованияОткрытьРасширеннаяПодсказка" id="99"/>
+								</Button>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="АнализЭффективности" id="43">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Анализ эффективности</v8:content>
+								</v8:item>
+							</Title>
+							<TitleFont ref="style:NormalTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Анализ эффективности</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Width>120</Width>
+							<HorizontalStretch>true</HorizontalStretch>
+							<VerticalStretch>true</VerticalStretch>
+							<Group>Vertical</Group>
+							<Representation>StrongSeparation</Representation>
+							<ExtendedTooltip name="АнализЭффективностиРасширеннаяПодсказка" id="44"/>
+							<ChildItems>
+								<Button name="Обработкаит_ПланФактныйАнализППРОткрыть" id="67">
+									<Type>Hyperlink</Type>
+									<Width>110</Width>
+									<Height>3</Height>
+									<CommandName>DataProcessor.ит_ПланФактныйАнализППР.StandardCommand.Open</CommandName>
+									<Font ref="style:NormalTextFont" height="12" kind="StyleItem"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<ExtendedTooltip name="Обработкаит_ПланФактныйАнализППРОткрытьРасширеннаяПодсказка" id="68"/>
+								</Button>
+								<Button name="Отчетит_ПФАЗ_2Открыть" id="110">
+									<Type>Hyperlink</Type>
+									<Width>110</Width>
+									<Height>3</Height>
+									<CommandName>Report.ит_ПФАЗ_2.StandardCommand.Open</CommandName>
+									<Font ref="style:NormalTextFont" height="12" kind="StyleItem"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>План-фактный анализ затрат</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="Отчетит_ПФАЗ_2ОткрытьРасширеннаяПодсказка" id="111"/>
+								</Button>
+								<Button name="Отчетит_ПФАЗОткрыть" id="69">
+									<Type>Hyperlink</Type>
+									<Visible>false</Visible>
+									<Enabled>false</Enabled>
+									<Width>110</Width>
+									<Height>3</Height>
+									<CommandName>Report.ит_ПФАЗ.StandardCommand.Open</CommandName>
+									<Font ref="style:NormalTextFont" height="12" kind="StyleItem"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<ExtendedTooltip name="Отчетит_ПФАЗОткрытьРасширеннаяПодсказка" id="70"/>
+								</Button>
+								<Button name="Отчетит_ПФАЗ_годовойОткрыть" id="100">
+									<Type>Hyperlink</Type>
+									<Width>110</Width>
+									<Height>3</Height>
+									<CommandName>Report.ит_ПФАЗ_годовой.StandardCommand.Open</CommandName>
+									<Font ref="style:NormalTextFont" height="12" kind="StyleItem"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<ExtendedTooltip name="Отчетит_ПФАЗ_годовойОткрытьРасширеннаяПодсказка" id="101"/>
+								</Button>
+								<Button name="Отчетит_АнализВремениПростоевНаработкиОборудования1Открыть" id="71">
+									<Type>Hyperlink</Type>
+									<Width>110</Width>
+									<Height>3</Height>
+									<CommandName>Report.ит_АнализВремениПростоевНаработкиОборудования1.StandardCommand.Open</CommandName>
+									<Font ref="style:NormalTextFont" height="12" kind="StyleItem"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<ExtendedTooltip name="Отчетит_АнализВремениПростоевНаработкиОборудования1ОткрытьРасширеннаяПодсказка" id="72"/>
+								</Button>
+								<Button name="Отчетит_АнализТрудозатрат_02Открыть" id="73">
+									<Type>Hyperlink</Type>
+									<Width>110</Width>
+									<Height>3</Height>
+									<CommandName>Report.ит_АнализТрудозатрат_03.StandardCommand.Open</CommandName>
+									<Font ref="style:NormalTextFont" height="12" kind="StyleItem"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Анализ трудозатрат</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="Отчетит_АнализТрудозатрат_02ОткрытьРасширеннаяПодсказка" id="74"/>
+								</Button>
+								<Button name="Отчетит_КонтрольБюджетаОткрыть" id="75">
+									<Type>Hyperlink</Type>
+									<Visible>false</Visible>
+									<Width>110</Width>
+									<Height>3</Height>
+									<CommandName>Report.ит_КонтрольБюджета.StandardCommand.Open</CommandName>
+									<Font ref="style:NormalTextFont" height="12" kind="StyleItem"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<ExtendedTooltip name="Отчетит_КонтрольБюджетаОткрытьРасширеннаяПодсказка" id="76"/>
+								</Button>
+								<Button name="Отчетит_КонтрольБюджетаГодовойОткрыть" id="106">
+									<Type>Hyperlink</Type>
+									<Width>110</Width>
+									<Height>3</Height>
+									<CommandName>Report.ит_КонтрольБюджетаГодовой.StandardCommand.Open</CommandName>
+									<Font ref="style:NormalTextFont" height="12" kind="StyleItem"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Контроль бюджета (по годам)</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="Отчетит_КонтрольБюджетаГодовойОткрытьРасширеннаяПодсказка" id="107"/>
+								</Button>
+								<Button name="Отчетит_КонтрольБюджетаДетализацияОткрыть" id="77">
+									<Type>Hyperlink</Type>
+									<Visible>false</Visible>
+									<Width>110</Width>
+									<Height>3</Height>
+									<CommandName>Report.ит_КонтрольБюджетаДетализация.StandardCommand.Open</CommandName>
+									<Font ref="style:NormalTextFont" height="12" kind="StyleItem"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<ExtendedTooltip name="Отчетит_КонтрольБюджетаДетализацияОткрытьРасширеннаяПодсказка" id="78"/>
+								</Button>
+								<Button name="Отчетит_КонтрольНаличияФотофиксацииСписанияТМЦОткрыть" id="108">
+									<Type>Hyperlink</Type>
+									<Width>110</Width>
+									<Height>3</Height>
+									<CommandName>Report.ит_КонтрольНаличияФотофиксацииСписанияТМЦ.StandardCommand.Open</CommandName>
+									<Font ref="style:NormalTextFont" height="12" kind="StyleItem"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Контроль наличия фотофиксации списания ТМЦ</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="Отчетит_КонтрольНаличияФотофиксацииСписанияТМЦОткрытьРасширеннаяПодсказка" id="109"/>
+								</Button>
+								<Button name="Отчетит_КонтрольБюджетаКопия" id="112">
+									<Type>Hyperlink</Type>
+									<Width>110</Width>
+									<Height>3</Height>
+									<CommandName>Report.ит_КонтрольБюджетаКопия.StandardCommand.Open</CommandName>
+									<Font ref="style:NormalTextFont" height="12" kind="StyleItem"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<ExtendedTooltip name="Отчетит_КонтрольБюджетаКопияРасширеннаяПодсказка" id="113"/>
+								</Button>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+				<Page name="Страница_ЦентрКонтроля" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Центр контроля</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Центр контроля</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="Страница_ЦентрКонтроляРасширеннаяПодсказка" id="6"/>
+					<ChildItems>
+						<UsualGroup name="Реквизиты" id="29">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Реквизиты</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Реквизиты</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Horizontal</Group>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="РеквизитыРасширеннаяПодсказка" id="30"/>
+							<ChildItems>
+								<InputField name="ПериодЦентрКонтроля" id="23">
+									<DataPath>ПериодЦентрКонтроля</DataPath>
+									<HorizontalStretch>false</HorizontalStretch>
+									<ContextMenu name="ПериодЦентрКонтроляКонтекстноеМеню" id="24"/>
+									<ExtendedTooltip name="ПериодЦентрКонтроляРасширеннаяПодсказка" id="25"/>
+									<Events>
+										<Event name="OnChange">ПериодЦентрКонтроляПриИзменении</Event>
+									</Events>
+								</InputField>
+								<InputField name="Организация" id="26">
+									<DataPath>Организация</DataPath>
+									<HorizontalStretch>false</HorizontalStretch>
+									<ContextMenu name="ОрганизацияКонтекстноеМеню" id="27"/>
+									<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="28"/>
+									<Events>
+										<Event name="OnChange">ОрганизацияПриИзменении</Event>
+									</Events>
+								</InputField>
+								<Button name="ОбновитьЦентрКонтроля" id="34">
+									<Type>UsualButton</Type>
+									<Representation>PictureAndText</Representation>
+									<CommandName>Form.Command.ОбновитьЦентрКонтроля</CommandName>
+									<Font ref="style:NormalTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+									<Picture>
+										<xr:Ref>StdPicture.Refresh</xr:Ref>
+										<xr:LoadTransparent>true</xr:LoadTransparent>
+									</Picture>
+									<ExtendedTooltip name="ОбновитьЦентрКонтроляРасширеннаяПодсказка" id="35"/>
+								</Button>
+								<Button name="Сохранить" id="90">
+									<Type>UsualButton</Type>
+									<Visible>false</Visible>
+									<Representation>PictureAndText</Representation>
+									<Enabled>false</Enabled>
+									<CommandName>Form.Command.Сохранить</CommandName>
+									<Picture>
+										<xr:Ref>CommonPicture.ПиктограммаФайла_Excel</xr:Ref>
+										<xr:LoadTransparent>true</xr:LoadTransparent>
+									</Picture>
+									<ExtendedTooltip name="СохранитьРасширеннаяПодсказка" id="91"/>
+								</Button>
+								<LabelDecoration name="Декорация1" id="82">
+									<HorizontalStretch>true</HorizontalStretch>
+									<ContextMenu name="Декорация1КонтекстноеМеню" id="83"/>
+									<ExtendedTooltip name="Декорация1РасширеннаяПодсказка" id="84"/>
+								</LabelDecoration>
+								<InputField name="ТипЗатрат" id="79">
+									<DataPath>ТипЗатрат</DataPath>
+									<TitleLocation>Left</TitleLocation>
+									<Width>15</Width>
+									<HorizontalStretch>false</HorizontalStretch>
+									<ChoiceButton>false</ChoiceButton>
+									<ClearButton>true</ClearButton>
+									<ListChoiceMode>true</ListChoiceMode>
+									<ChoiceList>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>OPEX</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xs:string">OPEX</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>CAPEX</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xs:string">CAPEX</Value>
+											</xr:Value>
+										</xr:Item>
+									</ChoiceList>
+									<ChoiceListButton>true</ChoiceListButton>
+									<ContextMenu name="ТипЗатратКонтекстноеМеню" id="80"/>
+									<ExtendedTooltip name="ТипЗатратРасширеннаяПодсказка" id="81"/>
+									<Events>
+										<Event name="OnChange">ТипЗатратПриИзменении</Event>
+										<Event name="Clearing">ТипЗатратОчистка</Event>
+									</Events>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="Группа1" id="10">
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="11"/>
+							<ChildItems>
+								<SpreadSheetDocumentField name="ОбщиеПоказатели" id="7">
+									<DataPath>ОбщиеПоказатели</DataPath>
+									<VerticalScrollBar>false</VerticalScrollBar>
+									<HorizontalScrollBar>true</HorizontalScrollBar>
+									<ContextMenu name="ОбщиеПоказателиКонтекстноеМеню" id="8"/>
+									<ExtendedTooltip name="ОбщиеПоказателиРасширеннаяПодсказка" id="9"/>
+									<Events>
+										<Event name="OnActivate">ОбщиеПоказателиПриАктивизацииОбласти</Event>
+										<Event name="DetailProcessing">ОбщиеПоказателиОбработкаРасшифровки</Event>
+									</Events>
+								</SpreadSheetDocumentField>
+								<SpreadSheetDocumentField name="ЗатратыИОтклонения" id="14">
+									<DataPath>ЗатратыИОтклонения</DataPath>
+									<Width>100</Width>
+									<VerticalScrollBar>false</VerticalScrollBar>
+									<HorizontalScrollBar>true</HorizontalScrollBar>
+									<ContextMenu name="ЗатратыИОтклоненияКонтекстноеМеню" id="15"/>
+									<ExtendedTooltip name="ЗатратыИОтклоненияРасширеннаяПодсказка" id="16"/>
+									<Events>
+										<Event name="OnActivate">ЗатратыИОтклоненияПриАктивизацииОбласти</Event>
+									</Events>
+								</SpreadSheetDocumentField>
+								<UsualGroup name="Группа2" id="12">
+									<Group>Horizontal</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="13"/>
+									<ChildItems>
+										<SpreadSheetDocumentField name="УдельныеПоказтели" id="20">
+											<DataPath>УдельныеПоказтели</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Удельные показатели</v8:content>
+												</v8:item>
+											</Title>
+											<VerticalScrollBar>false</VerticalScrollBar>
+											<HorizontalScrollBar>true</HorizontalScrollBar>
+											<ContextMenu name="УдельныеПоказтелиКонтекстноеМеню" id="21"/>
+											<ExtendedTooltip name="УдельныеПоказтелиРасширеннаяПодсказка" id="22"/>
+											<Events>
+												<Event name="OnActivate">УдельныеПоказтелиПриАктивизацииОбласти</Event>
+											</Events>
+										</SpreadSheetDocumentField>
+										<SpreadSheetDocumentField name="ПричиныОтклонений" id="17">
+											<DataPath>ПричиныОтклонений</DataPath>
+											<MaxWidth>20</MaxWidth>
+											<VerticalScrollBar>false</VerticalScrollBar>
+											<HorizontalScrollBar>true</HorizontalScrollBar>
+											<ContextMenu name="ПричиныОтклоненийКонтекстноеМеню" id="18"/>
+											<ExtendedTooltip name="ПричиныОтклоненийРасширеннаяПодсказка" id="19"/>
+											<Events>
+												<Event name="OnActivate">ПричиныОтклоненийПриАктивизацииОбласти</Event>
+											</Events>
+										</SpreadSheetDocumentField>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+				<Page name="Настройки" id="85">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Настройки</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Настройки</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="НастройкиРасширеннаяПодсказка" id="86"/>
+					<ChildItems>
+						<CheckBoxField name="ВыделятьСтрокуЦеликом" id="36">
+							<DataPath>ВыделятьСтрокуЦеликом</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Выделять строку целиком</v8:content>
+								</v8:item>
+							</Title>
+							<TitleLocation>Right</TitleLocation>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ВыделятьСтрокуЦеликомКонтекстноеМеню" id="37"/>
+							<ExtendedTooltip name="ВыделятьСтрокуЦеликомРасширеннаяПодсказка" id="38"/>
+						</CheckBoxField>
+						<CheckBoxField name="ВыделитьОсновноеТехнологическоеОборудование" id="87">
+							<DataPath>ВыделитьОсновноеТехнологическоеОборудование</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Сгруппировать по основному технологическому оборудованию</v8:content>
+								</v8:item>
+							</Title>
+							<TitleLocation>Right</TitleLocation>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ВыделитьОсновноеТехнологическоеОборудованиеКонтекстноеМеню" id="88"/>
+							<ExtendedTooltip name="ВыделитьОсновноеТехнологическоеОборудованиеРасширеннаяПодсказка" id="89"/>
+						</CheckBoxField>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.ит_ЦентрКонтроля</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="ОбщиеПоказатели" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Общие показатели</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type xmlns:mxl="http://v8.1c.ru/8.2/data/spreadsheet">mxl:SpreadsheetDocument</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ЗатратыИОтклонения" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Затраты и отклонения</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type xmlns:mxl="http://v8.1c.ru/8.2/data/spreadsheet">mxl:SpreadsheetDocument</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ПричиныОтклонений" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Распределение отклонений по причинам</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type xmlns:mxl="http://v8.1c.ru/8.2/data/spreadsheet">mxl:SpreadsheetDocument</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="УдельныеПоказтели" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Удельные показтели</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type xmlns:mxl="http://v8.1c.ru/8.2/data/spreadsheet">mxl:SpreadsheetDocument</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ПериодЦентрКонтроля" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Период</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:StandardPeriod</v8:Type>
+			</Type>
+			<FillCheck>ShowError</FillCheck>
+		</Attribute>
+		<Attribute name="Организация" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Организация</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.Организации</v8:Type>
+			</Type>
+			<FillCheck>ShowError</FillCheck>
+		</Attribute>
+		<Attribute name="ВыделятьСтрокуЦеликом" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выделять строку целиком</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ТипЗатрат" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Тип затрат</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ВыделитьОсновноеТехнологическоеОборудование" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выделить основное технологическое оборудование</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="Адрес_ДанныеДляВыгрузкиВЭксель" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Адрес данные для выгрузки в эксель</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>60</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ОбновитьЦентрКонтроля" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить центр контроля</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОбновитьЦентрКонтроля</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ОткрытьАктыКСогласованию" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть акты к согласованию</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть акты к согласованию</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОткрытьАктыКСогласованию</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ОткрытьБюджетыКсогласованию" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть бюджеты ксогласованию</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть бюджеты ксогласованию</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОткрытьБюджетыКсогласованию</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="Сохранить" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Сохранить</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ОткрытьАктыВводаВывода" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Акты ввода-вывода в ремонт</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть акты ввода вывода</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОткрытьАктыВводаВывода</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

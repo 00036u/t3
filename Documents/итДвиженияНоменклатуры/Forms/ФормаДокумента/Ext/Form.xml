@@ -1,0 +1,236 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<ChildItems>
+		<UsualGroup name="ГруппаНомерДатаЗавод" id="24">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа номер дата завод</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа номер дата завод</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Horizontal</Group>
+			<Representation>StrongSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаНомерДатаЗаводРасширеннаяПодсказка" id="36"/>
+			<ChildItems>
+				<InputField name="Номер" id="1">
+					<DataPath>Объект.Number</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="37"/>
+				</InputField>
+				<InputField name="Дата" id="3">
+					<DataPath>Объект.Date</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="4"/>
+					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="38"/>
+				</InputField>
+				<InputField name="Завод" id="5">
+					<DataPath>Объект.Завод</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ЗаводКонтекстноеМеню" id="6"/>
+					<ExtendedTooltip name="ЗаводРасширеннаяПодсказка" id="39"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаДокументУПП" id="25">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа документ УПП</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа документ УПП</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Horizontal</Group>
+			<Representation>StrongSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаДокументУППРасширеннаяПодсказка" id="40"/>
+			<ChildItems>
+				<InputField name="ВидДвижения" id="32">
+					<DataPath>Объект.ВидДвижения</DataPath>
+					<ContextMenu name="ВидДвиженияКонтекстноеМеню" id="33"/>
+					<ExtendedTooltip name="ВидДвиженияРасширеннаяПодсказка" id="41"/>
+				</InputField>
+				<InputField name="ДокументУПП" id="7">
+					<DataPath>Объект.ДокументУПП</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДокументУППКонтекстноеМеню" id="8"/>
+					<ExtendedTooltip name="ДокументУППРасширеннаяПодсказка" id="42"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<Table name="ДвиженияНоменклатуры" id="11">
+			<Representation>List</Representation>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Объект.ДвиженияНоменклатуры</DataPath>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="ДвиженияНоменклатурыКонтекстноеМеню" id="12"/>
+			<AutoCommandBar name="ДвиженияНоменклатурыКоманднаяПанель" id="13"/>
+			<ExtendedTooltip name="ДвиженияНоменклатурыРасширеннаяПодсказка" id="43"/>
+			<SearchStringAddition name="ДвиженияНоменклатурыСтрокаПоиска" id="44">
+				<AdditionSource>
+					<Item>ДвиженияНоменклатуры</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ДвиженияНоменклатурыСтрокаПоискаКонтекстноеМеню" id="45"/>
+				<ExtendedTooltip name="ДвиженияНоменклатурыСтрокаПоискаРасширеннаяПодсказка" id="46"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ДвиженияНоменклатурыСостояниеПросмотра" id="47">
+				<AdditionSource>
+					<Item>ДвиженияНоменклатуры</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ДвиженияНоменклатурыСостояниеПросмотраКонтекстноеМеню" id="48"/>
+				<ExtendedTooltip name="ДвиженияНоменклатурыСостояниеПросмотраРасширеннаяПодсказка" id="49"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ДвиженияНоменклатурыУправлениеПоиском" id="50">
+				<AdditionSource>
+					<Item>ДвиженияНоменклатуры</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ДвиженияНоменклатурыУправлениеПоискомКонтекстноеМеню" id="51"/>
+				<ExtendedTooltip name="ДвиженияНоменклатурыУправлениеПоискомРасширеннаяПодсказка" id="52"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<LabelField name="ДвиженияНоменклатурыНомерСтроки" id="14">
+					<DataPath>Объект.ДвиженияНоменклатуры.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДвиженияНоменклатурыНомерСтрокиКонтекстноеМеню" id="15"/>
+					<ExtendedTooltip name="ДвиженияНоменклатурыНомерСтрокиРасширеннаяПодсказка" id="53"/>
+				</LabelField>
+				<InputField name="ДвиженияНоменклатурыВидДвижения" id="16">
+					<DataPath>Объект.ДвиженияНоменклатуры.ВидДвижения</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДвиженияНоменклатурыВидДвиженияКонтекстноеМеню" id="17"/>
+					<ExtendedTooltip name="ДвиженияНоменклатурыВидДвиженияРасширеннаяПодсказка" id="54"/>
+				</InputField>
+				<InputField name="ДвиженияНоменклатурыСклад" id="18">
+					<DataPath>Объект.ДвиженияНоменклатуры.Склад</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДвиженияНоменклатурыСкладКонтекстноеМеню" id="19"/>
+					<ExtendedTooltip name="ДвиженияНоменклатурыСкладРасширеннаяПодсказка" id="55"/>
+				</InputField>
+				<LabelField name="ДвиженияНоменклатурыНоменклатураКод" id="63">
+					<DataPath>Объект.ДвиженияНоменклатуры.Номенклатура.Code</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДвиженияНоменклатурыНоменклатураКодКонтекстноеМеню" id="64"/>
+					<ExtendedTooltip name="ДвиженияНоменклатурыНоменклатураКодРасширеннаяПодсказка" id="65"/>
+				</LabelField>
+				<InputField name="ДвиженияНоменклатурыНоменклатура" id="20">
+					<DataPath>Объект.ДвиженияНоменклатуры.Номенклатура</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДвиженияНоменклатурыНоменклатураКонтекстноеМеню" id="21"/>
+					<ExtendedTooltip name="ДвиженияНоменклатурыНоменклатураРасширеннаяПодсказка" id="56"/>
+				</InputField>
+				<InputField name="ДвиженияНоменклатурыХарактеристикаНоменклатуры" id="66">
+					<DataPath>Объект.ДвиженияНоменклатуры.ХарактеристикаНоменклатуры</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ChoiceParameterLinks>
+						<xr:Link>
+							<xr:Name>Отбор.Владелец</xr:Name>
+							<xr:DataPath xsi:type="xs:string">Items.ДвиженияНоменклатуры.CurrentData.Номенклатура</xr:DataPath>
+							<xr:ValueChange>Clear</xr:ValueChange>
+						</xr:Link>
+					</ChoiceParameterLinks>
+					<ContextMenu name="ДвиженияНоменклатурыХарактеристикаНоменклатурыКонтекстноеМеню" id="67"/>
+					<ExtendedTooltip name="ДвиженияНоменклатурыХарактеристикаНоменклатурыРасширеннаяПодсказка" id="68"/>
+				</InputField>
+				<InputField name="ДвиженияНоменклатурыКоличество" id="22">
+					<DataPath>Объект.ДвиженияНоменклатуры.Количество</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДвиженияНоменклатурыКоличествоКонтекстноеМеню" id="23"/>
+					<ExtendedTooltip name="ДвиженияНоменклатурыКоличествоРасширеннаяПодсказка" id="57"/>
+				</InputField>
+				<InputField name="ДвиженияНоменклатурыЕдиницаИзмерения" id="26">
+					<DataPath>Объект.ДвиженияНоменклатуры.ЕдиницаИзмерения</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДвиженияНоменклатурыЕдиницаИзмеренияКонтекстноеМеню" id="27"/>
+					<ExtendedTooltip name="ДвиженияНоменклатурыЕдиницаИзмеренияРасширеннаяПодсказка" id="58"/>
+				</InputField>
+				<InputField name="ДвиженияНоменклатурыКонтрагент" id="28">
+					<DataPath>Объект.ДвиженияНоменклатуры.Контрагент</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДвиженияНоменклатурыКонтрагентКонтекстноеМеню" id="29"/>
+					<ExtendedTooltip name="ДвиженияНоменклатурыКонтрагентРасширеннаяПодсказка" id="59"/>
+				</InputField>
+				<InputField name="ДвиженияНоменклатурыЦена" id="30">
+					<DataPath>Объект.ДвиженияНоменклатуры.Цена</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДвиженияНоменклатурыЦенаКонтекстноеМеню" id="31"/>
+					<ExtendedTooltip name="ДвиженияНоменклатурыЦенаРасширеннаяПодсказка" id="60"/>
+				</InputField>
+				<InputField name="ДвиженияНоменклатурыСумма" id="34">
+					<DataPath>Объект.ДвиженияНоменклатуры.Сумма</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДвиженияНоменклатурыСуммаКонтекстноеМеню" id="35"/>
+					<ExtendedTooltip name="ДвиженияНоменклатурыСуммаРасширеннаяПодсказка" id="61"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+		<InputField name="Комментарий" id="9">
+			<DataPath>Объект.Комментарий</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="КомментарийКонтекстноеМеню" id="10"/>
+			<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="62"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.итДвиженияНоменклатуры</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+	</Attributes>
+	<CommandInterface>
+		<NavigationPanel>
+			<Item>
+				<Command>0</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+			</Item>
+			<Item>
+				<Command>AccumulationRegister.итНоменклатураОрганизаций.StandardCommand.OpenByRecorder</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+			</Item>
+			<Item>
+				<Command>InformationRegister.итЦеныЗакупкиНоменклатуры.StandardCommand.OpenByRecorder</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+			</Item>
+			<Item>
+				<Command>InformationRegister.итФактическаяСредняяСтоимостьОстатков.StandardCommand.OpenByRecorder</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+			</Item>
+		</NavigationPanel>
+	</CommandInterface>
+</Form>

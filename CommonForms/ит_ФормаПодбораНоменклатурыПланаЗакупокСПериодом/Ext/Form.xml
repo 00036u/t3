@@ -1,0 +1,208 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="МесяцПланированияСтрокой" id="26">
+			<DataPath>МесяцПланированияСтрокой</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Период плана закупок</v8:content>
+				</v8:item>
+			</Title>
+			<ChoiceButton>false</ChoiceButton>
+			<TextEdit>false</TextEdit>
+			<ChoiceListButton>true</ChoiceListButton>
+			<ContextMenu name="МесяцПланированияСтрокойКонтекстноеМеню" id="27"/>
+			<ExtendedTooltip name="МесяцПланированияСтрокойРасширеннаяПодсказка" id="28"/>
+			<Events>
+				<Event name="StartListChoice">МесяцПланированияСтрокойНачалоВыбораИзСписка</Event>
+			</Events>
+		</InputField>
+		<Table name="СписокНоменклатуры" id="1">
+			<ReadOnly>true</ReadOnly>
+			<ChoiceMode>true</ChoiceMode>
+			<UseAlternationRowColor>true</UseAlternationRowColor>
+			<EnableStartDrag>true</EnableStartDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>СписокНоменклатуры</DataPath>
+			<RowPictureDataPath>СписокНоменклатуры.Номенклатура</RowPictureDataPath>
+			<AutoRefresh>true</AutoRefresh>
+			<AutoRefreshPeriod>60</AutoRefreshPeriod>
+			<Period>
+				<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+				<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+				<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+			</Period>
+			<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+			<RestoreCurrentRow>false</RestoreCurrentRow>
+			<TopLevelParent xsi:nil="true"/>
+			<ShowRoot>true</ShowRoot>
+			<AllowRootChoice>false</AllowRootChoice>
+			<UpdateOnDataChange>Auto</UpdateOnDataChange>
+			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+			<ContextMenu name="СписокНоменклатурыКонтекстноеМеню" id="2"/>
+			<AutoCommandBar name="СписокНоменклатурыКоманднаяПанель" id="3"/>
+			<ExtendedTooltip name="СписокНоменклатурыРасширеннаяПодсказка" id="4"/>
+			<SearchStringAddition name="СписокНоменклатурыСтрокаПоиска" id="5">
+				<AdditionSource>
+					<Item>СписокНоменклатуры</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокНоменклатурыСтрокаПоискаКонтекстноеМеню" id="6"/>
+				<ExtendedTooltip name="СписокНоменклатурыСтрокаПоискаРасширеннаяПодсказка" id="7"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СписокНоменклатурыСостояниеПросмотра" id="8">
+				<AdditionSource>
+					<Item>СписокНоменклатуры</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокНоменклатурыСостояниеПросмотраКонтекстноеМеню" id="9"/>
+				<ExtendedTooltip name="СписокНоменклатурыСостояниеПросмотраРасширеннаяПодсказка" id="10"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СписокНоменклатурыУправлениеПоиском" id="11">
+				<AdditionSource>
+					<Item>СписокНоменклатуры</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокНоменклатурыУправлениеПоискомКонтекстноеМеню" id="12"/>
+				<ExtendedTooltip name="СписокНоменклатурыУправлениеПоискомРасширеннаяПодсказка" id="13"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="ValueChoice">СписокНоменклатурыВыборЗначения</Event>
+			</Events>
+			<ChildItems>
+				<LabelField name="СписокНоменклатурыОрганизация" id="32">
+					<DataPath>СписокНоменклатуры.Организация</DataPath>
+					<ContextMenu name="СписокНоменклатурыОрганизацияКонтекстноеМеню" id="33"/>
+					<ExtendedTooltip name="СписокНоменклатурыОрганизацияРасширеннаяПодсказка" id="34"/>
+				</LabelField>
+				<LabelField name="СписокНоменклатурыПериодПланирования" id="29">
+					<DataPath>СписокНоменклатуры.ПериодПланирования</DataPath>
+					<ContextMenu name="СписокНоменклатурыПериодПланированияКонтекстноеМеню" id="30"/>
+					<ExtendedTooltip name="СписокНоменклатурыПериодПланированияРасширеннаяПодсказка" id="31"/>
+				</LabelField>
+				<LabelField name="СписокНоменклатурыНоменклатураКод" id="23">
+					<DataPath>СписокНоменклатуры.Номенклатура.Code</DataPath>
+					<ContextMenu name="СписокНоменклатурыНоменклатураКодКонтекстноеМеню" id="24"/>
+					<ExtendedTooltip name="СписокНоменклатурыНоменклатураКодРасширеннаяПодсказка" id="25"/>
+				</LabelField>
+				<LabelField name="СписокНоменклатурыНоменклатура" id="17">
+					<DataPath>СписокНоменклатуры.Номенклатура</DataPath>
+					<ContextMenu name="СписокНоменклатурыНоменклатураКонтекстноеМеню" id="18"/>
+					<ExtendedTooltip name="СписокНоменклатурыНоменклатураРасширеннаяПодсказка" id="19"/>
+				</LabelField>
+				<LabelField name="СписокНоменклатурыДоступноеКоличество" id="14">
+					<DataPath>СписокНоменклатуры.ДоступноеКоличество</DataPath>
+					<ContextMenu name="СписокНоменклатурыДоступноеКоличествоКонтекстноеМеню" id="15"/>
+					<ExtendedTooltip name="СписокНоменклатурыДоступноеКоличествоРасширеннаяПодсказка" id="16"/>
+				</LabelField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="СписокНоменклатуры" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Список номенклатуры</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<Settings xsi:type="DynamicList">
+				<AutoFillAvailableFields>false</AutoFillAvailableFields>
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>false</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ
+	ит_ПланыЗакупокОстатки.Организация,
+	ит_ПланыЗакупокОстатки.Номенклатура КАК Номенклатура,
+	ит_ПланыЗакупокОстатки.КоличествоОстаток - ЕСТЬNULL(ит_ИсполнениеПлановЗакупокОстатки.КоличествоОстаток, 0) КАК ДоступноеКоличество,
+	ЛОЖЬ КАК Пометка,
+	ит_ПланыЗакупокОстатки.ПериодПланирования
+ИЗ
+	РегистрНакопления.ит_ПланыЗакупок.Остатки(
+			&amp;ДатаОстатков,
+			(Организация = &amp;Организация
+				ИЛИ Организация.ГоловнаяОрганизация = &amp;Организация)
+				И ПериодПланирования = &amp;ПериодПланирования) КАК ит_ПланыЗакупокОстатки
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрНакопления.ит_ИсполнениеПлановЗакупок.Остатки(
+				&amp;ДатаОстатков,
+				(Организация = &amp;Организация
+					ИЛИ Организация.ГоловнаяОрганизация = &amp;Организация)
+					И ПериодПланирования = &amp;ПериодПланирования) КАК ит_ИсполнениеПлановЗакупокОстатки
+		ПО ит_ПланыЗакупокОстатки.Номенклатура = ит_ИсполнениеПлановЗакупокОстатки.Номенклатура
+
+УПОРЯДОЧИТЬ ПО
+	ит_ПланыЗакупокОстатки.Номенклатура.Наименование</QueryText>
+				<GetInvisibleFieldPresentations>false</GetInvisibleFieldPresentations>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemField">
+							<dcsset:field>Номенклатура.Наименование</dcsset:field>
+							<dcsset:orderType>Asc</dcsset:orderType>
+						</dcsset:item>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+		<Attribute name="СписокВыбранных" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Список выбранных</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueListType</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ПериодПланирования" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Период планирования</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:dateTime</v8:Type>
+				<v8:DateQualifiers>
+					<v8:DateFractions>Date</v8:DateFractions>
+				</v8:DateQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="МесяцПланированияСтрокой" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Месяц планирования</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>15</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<SavedData>true</SavedData>
+			<FillCheck>ShowError</FillCheck>
+		</Attribute>
+	</Attributes>
+</Form>

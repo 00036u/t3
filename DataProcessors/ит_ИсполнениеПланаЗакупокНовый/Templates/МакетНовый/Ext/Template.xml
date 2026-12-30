@@ -1,0 +1,843 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Организация</dataPath>
+			<field>Организация</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Номенклатура</dataPath>
+			<field>Номенклатура</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Статус</dataPath>
+			<field>Статус</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Статус</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПериодПланирования</dataPath>
+			<field>ПериодПланирования</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КапитальныеЗатраты</dataPath>
+			<field>КапитальныеЗатраты</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КоличествоФакт</dataPath>
+			<field>КоличествоФакт</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество факт</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СуммаФакт</dataPath>
+			<field>СуммаФакт</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сумма факт</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Размещение</dataPath>
+			<field>Размещение</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КоличествоПлан</dataPath>
+			<field>КоличествоПлан</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество план</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СуммаПлан</dataPath>
+			<field>СуммаПлан</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сумма план</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Поставщик</dataPath>
+			<field>Поставщик</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Поставщик</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОбъектРемонта</dataPath>
+			<field>ОбъектРемонта</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КоличествоКорр</dataPath>
+			<field>КоличествоКорр</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество корр</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СуммаКорр</dataPath>
+			<field>СуммаКорр</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сумма корр</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЗакупочнаяПроцедура</dataPath>
+			<field>ЗакупочнаяПроцедура</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Закупочная процедура</v8:content>
+				</v8:item>
+			</title>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Этап</dataPath>
+			<field>Этап</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Лот</dataPath>
+			<field>Лот</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВнеЭТП</dataPath>
+			<field>ВнеЭТП</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДатаНачалаРемонта</dataPath>
+			<field>ДатаНачалаРемонта</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СвободныйОстаток</dataPath>
+			<field>СвободныйОстаток</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Свободный остаток</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Комментарий</dataPath>
+			<field>Комментарий</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СтатьяОборотов</dataPath>
+			<field>СтатьяОборотов</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ
+	ит_ПланыЗакупокОбороты.Организация КАК Организация,
+	ит_ПланыЗакупокОбороты.Номенклатура КАК Номенклатура,
+	ит_ПланыЗакупокОбороты.ПериодПланирования КАК ПериодПланирования,
+	СУММА(ит_ПланыЗакупокОбороты.КоличествоПриход) КАК КоличествоПлан,
+	СУММА(ит_ПланыЗакупокОбороты.СуммаПриход) КАК СуммаПлан,
+	СУММА(ВЫБОР
+			КОГДА ит_ПланыЗакупокОбороты.Период &lt;&gt; ит_ПланыЗакупокОбороты.Регистратор.Дата
+				ТОГДА ит_ПланыЗакупокОбороты.КоличествоПриход
+			ИНАЧЕ 0
+		КОНЕЦ) КАК КоличествоКорр,
+	СУММА(ВЫБОР
+			КОГДА ит_ПланыЗакупокОбороты.Период &lt;&gt; ит_ПланыЗакупокОбороты.Регистратор.Дата
+				ТОГДА ит_ПланыЗакупокОбороты.СуммаПриход
+			ИНАЧЕ 0
+		КОНЕЦ) КАК СуммаКорр
+ПОМЕСТИТЬ втПланЗакупок
+{ВЫБРАТЬ
+	Организация.*,
+	Номенклатура.*,
+	ПериодПланирования}
+ИЗ
+	РегистрНакопления.ит_ПланыЗакупок.Обороты(, , Регистратор, ПериодПланирования = &amp;ПериодПланирования) КАК ит_ПланыЗакупокОбороты
+
+СГРУППИРОВАТЬ ПО
+	ит_ПланыЗакупокОбороты.Организация,
+	ит_ПланыЗакупокОбороты.Номенклатура,
+	ит_ПланыЗакупокОбороты.ПериодПланирования
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗЛИЧНЫЕ
+	ВложенныйЗапрос.Организация,
+	ВложенныйЗапрос.Номенклатура,
+	ВложенныйЗапрос.ПериодПланирования,
+	МАКСИМУМ(ит_ПотребностиВНоменклатуреПоОбъектамРемонтаОбороты.ОбъектРемонта) КАК ОбъектРемонта,
+	МАКСИМУМ(ит_КонкурсныеЗакупкиОбороты.Лот) КАК Лот,
+	МИНИМУМ(ит_ПотребностиВНоменклатуреПоОбъектамРемонтаОбороты.ДатаНачалаРемонта) КАК ДатаНачалаРемонта,
+	ит_КомментарииКПлануЗакупокСрезПоследних.Комментарий,
+	МАКСИМУМ(ит_БюджетЗакупокОбороты.СтатьяОборотов) КАК СтатьяОборотов
+ПОМЕСТИТЬ втНоменклатураПлана
+ИЗ
+	(ВЫБРАТЬ РАЗЛИЧНЫЕ
+		втПланЗакупок.Организация КАК Организация,
+		втПланЗакупок.Номенклатура КАК Номенклатура,
+		втПланЗакупок.ПериодПланирования КАК ПериодПланирования
+	ИЗ
+		втПланЗакупок КАК втПланЗакупок) КАК ВложенныйЗапрос
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрНакопления.ит_КонкурсныеЗакупки.Обороты(, , , ПериодПланирования = &amp;ПериодПланирования) КАК ит_КонкурсныеЗакупкиОбороты
+		ПО ВложенныйЗапрос.Организация = ит_КонкурсныеЗакупкиОбороты.Организация
+			И ВложенныйЗапрос.Номенклатура = ит_КонкурсныеЗакупкиОбороты.Номенклатура
+			И ВложенныйЗапрос.ПериодПланирования = ит_КонкурсныеЗакупкиОбороты.ПериодПланирования
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрНакопления.ит_ПотребностиВНоменклатуреПоОбъектамРемонта.Обороты(, , , ПериодПланирования = &amp;ПериодПланирования) КАК ит_ПотребностиВНоменклатуреПоОбъектамРемонтаОбороты
+		ПО ВложенныйЗапрос.Организация = ит_ПотребностиВНоменклатуреПоОбъектамРемонтаОбороты.Организация
+			И ВложенныйЗапрос.Номенклатура = ит_ПотребностиВНоменклатуреПоОбъектамРемонтаОбороты.Номенклатура
+			И ВложенныйЗапрос.ПериодПланирования = ит_ПотребностиВНоменклатуреПоОбъектамРемонтаОбороты.ПериодПланирования
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ит_КомментарииКПлануЗакупок.СрезПоследних КАК ит_КомментарииКПлануЗакупокСрезПоследних
+		ПО ВложенныйЗапрос.Организация = ит_КомментарииКПлануЗакупокСрезПоследних.Организация
+			И ВложенныйЗапрос.Номенклатура = ит_КомментарииКПлануЗакупокСрезПоследних.Номенклатура
+			И ВложенныйЗапрос.ПериодПланирования = ит_КомментарииКПлануЗакупокСрезПоследних.ПериодПланирования
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрНакопления.ит_БюджетЗакупок.Обороты(, , , ПериодПланирования = &amp;ПериодПланирования) КАК ит_БюджетЗакупокОбороты
+		ПО ВложенныйЗапрос.Организация = ит_БюджетЗакупокОбороты.Организация
+			И ВложенныйЗапрос.Номенклатура = ит_БюджетЗакупокОбороты.Номенклатура
+			И ВложенныйЗапрос.ПериодПланирования = ит_БюджетЗакупокОбороты.ПериодПланирования
+
+СГРУППИРОВАТЬ ПО
+	ВложенныйЗапрос.Организация,
+	ВложенныйЗапрос.Номенклатура,
+	ВложенныйЗапрос.ПериодПланирования,
+	ит_КомментарииКПлануЗакупокСрезПоследних.Комментарий
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ит_ИсполнениеПлановЗакупокОстатки.Организация КАК Организация,
+	ит_ИсполнениеПлановЗакупокОстатки.ПериодПланирования КАК ПериодПланирования,
+	ит_ИсполнениеПлановЗакупокОстатки.Номенклатура КАК Номенклатура,
+	ВЫБОР
+		КОГДА ит_ИсполнениеПлановЗакупокОстатки.Размещение ССЫЛКА Документ.этпТорговаяПроцедура
+			ТОГДА ЗНАЧЕНИЕ(Справочник.ит_СтатусыИсполненияПланаЗакупок.СборПредложений)
+		КОГДА ит_ИсполнениеПлановЗакупокОстатки.Размещение ССЫЛКА Документ.итВнутригрупповоеПеремещение
+			ТОГДА ЗНАЧЕНИЕ(Справочник.ит_СтатусыИсполненияПланаЗакупок.СборПредложений)
+		КОГДА ит_ИсполнениеПлановЗакупокОстатки.Размещение ССЫЛКА Документ.ит_КонкурентныйЛист
+			ТОГДА ЗНАЧЕНИЕ(Справочник.ит_СтатусыИсполненияПланаЗакупок.СогласованиеКЛ)
+		КОГДА ит_ИсполнениеПлановЗакупокОстатки.Размещение ССЫЛКА Документ.ит_СпецификацияПоставщика
+			ТОГДА ЗНАЧЕНИЕ(Справочник.ит_СтатусыИсполненияПланаЗакупок.СогласованиеСпецификации)
+		КОГДА ит_ИсполнениеПлановЗакупокОстатки.Размещение ССЫЛКА Документ.ЗаказПоставщику
+			ТОГДА ЗНАЧЕНИЕ(Справочник.ит_СтатусыИсполненияПланаЗакупок.Поставка)
+		ИНАЧЕ ЗНАЧЕНИЕ(Справочник.ит_СтатусыИсполненияПланаЗакупок.НаСкладе)
+	КОНЕЦ КАК Статус,
+	ит_ИсполнениеПлановЗакупокОстатки.КоличествоОстаток КАК КоличествоРазмещение,
+	ит_ИсполнениеПлановЗакупокОстатки.СуммаОстаток КАК СуммаРазмещение,
+	ит_ИсполнениеПлановЗакупокОстатки.Размещение,
+	ит_ИсполнениеПлановЗакупокОстатки.КоличествоОстаток КАК КоличествоФакт,
+	ит_ИсполнениеПлановЗакупокОстатки.СуммаОстаток КАК СуммаФакт,
+	втНоменклатураПлана.ОбъектРемонта,
+	втНоменклатураПлана.Лот,
+	втНоменклатураПлана.ДатаНачалаРемонта,
+	втНоменклатураПлана.Комментарий,
+	втНоменклатураПлана.СтатьяОборотов
+ПОМЕСТИТЬ втИсполнениеПланаЗакупок
+{ВЫБРАТЬ
+	Организация.*,
+	ПериодПланирования,
+	Номенклатура.*}
+ИЗ
+	втНоменклатураПлана КАК втНоменклатураПлана
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрНакопления.ит_ИсполнениеПлановЗакупок.Остатки(, ПериодПланирования = &amp;ПериодПланирования) КАК ит_ИсполнениеПлановЗакупокОстатки
+		ПО втНоменклатураПлана.Организация = ит_ИсполнениеПлановЗакупокОстатки.Организация
+			И втНоменклатураПлана.ПериодПланирования = ит_ИсполнениеПлановЗакупокОстатки.ПериодПланирования
+			И втНоменклатураПлана.Номенклатура = ит_ИсполнениеПлановЗакупокОстатки.Номенклатура
+{ГДЕ
+	ит_ИсполнениеПлановЗакупокОстатки.Организация.*,
+	ит_ИсполнениеПлановЗакупокОстатки.Номенклатура.*}
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	ит_ПланыЗакупокОбороты.Организация,
+	ит_ПланыЗакупокОбороты.ПериодПланирования,
+	ит_ПланыЗакупокОбороты.Номенклатура,
+	ЗНАЧЕНИЕ(Справочник.ит_СтатусыИсполненияПланаЗакупок.НаСкладе),
+	ит_ПланыЗакупокОбороты.КоличествоРасход,
+	ит_ПланыЗакупокОбороты.СуммаРасход,
+	ит_ПланыЗакупокОбороты.Регистратор,
+	ит_ПланыЗакупокОбороты.КоличествоРасход,
+	ит_ПланыЗакупокОбороты.СуммаРасход,
+	втНоменклатураПлана.ОбъектРемонта,
+	втНоменклатураПлана.Лот,
+	втНоменклатураПлана.ДатаНачалаРемонта,
+	втНоменклатураПлана.Комментарий,
+	втНоменклатураПлана.СтатьяОборотов
+ИЗ
+	втНоменклатураПлана КАК втНоменклатураПлана
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрНакопления.ит_ПланыЗакупок.Обороты(, , Регистратор, ПериодПланирования = &amp;ПериодПланирования) КАК ит_ПланыЗакупокОбороты
+		ПО втНоменклатураПлана.Организация = ит_ПланыЗакупокОбороты.Организация
+			И втНоменклатураПлана.ПериодПланирования = ит_ПланыЗакупокОбороты.ПериодПланирования
+			И втНоменклатураПлана.Номенклатура = ит_ПланыЗакупокОбороты.Номенклатура
+{ГДЕ
+	ит_ПланыЗакупокОбороты.Организация.*,
+	ит_ПланыЗакупокОбороты.Номенклатура.*}
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ВложенныйЗапрос.Организация,
+	ВложенныйЗапрос.Номенклатура,
+	ВложенныйЗапрос.ПериодПланирования,
+	ВложенныйЗапрос.Статус,
+	СУММА(ВложенныйЗапрос.КоличествоПлан) КАК КоличествоПлан,
+	СУММА(ВложенныйЗапрос.СуммаПлан) КАК СуммаПлан,
+	СУММА(ВложенныйЗапрос.КоличествоФакт) КАК КоличествоФакт,
+	СУММА(ВложенныйЗапрос.СуммаФакт) КАК СуммаФакт,
+	ВложенныйЗапрос.Размещение,
+	ВложенныйЗапрос.ОбъектРемонта,
+	СУММА(ВложенныйЗапрос.КоличествоКорр) КАК КоличествоКорр,
+	СУММА(ВложенныйЗапрос.СуммаКорр) КАК СуммаКорр,
+	ВложенныйЗапрос.Лот,
+	ВложенныйЗапрос.ДатаНачалаРемонта,
+	ВложенныйЗапрос.СвободныйОстаток,
+	ВложенныйЗапрос.Комментарий,
+	ВложенныйЗапрос.СтатьяОборотов
+ПОМЕСТИТЬ втПолный
+ИЗ
+	(ВЫБРАТЬ
+		втПланЗакупок.Организация КАК Организация,
+		втПланЗакупок.Номенклатура КАК Номенклатура,
+		втПланЗакупок.ПериодПланирования КАК ПериодПланирования,
+		ЗНАЧЕНИЕ(Справочник.ит_СтатусыИсполненияПланаЗакупок.ПустаяСсылка) КАК Статус,
+		втПланЗакупок.КоличествоПлан КАК КоличествоПлан,
+		втПланЗакупок.СуммаПлан КАК СуммаПлан,
+		0 КАК КоличествоФакт,
+		0 КАК СуммаФакт,
+		НЕОПРЕДЕЛЕНО КАК Размещение,
+		втНоменклатураПлана.ОбъектРемонта КАК ОбъектРемонта,
+		втПланЗакупок.КоличествоКорр КАК КоличествоКорр,
+		втПланЗакупок.СуммаКорр КАК СуммаКорр,
+		втНоменклатураПлана.Лот КАК Лот,
+		втНоменклатураПлана.ДатаНачалаРемонта КАК ДатаНачалаРемонта,
+		ЕСТЬNULL(ит_СвободныеОстаткиСрезПоследних.Количество, 0) КАК СвободныйОстаток,
+		втНоменклатураПлана.Комментарий КАК Комментарий,
+		втНоменклатураПлана.СтатьяОборотов КАК СтатьяОборотов
+	ИЗ
+		втНоменклатураПлана КАК втНоменклатураПлана
+			ВНУТРЕННЕЕ СОЕДИНЕНИЕ втПланЗакупок КАК втПланЗакупок
+			ПО втНоменклатураПлана.Организация = втПланЗакупок.Организация
+				И втНоменклатураПлана.Номенклатура = втПланЗакупок.Номенклатура
+				И втНоменклатураПлана.ПериодПланирования = втПланЗакупок.ПериодПланирования
+			ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ит_СвободныеОстатки.СрезПоследних КАК ит_СвободныеОстаткиСрезПоследних
+			ПО втНоменклатураПлана.Организация = ит_СвободныеОстаткиСрезПоследних.Организация
+				И втНоменклатураПлана.Номенклатура = ит_СвободныеОстаткиСрезПоследних.Номенклатура
+				И втНоменклатураПлана.ПериодПланирования = ит_СвободныеОстаткиСрезПоследних.ПериодПланирования
+	
+	ОБЪЕДИНИТЬ ВСЕ
+	
+	ВЫБРАТЬ
+		втИсполнениеПланаЗакупок.Организация,
+		втИсполнениеПланаЗакупок.Номенклатура,
+		втИсполнениеПланаЗакупок.ПериодПланирования,
+		втИсполнениеПланаЗакупок.Статус,
+		0,
+		0,
+		втИсполнениеПланаЗакупок.КоличествоФакт,
+		втИсполнениеПланаЗакупок.СуммаФакт,
+		втИсполнениеПланаЗакупок.Размещение,
+		втИсполнениеПланаЗакупок.ОбъектРемонта,
+		0,
+		0,
+		втИсполнениеПланаЗакупок.Лот,
+		втИсполнениеПланаЗакупок.ДатаНачалаРемонта,
+		0,
+		втИсполнениеПланаЗакупок.Комментарий,
+		втИсполнениеПланаЗакупок.СтатьяОборотов
+	ИЗ
+		втИсполнениеПланаЗакупок КАК втИсполнениеПланаЗакупок) КАК ВложенныйЗапрос
+
+СГРУППИРОВАТЬ ПО
+	ВложенныйЗапрос.Организация,
+	ВложенныйЗапрос.Номенклатура,
+	ВложенныйЗапрос.ПериодПланирования,
+	ВложенныйЗапрос.Статус,
+	ВложенныйЗапрос.Размещение,
+	ВложенныйЗапрос.ОбъектРемонта,
+	ВложенныйЗапрос.Лот,
+	ВложенныйЗапрос.ДатаНачалаРемонта,
+	ВложенныйЗапрос.СвободныйОстаток,
+	ВложенныйЗапрос.Комментарий,
+	ВложенныйЗапрос.СтатьяОборотов
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	втПолный.Организация,
+	втПолный.Номенклатура,
+	втПолный.ПериодПланирования,
+	СУММА(втПолный.КоличествоПлан) КАК КоличествоПлан,
+	СУММА(втПолный.СуммаПлан) КАК СуммаПлан,
+	СУММА(втПолный.КоличествоФакт) КАК КоличествоФакт,
+	СУММА(втПолный.СуммаФакт) КАК СуммаФакт,
+	ВЫБОР
+		КОГДА втПолный.Размещение ССЫЛКА Документ.этпТорговаяПроцедура
+			ТОГДА ЗНАЧЕНИЕ(Справочник.ит_СтатусыИсполненияПланаЗакупок.СборПредложений)
+		КОГДА втПолный.Размещение ССЫЛКА Документ.итВнутригрупповоеПеремещение
+			ТОГДА ЗНАЧЕНИЕ(Справочник.ит_СтатусыИсполненияПланаЗакупок.СборПредложений)
+		КОГДА втПолный.Размещение ССЫЛКА Документ.ит_КонкурентныйЛист
+			ТОГДА ЗНАЧЕНИЕ(Справочник.ит_СтатусыИсполненияПланаЗакупок.СогласованиеКЛ)
+		КОГДА втПолный.Размещение ССЫЛКА Документ.ит_СпецификацияПоставщика
+			ТОГДА ЗНАЧЕНИЕ(Справочник.ит_СтатусыИсполненияПланаЗакупок.СогласованиеСпецификации)
+		КОГДА втПолный.Размещение ССЫЛКА Документ.ЗаказПоставщику
+			ТОГДА ЗНАЧЕНИЕ(Справочник.ит_СтатусыИсполненияПланаЗакупок.Поставка)
+		КОГДА втПолный.Размещение ССЫЛКА Документ.ПоступлениеТоваровУслуг
+			ТОГДА ЗНАЧЕНИЕ(Справочник.ит_СтатусыИсполненияПланаЗакупок.НаСкладе)
+		КОГДА втПолный.Размещение ССЫЛКА Документ.ПриходныйОрдерНаТовары
+			ТОГДА ЗНАЧЕНИЕ(Справочник.ит_СтатусыИсполненияПланаЗакупок.НаСкладе)
+		КОГДА втПолный.Размещение ССЫЛКА Документ.ОприходованиеТоваров
+			ТОГДА ЗНАЧЕНИЕ(Справочник.ит_СтатусыИсполненияПланаЗакупок.НаСкладе)
+		ИНАЧЕ ЗНАЧЕНИЕ(Справочник.ит_СтатусыИсполненияПланаЗакупок.ПустаяСсылка)
+	КОНЕЦ КАК Статус,
+	втПолный.Размещение,
+	втПолный.Размещение.Контрагент КАК Поставщик,
+	втПолный.ОбъектРемонта,
+	втПолный.КоличествоКорр,
+	втПолный.СуммаКорр,
+	втПолный.Лот КАК ЗакупочнаяПроцедура,
+	втПолный.ДатаНачалаРемонта,
+	втПолный.СвободныйОстаток,
+	втПолный.Комментарий,
+	втПолный.СтатьяОборотов
+ИЗ
+	втПолный КАК втПолный
+{ГДЕ
+	втПолный.Комментарий,
+	втПолный.СтатьяОборотов.*}
+
+СГРУППИРОВАТЬ ПО
+	втПолный.Организация,
+	втПолный.Номенклатура,
+	втПолный.ПериодПланирования,
+	втПолный.Размещение,
+	втПолный.Размещение.Контрагент,
+	ВЫБОР
+		КОГДА втПолный.Размещение ССЫЛКА Документ.этпТорговаяПроцедура
+			ТОГДА ЗНАЧЕНИЕ(Справочник.ит_СтатусыИсполненияПланаЗакупок.СборПредложений)
+		КОГДА втПолный.Размещение ССЫЛКА Документ.итВнутригрупповоеПеремещение
+			ТОГДА ЗНАЧЕНИЕ(Справочник.ит_СтатусыИсполненияПланаЗакупок.СборПредложений)
+		КОГДА втПолный.Размещение ССЫЛКА Документ.ит_КонкурентныйЛист
+			ТОГДА ЗНАЧЕНИЕ(Справочник.ит_СтатусыИсполненияПланаЗакупок.СогласованиеКЛ)
+		КОГДА втПолный.Размещение ССЫЛКА Документ.ит_СпецификацияПоставщика
+			ТОГДА ЗНАЧЕНИЕ(Справочник.ит_СтатусыИсполненияПланаЗакупок.СогласованиеСпецификации)
+		КОГДА втПолный.Размещение ССЫЛКА Документ.ЗаказПоставщику
+			ТОГДА ЗНАЧЕНИЕ(Справочник.ит_СтатусыИсполненияПланаЗакупок.Поставка)
+		КОГДА втПолный.Размещение ССЫЛКА Документ.ПоступлениеТоваровУслуг
+			ТОГДА ЗНАЧЕНИЕ(Справочник.ит_СтатусыИсполненияПланаЗакупок.НаСкладе)
+		КОГДА втПолный.Размещение ССЫЛКА Документ.ПриходныйОрдерНаТовары
+			ТОГДА ЗНАЧЕНИЕ(Справочник.ит_СтатусыИсполненияПланаЗакупок.НаСкладе)
+		КОГДА втПолный.Размещение ССЫЛКА Документ.ОприходованиеТоваров
+			ТОГДА ЗНАЧЕНИЕ(Справочник.ит_СтатусыИсполненияПланаЗакупок.НаСкладе)
+		ИНАЧЕ ЗНАЧЕНИЕ(Справочник.ит_СтатусыИсполненияПланаЗакупок.ПустаяСсылка)
+	КОНЕЦ,
+	втПолный.ОбъектРемонта,
+	втПолный.КоличествоКорр,
+	втПолный.СуммаКорр,
+	втПолный.Лот,
+	втПолный.ДатаНачалаРемонта,
+	втПолный.СвободныйОстаток,
+	втПолный.Комментарий,
+	втПолный.СтатьяОборотов</query>
+	</dataSet>
+	<calculatedField>
+		<dataPath>КодСтатуса</dataPath>
+		<expression>ВЫБОР 
+КОГДА Статус = ЗНАЧЕНИЕ(Справочник.ит_СтатусыИсполненияПланаЗакупок.СогласованиеСпецификации) ТОГДА 1 
+КОГДА Статус = ЗНАЧЕНИЕ(Справочник.ит_СтатусыИсполненияПланаЗакупок.Поставка) ТОГДА 2 
+ИНАЧЕ 0 
+КОНЕЦ</expression>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Код статуса</v8:content>
+			</v8:item>
+		</title>
+	</calculatedField>
+	<calculatedField>
+		<dataPath>ЦенаФакт</dataPath>
+		<expression>ВЫБОР КОГДА КоличествоФакт=0 ТОГДА 0 ИНАЧЕ СуммаФакт/КоличествоФакт КОНЕЦ</expression>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Цена факт</v8:content>
+			</v8:item>
+		</title>
+	</calculatedField>
+	<calculatedField>
+		<dataPath>ЦенаПлан</dataPath>
+		<expression>ВЫБОР КОГДА КоличествоПлан = 0 ТОГДА 0 ИНАЧЕ СуммаПлан/КоличествоПлан КОНЕЦ</expression>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Цена план</v8:content>
+			</v8:item>
+		</title>
+	</calculatedField>
+	<totalField>
+		<dataPath>КоличествоПлан</dataPath>
+		<expression>Сумма(КоличествоПлан)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>КоличествоФакт</dataPath>
+		<expression>Сумма(КоличествоФакт)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>СуммаПлан</dataPath>
+		<expression>Сумма(СуммаПлан)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>СуммаФакт</dataPath>
+		<expression>Сумма(СуммаФакт)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>КодСтатуса</dataPath>
+		<expression>Максимум(КодСтатуса)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ЦенаПлан</dataPath>
+		<expression>Максимум(ЦенаПлан)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ЦенаФакт</dataPath>
+		<expression>Максимум(ЦенаФакт)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>СуммаКорр</dataPath>
+		<expression>Сумма(СуммаКорр)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>КоличествоКорр</dataPath>
+		<expression>Сумма(КоличествоКорр)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>СвободныйОстаток</dataPath>
+		<expression>Сумма(СвободныйОстаток)</expression>
+	</totalField>
+	<parameter>
+		<name>НачалоПериода</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Начало периода</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>КонецПериода</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Конец периода</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>Период</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ПериодПланирования</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период планирования</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>Date</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Организация</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Организация.Префикс</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ПериодПланирования</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Номенклатура</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Номенклатура.Код</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>КоличествоПлан</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ЦенаПлан</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СуммаПлан</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>КоличествоКорр</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СуммаКорр</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>КоличествоФакт</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ЦенаФакт</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СуммаФакт</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СвободныйОстаток</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Статус</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Размещение</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Поставщик</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>КодСтатуса</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ОбъектРемонта</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ЗакупочнаяПроцедура</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ДатаНачалаРемонта</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:filter>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:left xsi:type="dcscor:Field">Организация</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Номенклатура</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Номенклатура.Наименование</dcsset:left>
+					<dcsset:comparisonType>Contains</dcsset:comparisonType>
+					<dcsset:right xsi:type="xs:string"/>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Комментарий</dcsset:left>
+					<dcsset:comparisonType>Contains</dcsset:comparisonType>
+					<dcsset:right xsi:type="xs:string"/>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Номенклатура.ит_ГруппаОтчетности</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ОбъектРемонта</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">СтатьяОборотов</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+				</dcsset:item>
+			</dcsset:filter>
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>Номенклатура</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>Организация</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>ПериодПланирования</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>Размещение</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+			</dcsset:order>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ГоризонтальноеРасположениеОбщихИтогов</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DataCompositionTotalPlacement">None</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВертикальноеРасположениеОбщихИтогов</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DataCompositionTotalPlacement">None</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:groupItems>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>Номенклатура</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>Организация</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>ПериодПланирования</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>ОбъектРемонта</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>ЗакупочнаяПроцедура</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>ДатаНачалаРемонта</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>Комментарий</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>СтатьяОборотов</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+				</dcsset:groupItems>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+				<dcsset:item xsi:type="dcsset:StructureItemGroup">
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+					</dcsset:selection>
+				</dcsset:item>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

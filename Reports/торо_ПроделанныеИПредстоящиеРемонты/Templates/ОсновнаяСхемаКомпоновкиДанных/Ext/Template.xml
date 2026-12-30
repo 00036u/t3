@@ -1,0 +1,374 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ID</dataPath>
+			<field>ID</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ID</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>РемонтнаяРабота</dataPath>
+			<field>РемонтнаяРабота</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Ремонтная работа</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Родитель_ID</dataPath>
+			<field>Родитель_ID</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Родитель ID</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидРемонтныхРабот</dataPath>
+			<field>ВидРемонтныхРабот</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вид ремонтных работ</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДатаКон</dataPath>
+			<field>ДатаКон</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Фактическая дата окончания</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОбъектРемонта</dataPath>
+			<field>ОбъектРемонта</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Объект ремонта</v8:content>
+				</v8:item>
+			</title>
+			<presentationExpression>торо_ЗаполнениеДокументов.ПолучитьПредоставленияОРДляПечати(ОбъектРемонта)</presentationExpression>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПланДатаКон</dataPath>
+			<field>ПланДатаКон</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Плановая дата окончания</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПланДатаНач</dataPath>
+			<field>ПланДатаНач</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Плановая дата начала</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДатаНач</dataPath>
+			<field>ДатаНач</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Фактическая дата начала</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДокументОснование</dataPath>
+			<field>ДокументОснование</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>РемонтыОборудования_ID</dataPath>
+			<field>РемонтыОборудования_ID</field>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ РАЗЛИЧНЫЕ
+	торо_ПланГрафикРемонта.ОбъектРемонтныхРабот КАК Объект,
+	торо_ПланГрафикРемонта.ВидРемонтныхРабот,
+	торо_ПланГрафикРемонта.ДатаНачалаРемонтныхРабот КАК ПланДатаНач,
+	торо_ПланГрафикРемонта.ДатаОкончанияРемонтныхРабот КАК ПланДатаКон,
+	торо_ПланГрафикРемонта.ID
+ПОМЕСТИТЬ ПланПериодРем
+ИЗ
+	РегистрСведений.торо_ПлановыеРемонтныеРаботы.СрезПоследних КАК торо_ПланГрафикРемонта
+ГДЕ НЕ торо_ПланГрафикРемонта.Отменен И НЕ торо_ПланГрафикРемонта.Замещен
+{ГДЕ
+	торо_ПланГрафикРемонта.ДатаНачалаРемонтныхРабот МЕЖДУ &amp;НачалоПериода И &amp;ОкончаниеПериода}
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	МИНИМУМ(торо_СостояниеРемонтныхРаботОстаткиИОбороты.Период) КАК Период,
+	торо_СостояниеРемонтныхРаботОстаткиИОбороты.РемонтыОборудования_ID
+ПОМЕСТИТЬ ФактНачалоРем
+ИЗ
+	РегистрНакопления.торо_СостояниеРемонтныхРабот.ОстаткиИОбороты(&amp;НачалоПериода, &amp;ОкончаниеПериода, Регистратор, , ) КАК торо_СостояниеРемонтныхРаботОстаткиИОбороты
+ГДЕ
+	торо_СостояниеРемонтныхРаботОстаткиИОбороты.Регистратор ССЫЛКА Документ.торо_ЗаявкаНаРемонт
+
+СГРУППИРОВАТЬ ПО
+	торо_СостояниеРемонтныхРаботОстаткиИОбороты.РемонтыОборудования_ID
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	МАКСИМУМ(торо_ЗавершенныеРемонтныеРаботы.ДатаОкончания) КАК Период,
+	МИНИМУМ(торо_ЗавершенныеРемонтныеРаботы.ДатаНачала) КАК ДатаНачала,
+	торо_ЗавершенныеРемонтныеРаботы.ID КАК РемонтыОборудования_ID
+ПОМЕСТИТЬ ФактОкончаниеРем
+ИЗ
+	РегистрСведений.торо_ЗавершенныеРемонтныеРаботы КАК торо_ЗавершенныеРемонтныеРаботы
+{ГДЕ
+	торо_ЗавершенныеРемонтныеРаботы.ДатаОкончания МЕЖДУ &amp;НачалоПериода И &amp;ОкончаниеПериода}
+
+СГРУППИРОВАТЬ ПО
+	торо_ЗавершенныеРемонтныеРаботы.ID
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ЕСТЬNULL(ФактНачалоРем.РемонтыОборудования_ID, ФактОкончаниеРем.РемонтыОборудования_ID) КАК РемонтыОборудования_ID,
+	ВЫБОР
+		КОГДА ФактНачалоРем.Период ЕСТЬ NULL 
+				И ФактОкончаниеРем.ДатаНачала ЕСТЬ NULL 
+			ТОГДА ДАТАВРЕМЯ(2099, 1, 1, 0, 0, 0)
+		ИНАЧЕ ВЫБОР
+				КОГДА ФактНачалоРем.Период ЕСТЬ NULL 
+					ТОГДА ФактОкончаниеРем.ДатаНачала
+				ИНАЧЕ ФактНачалоРем.Период
+			КОНЕЦ
+	КОНЕЦ КАК ДатаНач,
+	ЕСТЬNULL(ФактОкончаниеРем.Период, ДАТАВРЕМЯ(1, 1, 1, 0, 0, 0)) КАК ДатаКон
+ПОМЕСТИТЬ ФактПериодРем
+ИЗ
+	ФактНачалоРем КАК ФактНачалоРем
+		ПОЛНОЕ СОЕДИНЕНИЕ ФактОкончаниеРем КАК ФактОкончаниеРем
+		ПО ФактНачалоРем.РемонтыОборудования_ID = ФактОкончаниеРем.РемонтыОборудования_ID
+
+СГРУППИРОВАТЬ ПО
+	ЕСТЬNULL(ФактНачалоРем.РемонтыОборудования_ID, ФактОкончаниеРем.РемонтыОборудования_ID),
+	ВЫБОР
+		КОГДА ФактНачалоРем.Период ЕСТЬ NULL 
+				И ФактОкончаниеРем.ДатаНачала ЕСТЬ NULL 
+			ТОГДА ДАТАВРЕМЯ(2099, 1, 1, 0, 0, 0)
+		ИНАЧЕ ВЫБОР
+				КОГДА ФактНачалоРем.Период ЕСТЬ NULL 
+					ТОГДА ФактОкончаниеРем.ДатаНачала
+				ИНАЧЕ ФактНачалоРем.Период
+			КОНЕЦ
+	КОНЕЦ,
+	ЕСТЬNULL(ФактОкончаниеРем.Период, ДАТАВРЕМЯ(1, 1, 1, 0, 0, 0))
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ФактПериодРем.РемонтыОборудования_ID,
+	ФактПериодРем.ДатаНач,
+	ФактПериодРем.ДатаКон,
+	торо_Ремонты.ОбъектРемонта,
+	торо_Ремонты.ВидРемонта КАК ВидРемонтныхРабот
+ПОМЕСТИТЬ ФактПериодРемОбъект
+ИЗ
+	ФактПериодРем КАК ФактПериодРем
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.торо_Ремонты.СрезПоследних КАК торо_Ремонты
+		ПО (торо_Ремонты.ID = ФактПериодРем.РемонтыОборудования_ID)
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗЛИЧНЫЕ
+	ПланПериодРем.ПланДатаНач,
+	ПланПериодРем.ПланДатаКон,
+	ЕСТЬNULL(ПланПериодРем.ВидРемонтныхРабот, ФактПериодРемОбъект.ВидРемонтныхРабот) КАК ВидРемонтныхРабот,
+	ЕСТЬNULL(ПланПериодРем.Объект, ФактПериодРемОбъект.ОбъектРемонта) КАК ОбъектРемонта,
+	ВЫБОР
+		КОГДА ФактПериодРемОбъект.ДатаНач = ДАТАВРЕМЯ(2099, 1, 1, 0, 0, 0)
+			ТОГДА NULL
+		ИНАЧЕ ФактПериодРемОбъект.ДатаНач
+	КОНЕЦ КАК ДатаНач,
+	ФактПериодРемОбъект.ДатаКон
+ИЗ
+	ПланПериодРем КАК ПланПериодРем
+		ПОЛНОЕ СОЕДИНЕНИЕ ФактПериодРемОбъект КАК ФактПериодРемОбъект
+		ПО ПланПериодРем.ID = ФактПериодРемОбъект.РемонтыОборудования_ID</query>
+	</dataSet>
+	<parameter>
+		<name>НачалоПериода</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Начало периода</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+		<expression>&amp;ПериодОтчета.ДатаНачала</expression>
+	</parameter>
+	<parameter>
+		<name>ОкончаниеПериода</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Окончание периода</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+		<expression>&amp;ПериодОтчета.ДатаОкончания</expression>
+	</parameter>
+	<parameter>
+		<name>ПериодОтчета</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период отчета</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>v8:StandardPeriod</v8:Type>
+		</valueType>
+		<value xsi:type="v8:StandardPeriod">
+			<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+			<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+			<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+		</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>КонецПериода</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Конец периода</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>Период</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+		<availableAsField>false</availableAsField>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ВидРемонтныхРабот</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ПланДатаНач</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ПланДатаКон</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ДатаНач</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ДатаКон</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ПериодОтчета</dcscor:parameter>
+					<dcscor:value xsi:type="v8:StandardPeriod">
+						<v8:variant xsi:type="v8:StandardPeriodVariant">ThisQuarter</v8:variant>
+					</dcscor:value>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Заголовок</dcscor:parameter>
+					<dcscor:value xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Проделанные и предстоящие ремонты</v8:content>
+						</v8:item>
+					</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:groupItems>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>ОбъектРемонта</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+				</dcsset:groupItems>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+				<dcsset:item xsi:type="dcsset:StructureItemGroup">
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+					</dcsset:selection>
+				</dcsset:item>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

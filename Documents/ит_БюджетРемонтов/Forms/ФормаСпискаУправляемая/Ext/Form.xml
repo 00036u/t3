@@ -1,0 +1,212 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<CommandSet>
+		<ExcludedCommand>Post</ExcludedCommand>
+		<ExcludedCommand>UndoPosting</ExcludedCommand>
+	</CommandSet>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаОбщаяКомандаСтруктураПодчиненности" id="41">
+				<Type>CommandBarButton</Type>
+				<Representation>Picture</Representation>
+				<CommandName>CommonCommand.СтруктураПодчиненности</CommandName>
+				<DataPath>Items.Список.CurrentData.Ref</DataPath>
+				<ExtendedTooltip name="ФормаОбщаяКомандаСтруктураПодчиненностиРасширеннаяПодсказка" id="42"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<ChildItems>
+		<Table name="Список" id="1">
+			<Representation>List</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
+			<DefaultItem>true</DefaultItem>
+			<UseAlternationRowColor>true</UseAlternationRowColor>
+			<InitialTreeView>ExpandTopLevel</InitialTreeView>
+			<EnableStartDrag>true</EnableStartDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Список</DataPath>
+			<RowPictureDataPath>Список.DefaultPicture</RowPictureDataPath>
+			<AutoRefresh>false</AutoRefresh>
+			<AutoRefreshPeriod>60</AutoRefreshPeriod>
+			<Period>
+				<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+				<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+				<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+			</Period>
+			<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+			<RestoreCurrentRow>false</RestoreCurrentRow>
+			<TopLevelParent xsi:nil="true"/>
+			<ShowRoot>true</ShowRoot>
+			<AllowRootChoice>false</AllowRootChoice>
+			<UpdateOnDataChange>Auto</UpdateOnDataChange>
+			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+			<ContextMenu name="СписокКонтекстноеМеню" id="2"/>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="3">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
+			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="4"/>
+			<SearchStringAddition name="СписокСтрокаПоиска" id="5">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСтрокаПоискаКонтекстноеМеню" id="8"/>
+				<ExtendedTooltip name="СписокСтрокаПоискаРасширеннаяПодсказка" id="9"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СписокСостояниеПросмотра" id="10">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСостояниеПросмотраКонтекстноеМеню" id="13"/>
+				<ExtendedTooltip name="СписокСостояниеПросмотраРасширеннаяПодсказка" id="14"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СписокУправлениеПоиском" id="15">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокУправлениеПоискомКонтекстноеМеню" id="18"/>
+				<ExtendedTooltip name="СписокУправлениеПоискомРасширеннаяПодсказка" id="19"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="Selection">СписокВыбор</Event>
+			</Events>
+			<ChildItems>
+				<LabelField name="Дата" id="20">
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="21"/>
+					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="22"/>
+				</LabelField>
+				<LabelField name="Номер" id="23">
+					<DataPath>Список.Number</DataPath>
+					<ContextMenu name="НомерКонтекстноеМеню" id="24"/>
+					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="25"/>
+				</LabelField>
+				<LabelField name="ПериодПланирования" id="38">
+					<DataPath>Список.Дата</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ПериодПланированияКонтекстноеМеню" id="39"/>
+					<ExtendedTooltip name="ПериодПланированияРасширеннаяПодсказка" id="40"/>
+				</LabelField>
+				<LabelField name="Организация" id="29">
+					<DataPath>Список.Организация</DataPath>
+					<ContextMenu name="ОрганизацияКонтекстноеМеню" id="30"/>
+					<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="31"/>
+				</LabelField>
+				<LabelField name="ПериодПланированияПредставление" id="47">
+					<DataPath>Список.ПериодПланированияПредставление</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Период планирования</v8:content>
+						</v8:item>
+					</Title>
+					<Width>20</Width>
+					<ContextMenu name="ПериодПланированияПредставлениеКонтекстноеМеню" id="48"/>
+					<ExtendedTooltip name="ПериодПланированияПредставлениеРасширеннаяПодсказка" id="49"/>
+				</LabelField>
+				<LabelField name="ТекущийСтатус" id="35">
+					<DataPath>Список.ТекущийСтатус</DataPath>
+					<ContextMenu name="ТекущийСтатусКонтекстноеМеню" id="36"/>
+					<ExtendedTooltip name="ТекущийСтатусРасширеннаяПодсказка" id="37"/>
+				</LabelField>
+				<LabelField name="Ответственный" id="32">
+					<DataPath>Список.Ответственный</DataPath>
+					<ContextMenu name="ОтветственныйКонтекстноеМеню" id="33"/>
+					<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="34"/>
+				</LabelField>
+				<LabelField name="Комментарий" id="26">
+					<DataPath>Список.Комментарий</DataPath>
+					<ContextMenu name="КомментарийКонтекстноеМеню" id="27"/>
+					<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="28"/>
+				</LabelField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Список" id="1">
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>true</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ
+	Документит_БюджетРемонтов.Ссылка,
+	Документит_БюджетРемонтов.ПометкаУдаления,
+	Документит_БюджетРемонтов.Номер,
+	Документит_БюджетРемонтов.Дата КАК Дата,
+	Документит_БюджетРемонтов.Проведен,
+	Документит_БюджетРемонтов.ID_СтрокиДокументаОснования,
+	Документит_БюджетРемонтов.ВидРемонтныхРабот,
+	Документит_БюджетРемонтов.ДатаПланКон,
+	Документит_БюджетРемонтов.ДатаПланНач,
+	Документит_БюджетРемонтов.ДатаНачалаРемонтныхРабот,
+	Документит_БюджетРемонтов.ДатаОкончанияРемонтныхРабот,
+	Документит_БюджетРемонтов.ДокументОснование,
+	Документит_БюджетРемонтов.ЗаказНаОбслуживаниеОС,
+	Документит_БюджетРемонтов.Комментарий,
+	Документит_БюджетРемонтов.ОбслуживаниеСтороннегоОбъекта,
+	Документит_БюджетРемонтов.ОбъектРемонта,
+	Документит_БюджетРемонтов.Организация,
+	Документит_БюджетРемонтов.Ответственный,
+	Документит_БюджетРемонтов.Приоритет,
+	Документит_БюджетРемонтов.ПричинаОбслуживания,
+	Документит_БюджетРемонтов.СпособВыполненияПоУмолчанию,
+	Документит_БюджетРемонтов.Статус,
+	Документит_БюджетРемонтов.Утверждающий,
+	Документит_БюджетРемонтов.СпособСогласования,
+	Документит_БюджетРемонтов.ГарантийныйРемонт,
+	Документит_БюджетРемонтов.ПодразделениеИсполнитель,
+	Документит_БюджетРемонтов.ПодразделениеОрганизации,
+	Документит_БюджетРемонтов.СтатусДокумента,
+	Документит_БюджетРемонтов.Подразделение,
+	Документит_БюджетРемонтов.СценарийПланирования,
+	Документит_БюджетРемонтов.СценарийПланированияГодовой,
+	Документит_БюджетРемонтов.МоментВремени,
+	ЗначенияСтатусовДокументов.Статус КАК ТекущийСтатус,
+	Документит_БюджетРемонтов.ит_СценарийПланирования,
+	Документит_БюджетРемонтов.ПериодПланированияПредставление
+ИЗ
+	Документ.ит_БюджетРемонтов КАК Документит_БюджетРемонтов
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ЗначенияСтатусовДокументов КАК ЗначенияСтатусовДокументов
+		ПО Документит_БюджетРемонтов.Ссылка = ЗначенияСтатусовДокументов.Документ</QueryText>
+				<MainTable>Document.ит_БюджетРемонтов</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+	</Attributes>
+	<CommandInterface>
+		<CommandBar>
+			<Item>
+				<Command>CommonCommand.ОтправитьНаСогласование</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormCommandBarImportant</CommandGroup>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+		</CommandBar>
+	</CommandInterface>
+</Form>

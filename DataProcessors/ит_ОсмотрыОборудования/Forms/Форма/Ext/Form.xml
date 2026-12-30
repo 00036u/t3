@@ -1,0 +1,369 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Осмотр оборудования</v8:content>
+		</v8:item>
+	</Title>
+	<WindowOpeningMode>LockWholeInterface</WindowOpeningMode>
+	<AutoTitle>false</AutoTitle>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="BeforeClose">ПередЗакрытием</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<Pages name="Группа1" id="1">
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="2"/>
+			<ChildItems>
+				<Page name="Группа2" id="3">
+					<Group>AlwaysHorizontal</Group>
+					<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="4"/>
+					<ChildItems>
+						<UsualGroup name="Группа3" id="7">
+							<Group>Vertical</Group>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="8"/>
+							<ChildItems>
+								<LabelDecoration name="Декорация1" id="9">
+									<VerticalStretch>true</VerticalStretch>
+									<ContextMenu name="Декорация1КонтекстноеМеню" id="10"/>
+									<ExtendedTooltip name="Декорация1РасширеннаяПодсказка" id="11"/>
+								</LabelDecoration>
+								<UsualGroup name="Группа7" id="70">
+									<Visible>false</Visible>
+									<Group>AlwaysHorizontal</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа7РасширеннаяПодсказка" id="71"/>
+									<ChildItems>
+										<LabelDecoration name="Декорация6" id="75">
+											<HorizontalStretch>true</HorizontalStretch>
+											<ContextMenu name="Декорация6КонтекстноеМеню" id="76"/>
+											<ExtendedTooltip name="Декорация6РасширеннаяПодсказка" id="77"/>
+										</LabelDecoration>
+										<LabelDecoration name="Декорация5" id="72">
+											<HorizontalStretch>true</HorizontalStretch>
+											<ContextMenu name="Декорация5КонтекстноеМеню" id="73"/>
+											<ExtendedTooltip name="Декорация5РасширеннаяПодсказка" id="74"/>
+										</LabelDecoration>
+									</ChildItems>
+								</UsualGroup>
+								<Button name="Считать" id="5">
+									<Type>UsualButton</Type>
+									<Representation>Text</Representation>
+									<Height>5</Height>
+									<HorizontalStretch>true</HorizontalStretch>
+									<CommandName>Form.Command.Считать</CommandName>
+									<Font ref="style:ExtraLargeTextFont" kind="StyleItem"/>
+									<Picture>
+										<xr:Ref>StdPicture.InputFieldOpen</xr:Ref>
+										<xr:LoadTransparent>true</xr:LoadTransparent>
+									</Picture>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Считать метку узла</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="СчитатьРасширеннаяПодсказка" id="6"/>
+								</Button>
+								<LabelDecoration name="Декорация2" id="12">
+									<VerticalStretch>true</VerticalStretch>
+									<ContextMenu name="Декорация2КонтекстноеМеню" id="13"/>
+									<ExtendedTooltip name="Декорация2РасширеннаяПодсказка" id="14"/>
+								</LabelDecoration>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+				<Page name="Группа4" id="15">
+					<ExtendedTooltip name="Группа4РасширеннаяПодсказка" id="16"/>
+					<ChildItems>
+						<LabelDecoration name="ОбъектОсмотраНадпись" id="53">
+							<HorizontalStretch>true</HorizontalStretch>
+							<TextColor>web:Green</TextColor>
+							<Font ref="style:ExtraLargeTextFont" kind="StyleItem"/>
+							<HorizontalAlign>Center</HorizontalAlign>
+							<TitleHeight>3</TitleHeight>
+							<ContextMenu name="ОбъектОсмотраНадписьКонтекстноеМеню" id="54"/>
+							<ExtendedTooltip name="ОбъектОсмотраНадписьРасширеннаяПодсказка" id="55"/>
+						</LabelDecoration>
+						<UsualGroup name="Группа6" id="62">
+							<Group>AlwaysHorizontal</Group>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа6РасширеннаяПодсказка" id="63"/>
+							<ChildItems>
+								<LabelDecoration name="Декорация3" id="64">
+									<HorizontalStretch>true</HorizontalStretch>
+									<ContextMenu name="Декорация3КонтекстноеМеню" id="65"/>
+									<ExtendedTooltip name="Декорация3РасширеннаяПодсказка" id="66"/>
+								</LabelDecoration>
+								<Button name="ДанныеОсмотраУдалить" id="60">
+									<Type>UsualButton</Type>
+									<Representation>PictureAndText</Representation>
+									<Width>13</Width>
+									<Height>3</Height>
+									<CommandName>Form.Command.ДанныеОсмотраУдалить</CommandName>
+									<Font ref="style:ExtraLargeTextFont" kind="StyleItem"/>
+									<Picture>
+										<xr:Ref>StdPicture.Delete</xr:Ref>
+										<xr:LoadTransparent>true</xr:LoadTransparent>
+									</Picture>
+									<ExtendedTooltip name="ДанныеОсмотраУдалитьРасширеннаяПодсказка" id="61"/>
+								</Button>
+								<Button name="ДанныеОсмотраДобавить1" id="58">
+									<Type>UsualButton</Type>
+									<Representation>PictureAndText</Representation>
+									<Width>15</Width>
+									<Height>3</Height>
+									<CommandName>Form.Command.ДанныеОсмотраДобавить</CommandName>
+									<Font ref="style:ExtraLargeTextFont" kind="StyleItem"/>
+									<Picture>
+										<xr:Ref>StdPicture.CreateListItem</xr:Ref>
+										<xr:LoadTransparent>true</xr:LoadTransparent>
+									</Picture>
+									<ExtendedTooltip name="ДанныеОсмотраДобавить1РасширеннаяПодсказка" id="59"/>
+								</Button>
+							</ChildItems>
+						</UsualGroup>
+						<Table name="ДанныеОсмотра" id="20">
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>Объект.ДанныеОсмотра</DataPath>
+							<Font ref="style:LargeTextFont" kind="StyleItem"/>
+							<CommandSet>
+								<ExcludedCommand>Add</ExcludedCommand>
+								<ExcludedCommand>CancelSearch</ExcludedCommand>
+								<ExcludedCommand>Change</ExcludedCommand>
+								<ExcludedCommand>Copy</ExcludedCommand>
+								<ExcludedCommand>CopyToClipboard</ExcludedCommand>
+								<ExcludedCommand>Delete</ExcludedCommand>
+								<ExcludedCommand>EndEdit</ExcludedCommand>
+								<ExcludedCommand>Find</ExcludedCommand>
+								<ExcludedCommand>FindByCurrentValue</ExcludedCommand>
+								<ExcludedCommand>MoveDown</ExcludedCommand>
+								<ExcludedCommand>MoveUp</ExcludedCommand>
+								<ExcludedCommand>OutputList</ExcludedCommand>
+								<ExcludedCommand>SearchEverywhere</ExcludedCommand>
+								<ExcludedCommand>SelectAll</ExcludedCommand>
+								<ExcludedCommand>ShowMultipleSelection</ExcludedCommand>
+								<ExcludedCommand>ShowRowRearrangement</ExcludedCommand>
+								<ExcludedCommand>SortListAsc</ExcludedCommand>
+								<ExcludedCommand>SortListDesc</ExcludedCommand>
+							</CommandSet>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ДанныеОсмотраКонтекстноеМеню" id="21"/>
+							<AutoCommandBar name="ДанныеОсмотраКоманднаяПанель" id="22">
+								<Autofill>false</Autofill>
+							</AutoCommandBar>
+							<ExtendedTooltip name="ДанныеОсмотраРасширеннаяПодсказка" id="23"/>
+							<SearchStringAddition name="ДанныеОсмотраСтрокаПоиска" id="24">
+								<AdditionSource>
+									<Item>ДанныеОсмотра</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ДанныеОсмотраСтрокаПоискаКонтекстноеМеню" id="25"/>
+								<ExtendedTooltip name="ДанныеОсмотраСтрокаПоискаРасширеннаяПодсказка" id="26"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ДанныеОсмотраСостояниеПросмотра" id="27">
+								<AdditionSource>
+									<Item>ДанныеОсмотра</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ДанныеОсмотраСостояниеПросмотраКонтекстноеМеню" id="28"/>
+								<ExtendedTooltip name="ДанныеОсмотраСостояниеПросмотраРасширеннаяПодсказка" id="29"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ДанныеОсмотраУправлениеПоиском" id="30">
+								<AdditionSource>
+									<Item>ДанныеОсмотра</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ДанныеОсмотраУправлениеПоискомКонтекстноеМеню" id="31"/>
+								<ExtendedTooltip name="ДанныеОсмотраУправлениеПоискомРасширеннаяПодсказка" id="32"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="Selection">ДанныеОсмотраВыбор</Event>
+								<Event name="BeforeAddRow">ДанныеОсмотраПередНачаломДобавления</Event>
+								<Event name="BeforeDeleteRow">ДанныеОсмотраПередУдалением</Event>
+							</Events>
+							<ChildItems>
+								<LabelField name="ДанныеОсмотраНомерСтроки" id="33">
+									<DataPath>Объект.ДанныеОсмотра.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ДанныеОсмотраНомерСтрокиКонтекстноеМеню" id="34"/>
+									<ExtendedTooltip name="ДанныеОсмотраНомерСтрокиРасширеннаяПодсказка" id="35"/>
+								</LabelField>
+								<InputField name="ДанныеОсмотраУзелОсмотра" id="36">
+									<DataPath>Объект.ДанныеОсмотра.УзелОсмотра</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoCellHeight>true</AutoCellHeight>
+									<AutoMaxHeight>false</AutoMaxHeight>
+									<TextEdit>false</TextEdit>
+									<HeightControlVariant>UseHeightInFormRows</HeightControlVariant>
+									<ContextMenu name="ДанныеОсмотраУзелОсмотраКонтекстноеМеню" id="37"/>
+									<ExtendedTooltip name="ДанныеОсмотраУзелОсмотраРасширеннаяПодсказка" id="38"/>
+									<Events>
+										<Event name="StartChoice">ДанныеОсмотраУзелОсмотраНачалоВыбора</Event>
+									</Events>
+								</InputField>
+								<InputField name="ДанныеОсмотраНеисправность" id="39">
+									<DataPath>Объект.ДанныеОсмотра.Неисправность</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<TextEdit>false</TextEdit>
+									<ContextMenu name="ДанныеОсмотраНеисправностьКонтекстноеМеню" id="40"/>
+									<ExtendedTooltip name="ДанныеОсмотраНеисправностьРасширеннаяПодсказка" id="41"/>
+									<Events>
+										<Event name="StartChoice">ДанныеОсмотраНеисправностьНачалоВыбора</Event>
+									</Events>
+								</InputField>
+								<InputField name="ДанныеОсмотраФото" id="46">
+									<DataPath>Объект.ДанныеОсмотра.Фото</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ChoiceButton>true</ChoiceButton>
+									<OpenButton>true</OpenButton>
+									<TextEdit>false</TextEdit>
+									<ContextMenu name="ДанныеОсмотраФотоКонтекстноеМеню" id="47"/>
+									<ExtendedTooltip name="ДанныеОсмотраФотоРасширеннаяПодсказка" id="48"/>
+									<Events>
+										<Event name="StartChoice">ДанныеОсмотраФотоНачалоВыбора</Event>
+										<Event name="Opening">ДанныеОсмотраФотоОткрытие</Event>
+									</Events>
+								</InputField>
+							</ChildItems>
+						</Table>
+						<UsualGroup name="Группа5" id="51">
+							<Group>AlwaysHorizontal</Group>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа5РасширеннаяПодсказка" id="52"/>
+							<ChildItems>
+								<Button name="Отмена" id="56">
+									<Type>UsualButton</Type>
+									<Representation>PictureAndText</Representation>
+									<Width>15</Width>
+									<Height>3</Height>
+									<CommandName>Form.Command.Отмена</CommandName>
+									<Font ref="style:ExtraLargeTextFont" kind="StyleItem"/>
+									<Picture>
+										<xr:Ref>StdPicture.MoveLeft</xr:Ref>
+										<xr:LoadTransparent>true</xr:LoadTransparent>
+									</Picture>
+									<ExtendedTooltip name="ОтменаРасширеннаяПодсказка" id="57"/>
+								</Button>
+								<LabelDecoration name="Декорация4" id="67">
+									<HorizontalStretch>true</HorizontalStretch>
+									<ContextMenu name="Декорация4КонтекстноеМеню" id="68"/>
+									<ExtendedTooltip name="Декорация4РасширеннаяПодсказка" id="69"/>
+								</LabelDecoration>
+								<Button name="Сохранить" id="49">
+									<Type>UsualButton</Type>
+									<Representation>PictureAndText</Representation>
+									<Width>17</Width>
+									<Height>3</Height>
+									<CommandName>Form.Command.Сохранить</CommandName>
+									<Font ref="style:ExtraLargeTextFont" kind="StyleItem"/>
+									<Picture>
+										<xr:Ref>StdPicture.SaveFile</xr:Ref>
+										<xr:LoadTransparent>true</xr:LoadTransparent>
+									</Picture>
+									<ExtendedTooltip name="СохранитьРасширеннаяПодсказка" id="50"/>
+								</Button>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.ит_ОсмотрыОборудования</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="Считать" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Считать</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Считать</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Считать</Action>
+		</Command>
+		<Command name="Сохранить" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Сохранить</Action>
+		</Command>
+		<Command name="Отмена" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отмена</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отмена</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Отмена</Action>
+		</Command>
+		<Command name="ДанныеОсмотраДобавить" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Добавить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Данные осмотра добавить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ДанныеОсмотраДобавить</Action>
+		</Command>
+		<Command name="ДанныеОсмотраУдалить" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Удалить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Данные осмотра удалить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ДанныеОсмотраУдалить</Action>
+		</Command>
+	</Commands>
+</Form>

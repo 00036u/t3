@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<EventSubscription uuid="6bbfeb2c-214a-4508-b438-013ff040cef3">
+		<Properties>
+			<Name>ПередЗаписьюРегистраСведенийДатаЗапретаРедактирования</Name>
+			<Synonym>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Перед записью регистра сведений (дата запрета редактирования)</v8:content>
+				</v8:item>
+			</Synonym>
+			<Comment>Проверка даты запреты редактирования перед записью регистров сведений</Comment>
+			<Source>
+				<v8:Type>cfg:InformationRegisterRecordSet.торо_РасположениеОРВСтруктуреИерархии</v8:Type>
+				<v8:Type>cfg:InformationRegisterRecordSet.торо_ТекущееСостояниеОР</v8:Type>
+				<v8:Type>cfg:InformationRegisterRecordSet.торо_Предписания</v8:Type>
+				<v8:Type>cfg:InformationRegisterRecordSet.торо_ЗначенияКонтролируемыхПоказателей</v8:Type>
+				<v8:Type>cfg:InformationRegisterRecordSet.торо_ЗавершенныеРемонтныеРаботы</v8:Type>
+				<v8:Type>cfg:InformationRegisterRecordSet.торо_ИсторияЗапчастейОбъектаРемонта</v8:Type>
+				<v8:Type>cfg:InformationRegisterRecordSet.торо_СтоимостьЧасаКвалификации</v8:Type>
+				<v8:Type>cfg:InformationRegisterRecordSet.торо_ПериодыВыполненияРемонтныхРабот</v8:Type>
+				<v8:Type>cfg:InformationRegisterRecordSet.КурсыВалют</v8:Type>
+				<v8:Type>cfg:InformationRegisterRecordSet.торо_ЗначенияКоэффициентовРемонтныхОсобенностей</v8:Type>
+				<v8:Type>cfg:InformationRegisterRecordSet.торо_ГодовыеЛимитыРемонтныхРабот</v8:Type>
+				<v8:Type>cfg:InformationRegisterRecordSet.торо_ВыполненныеРемонтыОбъектов</v8:Type>
+				<v8:Type>cfg:InformationRegisterRecordSet.торо_ВыявленныеДефекты</v8:Type>
+				<v8:Type>cfg:InformationRegisterRecordSet.торо_ОценкиПодрядчиковПоКритериям</v8:Type>
+				<v8:Type>cfg:InformationRegisterRecordSet.торо_КоэффициентПодрядчиков</v8:Type>
+				<v8:Type>cfg:InformationRegisterRecordSet.торо_Ремонты</v8:Type>
+				<v8:Type>cfg:InformationRegisterRecordSet.торо_ОценкиПоПодрядчикам</v8:Type>
+				<v8:Type>cfg:InformationRegisterRecordSet.торо_СоставРемонтныхБригад</v8:Type>
+				<v8:Type>cfg:InformationRegisterRecordSet.торо_ЗавершенныеМероприятия</v8:Type>
+				<v8:Type>cfg:InformationRegisterRecordSet.торо_ПланГрафикРемонта</v8:Type>
+				<v8:Type>cfg:InformationRegisterRecordSet.ОтветственныеЛица</v8:Type>
+				<v8:Type>cfg:InformationRegisterRecordSet.торо_КвалификацияРемонтногоПерсонала</v8:Type>
+				<v8:Type>cfg:InformationRegisterRecordSet.торо_ПлановыеРемонтныеРаботы</v8:Type>
+				<v8:Type>cfg:InformationRegisterRecordSet.торо_КоэффициентыПереводаБазовыхЦенВТекущие</v8:Type>
+				<v8:Type>cfg:InformationRegisterRecordSet.торо_НастройкаРегистрацииНаработкиЗависимыхОР</v8:Type>
+				<v8:Type>cfg:InformationRegisterRecordSet.РаботникиОрганизаций</v8:Type>
+				<v8:Type>cfg:InformationRegisterRecordSet.торо_ЗапланированныеПодрядчикиРемонтов</v8:Type>
+			</Source>
+			<Event>BeforeWrite</Event>
+			<Handler>CommonModule.НастройкаПравДоступа.ПередЗаписьюРегистраСведенийПроверкаДоступностиПериода</Handler>
+		</Properties>
+	</EventSubscription>
+</MetaDataObject>

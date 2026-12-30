@@ -1,0 +1,397 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидРемонтныхРабот</dataPath>
+			<field>ВидРемонтныхРабот</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДатаНачала</dataPath>
+			<field>ДатаНачала</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДатаРемонта</dataPath>
+			<field>ДатаРемонта</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДнейДоЗаявки</dataPath>
+			<field>ДнейДоЗаявки</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДнейДоРемонта</dataPath>
+			<field>ДнейДоРемонта</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Заявка</dataPath>
+			<field>Заявка</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Смета ремонта(Заявка на ремонт)</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Объект</dataPath>
+			<field>Объект</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Ремонт</dataPath>
+			<field>Ремонт</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Родитель</dataPath>
+			<field>Родитель</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СрокФормированияЗаявки</dataPath>
+			<field>СрокФормированияЗаявки</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Статус</dataPath>
+			<field>Статус</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Статус заявки</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ
+	ПланГрафикРемонтов.ОбъектРемонтныхРабот КАК Объект,
+	ПланГрафикРемонтов.ОбъектРемонтныхРабот.Родитель КАК Родитель,
+	ПланГрафикРемонтов.ДатаНачалаРемонтныхРабот КАК ДатаРемонта,
+	ПланГрафикРемонтов.ВидРемонтныхРабот,
+	ПРЕДСТАВЛЕНИЕ(ПланГрафикРемонтов.ОбъектРемонтныхРабот),
+	ЗаявкаНаРемонт.ОбъектРемонта КАК Объект1,
+	ПРЕДСТАВЛЕНИЕ(ЗаявкаНаРемонт.ОбъектРемонта) КАК ОбъектПредставление1,
+	ЗаявкаНаРемонт.ДатаНачала,
+	ЗаявкаНаРемонт.Ссылка КАК Заявка,
+	ЗаявкаНаРемонт.Ссылка.Представление,
+	ЗаявкаНаРемонт.Ссылка.Статус КАК Статус,
+	РАЗНОСТЬДАТ(&amp;Дата, ПланГрафикРемонтов.ДатаНачалаРемонтныхРабот, ДЕНЬ) КАК ДнейДоРемонта
+ПОМЕСТИТЬ ТабПлан
+ИЗ
+	РегистрСведений.торо_ПлановыеРемонтныеРаботы.СрезПоследних КАК ПланГрафикРемонтов
+		ЛЕВОЕ СОЕДИНЕНИЕ Документ.торо_ЗаявкаНаРемонт.РемонтыОборудования КАК ЗаявкаНаРемонт
+		ПО ПланГрафикРемонтов.ID = ЗаявкаНаРемонт.ID
+			И (ЗаявкаНаРемонт.Ссылка.Проведен)
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.торо_ЗавершенныеРемонтныеРаботы КАК торо_ЗавершенныеРемонтныеРаботы
+		ПО ПланГрафикРемонтов.ID = торо_ЗавершенныеРемонтныеРаботы.ID
+ГДЕ
+	торо_ЗавершенныеРемонтныеРаботы.ID ЕСТЬ NULL 
+	И НЕ ПланГрафикРемонтов.Отменен И НЕ ПланГрафикРемонтов.Замещен
+
+СГРУППИРОВАТЬ ПО
+	ПланГрафикРемонтов.ДатаНачалаРемонтныхРабот,
+	ПланГрафикРемонтов.ВидРемонтныхРабот,
+	ПланГрафикРемонтов.ОбъектРемонтныхРабот,
+	ПланГрафикРемонтов.ОбъектРемонтныхРабот.Родитель,
+	ЗаявкаНаРемонт.ОбъектРемонта,
+	ЗаявкаНаРемонт.ДатаНачала,
+	ЗаявкаНаРемонт.Ссылка,
+	ЗаявкаНаРемонт.Ссылка.Представление,
+	ЗаявкаНаРемонт.Ссылка.Статус
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗЛИЧНЫЕ
+	торо_НормативныеРемонтыОборудования.НормативныйРемонт,
+	ТабПлан.Объект,
+	ТабПлан.ВидРемонтныхРабот,
+	1 КАК Приоритет
+ПОМЕСТИТЬ ТабНормРемонтов
+ИЗ
+	ТабПлан КАК ТабПлан
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.торо_НормативныеРемонтыОборудования КАК торо_НормативныеРемонтыОборудования
+		ПО (торо_НормативныеРемонтыОборудования.ГруппаОбьектовРемонтов = ТабПлан.Объект)
+			И (торо_НормативныеРемонтыОборудования.ВидРемонта = ТабПлан.ВидРемонтныхРабот)
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	торо_НормативныеРемонтыОборудования.НормативныйРемонт,
+	ТабПлан.Объект,
+	ТабПлан.ВидРемонтныхРабот,
+	0
+ИЗ
+	ТабПлан КАК ТабПлан
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.торо_НормативныеРемонтыОборудования КАК торо_НормативныеРемонтыОборудования
+		ПО (торо_НормативныеРемонтыОборудования.ГруппаОбьектовРемонтов = ТабПлан.Объект.РемонтнаяГруппа)
+			И (торо_НормативныеРемонтыОборудования.ВидРемонта = ТабПлан.ВидРемонтныхРабот)
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ТабНормРемонтов.Объект,
+	ТабНормРемонтов.ВидРемонтныхРабот,
+	МАКСИМУМ(ТабНормРемонтов.Приоритет) КАК Приоритет
+ПОМЕСТИТЬ ТабПриоритетов
+ИЗ
+	ТабНормРемонтов КАК ТабНормРемонтов
+
+СГРУППИРОВАТЬ ПО
+	ТабНормРемонтов.Объект,
+	ТабНормРемонтов.ВидРемонтныхРабот
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ТабНормРемонтов.Объект,
+	ТабНормРемонтов.ВидРемонтныхРабот,
+	ТабНормРемонтов.НормативныйРемонт
+ПОМЕСТИТЬ ТабРемонтов
+ИЗ
+	ТабНормРемонтов КАК ТабНормРемонтов
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ ТабПриоритетов КАК ТабПриоритетов
+		ПО (ТабПриоритетов.Объект = ТабНормРемонтов.Объект)
+			И (ТабПриоритетов.ВидРемонтныхРабот = ТабНормРемонтов.ВидРемонтныхРабот)
+			И (ТабПриоритетов.Приоритет = ТабНормРемонтов.Приоритет)
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ Различные
+	ТабПлан.Объект,
+	ТабПлан.Родитель,
+	ТабПлан.ДатаРемонта,
+	ТабПлан.ВидРемонтныхРабот,
+	ТабПлан.ДатаНачала,
+	ТабПлан.Заявка,
+	ТабПлан.Статус,
+	ТабПлан.ДнейДоРемонта,
+	ТабРемонтов.НормативныйРемонт КАК Ремонт,
+	ТабРемонтов.НормативныйРемонт.СрокФормированияЗаявки КАК СрокФормированияЗаявки,
+	РАЗНОСТЬДАТ(&amp;Дата, ТабПлан.ДатаРемонта, ДЕНЬ) - ТабРемонтов.НормативныйРемонт.СрокФормированияЗаявки КАК ДнейДоЗаявки
+ИЗ
+	ТабПлан КАК ТабПлан
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ ТабРемонтов КАК ТабРемонтов
+		ПО ТабПлан.Объект = ТабРемонтов.Объект
+			И ТабПлан.ВидРемонтныхРабот = ТабРемонтов.ВидРемонтныхРабот
+ГДЕ
+	ВЫБОР
+			КОГДА &amp;ОтборРемонтов = "В пределах срока"
+					И РАЗНОСТЬДАТ(&amp;Дата, ТабПлан.ДатаРемонта, ДЕНЬ) - ТабРемонтов.НормативныйРемонт.СрокФормированияЗаявки &gt;= 0
+				ТОГДА ИСТИНА
+			КОГДА &amp;ОтборРемонтов = "Срок наступил"
+					И РАЗНОСТЬДАТ(&amp;Дата, ТабПлан.ДатаРемонта, ДЕНЬ) - ТабРемонтов.НормативныйРемонт.СрокФормированияЗаявки &lt; 0
+				ТОГДА ИСТИНА
+			КОГДА &amp;ОтборРемонтов = "Просрочено"
+					И РАЗНОСТЬДАТ(&amp;Дата, ТабПлан.ДатаРемонта, ДЕНЬ) &lt;= 0
+				ТОГДА ИСТИНА
+			Когда &amp;ОтборРемонтов = "Все"
+				Тогда Истина
+			ИНАЧЕ Ложь
+		КОНЕЦ</query>
+	</dataSet>
+	<parameter>
+		<name>Дата</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Дата</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ОтборРемонтов</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Отбор ремонтов</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:string</v8:Type>
+			<v8:StringQualifiers>
+				<v8:Length>16</v8:Length>
+				<v8:AllowedLength>Variable</v8:AllowedLength>
+			</v8:StringQualifiers>
+		</valueType>
+		<value xsi:type="xs:string"/>
+		<useRestriction>false</useRestriction>
+		<availableValue>
+			<value xsi:type="xs:string">Все</value>
+			<presentation xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Все</v8:content>
+				</v8:item>
+			</presentation>
+		</availableValue>
+		<availableValue>
+			<value xsi:type="xs:string">В пределах срока</value>
+			<presentation xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>В пределах срока</v8:content>
+				</v8:item>
+			</presentation>
+		</availableValue>
+		<availableValue>
+			<value xsi:type="xs:string">Срок наступил</value>
+			<presentation xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Срок наступил</v8:content>
+				</v8:item>
+			</presentation>
+		</availableValue>
+		<availableValue>
+			<value xsi:type="xs:string">Просрочено</value>
+			<presentation xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Просрочено</v8:content>
+				</v8:item>
+			</presentation>
+		</availableValue>
+	</parameter>
+	<parameter>
+		<name>Период</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ВидРемонтныхРабот</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Ремонт</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Объект</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Родитель</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Заявка</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Статус</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ДнейДоЗаявки</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ДнейДоРемонта</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ДатаРемонта</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Дата</dcscor:parameter>
+					<dcscor:value xsi:type="v8:StandardBeginningDate">
+						<v8:variant xsi:type="v8:StandardBeginningDateVariant">BeginningOfThisDay</v8:variant>
+					</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ОтборРемонтов</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">Все</dcscor:value>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Заголовок</dcscor:parameter>
+					<dcscor:value xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Предстоящие и просроченные плановые ремонты</v8:content>
+						</v8:item>
+					</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:groupItems>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>Объект</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+				</dcsset:groupItems>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+				<dcsset:item xsi:type="dcsset:StructureItemGroup">
+					<dcsset:groupItems>
+						<dcsset:item xsi:type="dcsset:GroupItemField">
+							<dcsset:field>ВидРемонтныхРабот</dcsset:field>
+							<dcsset:groupType>Items</dcsset:groupType>
+							<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+							<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+							<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+						</dcsset:item>
+					</dcsset:groupItems>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+					</dcsset:selection>
+					<dcsset:item xsi:type="dcsset:StructureItemGroup">
+						<dcsset:order>
+							<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+						</dcsset:order>
+						<dcsset:selection>
+							<dcsset:item xsi:type="dcsset:SelectedItemAuto">
+								<dcsset:use>false</dcsset:use>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:SelectedItemField">
+								<dcsset:field>Ремонт</dcsset:field>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:SelectedItemField">
+								<dcsset:field>ДатаРемонта</dcsset:field>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:SelectedItemField">
+								<dcsset:field>Заявка</dcsset:field>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:SelectedItemField">
+								<dcsset:field>Статус</dcsset:field>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:SelectedItemField">
+								<dcsset:field>ДнейДоЗаявки</dcsset:field>
+							</dcsset:item>
+						</dcsset:selection>
+					</dcsset:item>
+				</dcsset:item>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

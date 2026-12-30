@@ -1,0 +1,595 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<ChildItems>
+		<UsualGroup name="КодИНаименование" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Код и наименование</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Код и наименование</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Horizontal</Group>
+			<Representation>StrongSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="КодИНаименованиеExtendedTooltip" id="35"/>
+			<ChildItems>
+				<InputField name="Код" id="1">
+					<DataPath>Объект.Code</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="КодКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="КодExtendedTooltip" id="36"/>
+				</InputField>
+				<InputField name="Наименование" id="3">
+					<DataPath>Объект.Description</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НаименованиеКонтекстноеМеню" id="4"/>
+					<ExtendedTooltip name="НаименованиеExtendedTooltip" id="37"/>
+				</InputField>
+				<InputField name="Организация" id="15">
+					<DataPath>Объект.Организация</DataPath>
+					<ContextMenu name="ОрганизацияКонтекстноеМеню" id="16"/>
+					<ExtendedTooltip name="ОрганизацияExtendedTooltip" id="38"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<Pages name="Настройки" id="17">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настройки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настройки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="НастройкиExtendedTooltip" id="39"/>
+			<ChildItems>
+				<Page name="НастройкаОбмена" id="12">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Настройка обмена</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Настройка обмена</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="НастройкаОбменаExtendedTooltip" id="40"/>
+					<ChildItems>
+						<InputField name="ГруппаНоменклатуры" id="5">
+							<DataPath>Объект.ГруппаНоменклатуры</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ГруппаНоменклатурыКонтекстноеМеню" id="6"/>
+							<ExtendedTooltip name="ГруппаНоменклатурыExtendedTooltip" id="41"/>
+						</InputField>
+						<InputField name="ГруппаВидовНоменклатуры" id="7">
+							<DataPath>Объект.ГруппаВидовНоменклатуры</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ГруппаВидовНоменклатурыКонтекстноеМеню" id="8"/>
+							<ExtendedTooltip name="ГруппаВидовНоменклатурыExtendedTooltip" id="42"/>
+						</InputField>
+						<InputField name="ГруппаСкладов" id="9">
+							<DataPath>Объект.ГруппаСкладов</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ГруппаСкладовКонтекстноеМеню" id="10"/>
+							<ExtendedTooltip name="ГруппаСкладовExtendedTooltip" id="43"/>
+						</InputField>
+						<InputField name="ГруппаКонтрагентов" id="13">
+							<DataPath>Объект.ГруппаКонтрагентов</DataPath>
+							<ContextMenu name="ГруппаКонтрагентовКонтекстноеМеню" id="14"/>
+							<ExtendedTooltip name="ГруппаКонтрагентовExtendedTooltip" id="44"/>
+						</InputField>
+						<InputField name="ГруппаСотрудников" id="31">
+							<DataPath>Объект.ГруппаСотрудников</DataPath>
+							<ContextMenu name="ГруппаСотрудниковКонтекстноеМеню" id="32"/>
+							<ExtendedTooltip name="ГруппаСотрудниковExtendedTooltip" id="45"/>
+						</InputField>
+						<InputField name="ГруппаФизическихЛиц" id="33">
+							<DataPath>Объект.ГруппаФизическихЛиц</DataPath>
+							<ContextMenu name="ГруппаФизическихЛицКонтекстноеМеню" id="34"/>
+							<ExtendedTooltip name="ГруппаФизическихЛицExtendedTooltip" id="46"/>
+						</InputField>
+						<CheckBoxField name="ЗапретитьСозданиеДоговоров" id="92">
+							<DataPath>Объект.ЗапретитьСозданиеДоговоров</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Запретить создание договоров в ТОиР (получать из УПП)</v8:content>
+								</v8:item>
+							</Title>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ЗапретитьСозданиеДоговоровКонтекстноеМеню" id="93"/>
+							<ExtendedTooltip name="ЗапретитьСозданиеДоговоровРасширеннаяПодсказка" id="94"/>
+						</CheckBoxField>
+						<CheckBoxField name="Ликвидирован" id="106">
+							<DataPath>Объект.Ликвидирован</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ЛиквидированКонтекстноеМеню" id="107"/>
+							<ExtendedTooltip name="ЛиквидированРасширеннаяПодсказка" id="108"/>
+						</CheckBoxField>
+					</ChildItems>
+				</Page>
+				<Page name="НастройкаДоступа" id="18">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Настройка доступа</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Настройка доступа</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="НастройкаДоступаExtendedTooltip" id="47"/>
+					<ChildItems>
+						<InputField name="ГруппаТехнологическихОпераций" id="19">
+							<DataPath>Объект.ГруппаТехнологическихОпераций</DataPath>
+							<ContextMenu name="ГруппаТехнологическихОперацийКонтекстноеМеню" id="20"/>
+							<ExtendedTooltip name="ГруппаТехнологическихОперацийExtendedTooltip" id="48"/>
+						</InputField>
+						<InputField name="ГруппаТехнологическихКарт" id="21">
+							<DataPath>Объект.ГруппаТехнологическихКарт</DataPath>
+							<ContextMenu name="ГруппаТехнологическихКартКонтекстноеМеню" id="22"/>
+							<ExtendedTooltip name="ГруппаТехнологическихКартExtendedTooltip" id="49"/>
+						</InputField>
+						<InputField name="ГруппаВидовРемонта" id="23">
+							<DataPath>Объект.ГруппаВидовРемонта</DataPath>
+							<ContextMenu name="ГруппаВидовРемонтаКонтекстноеМеню" id="24"/>
+							<ExtendedTooltip name="ГруппаВидовРемонтаExtendedTooltip" id="50"/>
+						</InputField>
+						<InputField name="ГруппаТиповыхОбъектовРемонта" id="25">
+							<DataPath>Объект.ГруппаТиповыхОбъектовРемонта</DataPath>
+							<ContextMenu name="ГруппаТиповыхОбъектовРемонтаКонтекстноеМеню" id="26"/>
+							<ExtendedTooltip name="ГруппаТиповыхОбъектовРемонтаExtendedTooltip" id="51"/>
+						</InputField>
+						<InputField name="ГруппаОбъектовРемонта" id="27">
+							<DataPath>Объект.ГруппаОбъектовРемонта</DataPath>
+							<ContextMenu name="ГруппаОбъектовРемонтаКонтекстноеМеню" id="28"/>
+							<ExtendedTooltip name="ГруппаОбъектовРемонтаExtendedTooltip" id="52"/>
+						</InputField>
+						<InputField name="ГруппаПользователей" id="29">
+							<DataPath>Объект.ГруппаПользователей</DataPath>
+							<ContextMenu name="ГруппаПользователейКонтекстноеМеню" id="30"/>
+							<ExtendedTooltip name="ГруппаПользователейExtendedTooltip" id="53"/>
+						</InputField>
+					</ChildItems>
+				</Page>
+				<Page name="ПрочиеНастройки" id="54">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Прочие настройки</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Прочие настройки</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ПрочиеНастройкиРасширеннаяПодсказка" id="55"/>
+					<ChildItems>
+						<CheckBoxField name="ИспользоватьЕНС" id="56">
+							<DataPath>Объект.ИспользоватьЕНС</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ИспользоватьЕНСКонтекстноеМеню" id="57"/>
+							<ExtendedTooltip name="ИспользоватьЕНСРасширеннаяПодсказка" id="58"/>
+						</CheckBoxField>
+						<CheckBoxField name="ИспользоватьСписаниеТОИРУПП" id="59">
+							<DataPath>Объект.ИспользоватьСписаниеТОИРУПП</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ИспользоватьСписаниеТОИРУППКонтекстноеМеню" id="60"/>
+							<ExtendedTooltip name="ИспользоватьСписаниеТОИРУППРасширеннаяПодсказка" id="61"/>
+						</CheckBoxField>
+						<CheckBoxField name="РазрешитьКорректировкуСписания" id="62">
+							<DataPath>Объект.РазрешитьКорректировкуСписания</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="РазрешитьКорректировкуСписанияКонтекстноеМеню" id="63"/>
+							<ExtendedTooltip name="РазрешитьКорректировкуСписанияРасширеннаяПодсказка" id="64"/>
+						</CheckBoxField>
+						<InputField name="АдресСервера" id="65">
+							<DataPath>Объект.АдресСервера</DataPath>
+							<ContextMenu name="АдресСервераКонтекстноеМеню" id="66"/>
+							<ExtendedTooltip name="АдресСервераРасширеннаяПодсказка" id="67"/>
+						</InputField>
+						<InputField name="КонфигурацияЗавода" id="139">
+							<DataPath>Объект.КонфигурацияЗавода</DataPath>
+							<Width>10</Width>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<HorizontalStretch>false</HorizontalStretch>
+							<ContextMenu name="КонфигурацияЗаводаКонтекстноеМеню" id="140"/>
+							<ExtendedTooltip name="КонфигурацияЗаводаРасширеннаяПодсказка" id="141"/>
+						</InputField>
+						<CheckBoxField name="КонтрольМинимальногоСрокаПоставки" id="68">
+							<DataPath>Объект.КонтрольМинимальногоСрокаПоставки</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="КонтрольМинимальногоСрокаПоставкиКонтекстноеМеню" id="69"/>
+							<ExtendedTooltip name="КонтрольМинимальногоСрокаПоставкиРасширеннаяПодсказка" id="70"/>
+						</CheckBoxField>
+						<CheckBoxField name="СоздаватьАварийныеАкты" id="71">
+							<DataPath>Объект.СоздаватьАварийныеАкты</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="СоздаватьАварийныеАктыКонтекстноеМеню" id="72"/>
+							<ExtendedTooltip name="СоздаватьАварийныеАктыРасширеннаяПодсказка" id="73"/>
+						</CheckBoxField>
+						<CheckBoxField name="РазрешитьВнесениеЦенНоменклатурыВАктах" id="128">
+							<DataPath>Объект.РазрешитьВнесениеЦенНоменклатурыВАктах</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="РазрешитьВнесениеЦенНоменклатурыВАктахКонтекстноеМеню" id="129"/>
+							<ExtendedTooltip name="РазрешитьВнесениеЦенНоменклатурыВАктахРасширеннаяПодсказка" id="130"/>
+						</CheckBoxField>
+						<UsualGroup name="Контроль" id="86">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Контроль</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Контроль</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="КонтрольРасширеннаяПодсказка" id="87"/>
+							<ChildItems>
+								<UsualGroup name="ПеремещениеТМЦ" id="88">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Перемещение ТМЦ</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Перемещение ТМЦ</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Vertical</Group>
+									<CollapsedRepresentationTitle>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Перемещение ТМЦ</v8:content>
+										</v8:item>
+									</CollapsedRepresentationTitle>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ПеремещениеТМЦРасширеннаяПодсказка" id="89"/>
+									<ChildItems>
+										<CheckBoxField name="КонтрольПеремещенияТМЦ" id="74">
+											<DataPath>Объект.КонтрольПеремещенияТМЦ</DataPath>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="КонтрольПеремещенияТМЦКонтекстноеМеню" id="75"/>
+											<ExtendedTooltip name="КонтрольПеремещенияТМЦРасширеннаяПодсказка" id="76"/>
+										</CheckBoxField>
+										<CheckBoxField name="БлокироватьПеремещениеТМЦ" id="77">
+											<DataPath>Объект.БлокироватьПеремещениеТМЦ</DataPath>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="БлокироватьПеремещениеТМЦКонтекстноеМеню" id="78"/>
+											<ExtendedTooltip name="БлокироватьПеремещениеТМЦРасширеннаяПодсказка" id="79"/>
+										</CheckBoxField>
+										<CheckBoxField name="АвтоматическоеСозданиеЗаказов" id="119">
+											<DataPath>Объект.АвтоматическоеСозданиеЗаказов</DataPath>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="АвтоматическоеСозданиеЗаказовКонтекстноеМеню" id="120"/>
+											<ExtendedTooltip name="АвтоматическоеСозданиеЗаказовРасширеннаяПодсказка" id="121"/>
+										</CheckBoxField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="КорректировкаПотребности" id="90">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Корректировка потребности</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Корректировка потребности</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Vertical</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="КорректировкаПотребностиРасширеннаяПодсказка" id="91"/>
+									<ChildItems>
+										<CheckBoxField name="КонтрольКорректировкиПотребности" id="80">
+											<DataPath>Объект.КонтрольКорректировкиПотребности</DataPath>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="КонтрольКорректировкиПотребностиКонтекстноеМеню" id="81"/>
+											<ExtendedTooltip name="КонтрольКорректировкиПотребностиРасширеннаяПодсказка" id="82"/>
+										</CheckBoxField>
+										<CheckBoxField name="БлокироватьКорректировкуПотребности" id="83">
+											<DataPath>Объект.БлокироватьКорректировкуПотребности</DataPath>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="БлокироватьКорректировкуПотребностиКонтекстноеМеню" id="84"/>
+											<ExtendedTooltip name="БлокироватьКорректировкуПотребностиРасширеннаяПодсказка" id="85"/>
+										</CheckBoxField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="СогласованиеЦенНоменклатуры" id="95">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Согласование цен номенклатуры</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Согласование цен номенклатуры</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Vertical</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="СогласованиеЦенНоменклатурыРасширеннаяПодсказка" id="96"/>
+									<ChildItems>
+										<CheckBoxField name="СогласовыватьЦеныНоменклатуры" id="97">
+											<DataPath>Объект.СогласовыватьЦеныНоменклатуры</DataPath>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="СогласовыватьЦеныНоменклатурыКонтекстноеМеню" id="98"/>
+											<ExtendedTooltip name="СогласовыватьЦеныНоменклатурыРасширеннаяПодсказка" id="99"/>
+										</CheckBoxField>
+										<CheckBoxField name="КонтрольСвободныхОстатков" id="100">
+											<DataPath>Объект.КонтрольСвободныхОстатков</DataPath>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="КонтрольСвободныхОстатковКонтекстноеМеню" id="101"/>
+											<ExtendedTooltip name="КонтрольСвободныхОстатковРасширеннаяПодсказка" id="102"/>
+										</CheckBoxField>
+										<CheckBoxField name="СогласованиеСрокаПоставкиТолькоРуководителемСлужбыЗакупок" id="125">
+											<DataPath>Объект.СогласованиеСрокаПоставкиТолькоРуководителемСлужбыЗакупок</DataPath>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="СогласованиеСрокаПоставкиТолькоРуководителемСлужбыЗакупокКонтекстноеМеню" id="126"/>
+											<ExtendedTooltip name="СогласованиеСрокаПоставкиТолькоРуководителемСлужбыЗакупокРасширеннаяПодсказка" id="127"/>
+										</CheckBoxField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="КонтрольЦенАналитикаМероприятий" id="112">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Контроль цен аналитика мероприятий</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Контроль цен аналитика мероприятий</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Vertical</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="КонтрольЦенАналитикаМероприятийРасширеннаяПодсказка" id="113"/>
+									<ChildItems>
+										<CheckBoxField name="КонтрольЦенВСпецификации" id="103">
+											<DataPath>Объект.КонтрольЦенВСпецификации</DataPath>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="КонтрольЦенВСпецификацииКонтекстноеМеню" id="104"/>
+											<ExtendedTooltip name="КонтрольЦенВСпецификацииРасширеннаяПодсказка" id="105"/>
+										</CheckBoxField>
+										<CheckBoxField name="АналитикаПоМероприятиям" id="109">
+											<DataPath>Объект.АналитикаПоМероприятиям</DataPath>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="АналитикаПоМероприятиямКонтекстноеМеню" id="110"/>
+											<ExtendedTooltip name="АналитикаПоМероприятиямРасширеннаяПодсказка" id="111"/>
+										</CheckBoxField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="ХарактеристикиЗаказы" id="117">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Характеристики заказы</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Характеристики заказы</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Vertical</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ХарактеристикиЗаказыРасширеннаяПодсказка" id="118"/>
+									<ChildItems>
+										<CheckBoxField name="УчитыватьХарактеристики" id="114">
+											<DataPath>Объект.УчитыватьХарактеристики</DataPath>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="УчитыватьХарактеристикиКонтекстноеМеню" id="115"/>
+											<ExtendedTooltip name="УчитыватьХарактеристикиРасширеннаяПодсказка" id="116"/>
+										</CheckBoxField>
+										<CheckBoxField name="КонтрольЗаполненияХарактеристик" id="122">
+											<DataPath>Объект.КонтрольЗаполненияХарактеристик</DataPath>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="КонтрольЗаполненияХарактеристикКонтекстноеМеню" id="123"/>
+											<ExtendedTooltip name="КонтрольЗаполненияХарактеристикРасширеннаяПодсказка" id="124"/>
+										</CheckBoxField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="КонтрольНаличияФото" id="131">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Контроль наличия фото</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Контроль наличия фото</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Vertical</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="КонтрольНаличияФотоРасширеннаяПодсказка" id="132"/>
+									<ChildItems>
+										<CheckBoxField name="КонтрольНаличияФотографийУстановленныхЗапчастей" id="133">
+											<DataPath>Объект.КонтрольНаличияФотографийУстановленныхЗапчастей</DataPath>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="КонтрольНаличияФотографийУстановленныхЗапчастейКонтекстноеМеню" id="134"/>
+											<ExtendedTooltip name="КонтрольНаличияФотографийУстановленныхЗапчастейРасширеннаяПодсказка" id="135"/>
+										</CheckBoxField>
+										<InputField name="МаксимальнаяСтоимостьУзловНеПопадающихПодКонтрольНаличияФотографий" id="136">
+											<DataPath>Объект.МаксимальнаяСтоимостьУзловНеПопадающихПодКонтрольНаличияФотографий</DataPath>
+											<ContextMenu name="МаксимальнаяСтоимостьУзловНеПопадающихПодКонтрольНаличияФотографийКонтекстноеМеню" id="137"/>
+											<ExtendedTooltip name="МаксимальнаяСтоимостьУзловНеПопадающихПодКонтрольНаличияФотографийРасширеннаяПодсказка" id="138"/>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+						<InputField name="ДатаНачалаКонтроляЗаполненияУсловийОплатыСпецификация" id="142">
+							<DataPath>Объект.ДатаНачалаКонтроляЗаполненияУсловийОплатыСпецификация</DataPath>
+							<ContextMenu name="ДатаНачалаКонтроляЗаполненияУсловийОплатыСпецификацияКонтекстноеМеню" id="143"/>
+							<ExtendedTooltip name="ДатаНачалаКонтроляЗаполненияУсловийОплатыСпецификацияРасширеннаяПодсказка" id="144"/>
+						</InputField>
+						<CheckBoxField name="ЗапретитьСозданиеПеремещений" id="148">
+							<DataPath>Объект.ЗапретитьСозданиеПеремещений</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ЗапретитьСозданиеПеремещенийКонтекстноеМеню" id="149"/>
+							<ExtendedTooltip name="ЗапретитьСозданиеПеремещенийРасширеннаяПодсказка" id="150"/>
+						</CheckBoxField>
+						<CheckBoxField name="ОбновлятьПЗПриЗаполнении" id="151">
+							<DataPath>Объект.ОбновлятьПЗПриЗаполнении</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ОбновлятьПЗПриЗаполненииКонтекстноеМеню" id="152"/>
+							<ExtendedTooltip name="ОбновлятьПЗПриЗаполненииРасширеннаяПодсказка" id="153"/>
+						</CheckBoxField>
+						<CheckBoxField name="СогласованиеТМЦДляПоставки" id="154">
+							<DataPath>Объект.СогласованиеТМЦДляПоставки</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="СогласованиеТМЦДляПоставкиКонтекстноеМеню" id="155"/>
+							<ExtendedTooltip name="СогласованиеТМЦДляПоставкиРасширеннаяПодсказка" id="156"/>
+						</CheckBoxField>
+						<CheckBoxField name="ВключитьКонтрольНормативныхВидовРемонта" id="175">
+							<DataPath>Объект.ВключитьКонтрольНормативныхВидовРемонта</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ВключитьКонтрольНормативныхВидовРемонтаКонтекстноеМеню" id="176"/>
+							<ExtendedTooltip name="ВключитьКонтрольНормативныхВидовРемонтаРасширеннаяПодсказка" id="177"/>
+						</CheckBoxField>
+						<CheckBoxField name="КонтрольСвободныхОстатковВСпецификации" id="178">
+							<DataPath>Объект.КонтрольСвободныхОстатковВСпецификации</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="КонтрольСвободныхОстатковВСпецификацииКонтекстноеМеню" id="179"/>
+							<ExtendedTooltip name="КонтрольСвободныхОстатковВСпецификацииРасширеннаяПодсказка" id="180"/>
+						</CheckBoxField>
+						<CheckBoxField name="ИспользоватьЦенуИзТОИР3ДляГодовогоБюджета" id="181">
+							<DataPath>Объект.ПрограммноеСозданиеБюджетаНаОснованииТОИР3</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ИспользоватьЦенуИзТОИР3ДляГодовогоБюджетаКонтекстноеМеню" id="182"/>
+							<ExtendedTooltip name="ИспользоватьЦенуИзТОИР3ДляГодовогоБюджетаРасширеннаяПодсказка" id="183"/>
+						</CheckBoxField>
+						<UsualGroup name="Группа1" id="163">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Лимиты для отправки уведомлений о поступлении ТМЦ</v8:content>
+								</v8:item>
+							</Title>
+							<Representation>NormalSeparation</Representation>
+							<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="164"/>
+							<ChildItems>
+								<UsualGroup name="Группа2" id="171">
+									<Group>AlwaysHorizontal</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="172"/>
+									<ChildItems>
+										<InputField name="ЛимитСуммыДляОтправкиУведомленияОПоступленииТМЦДляРуководителяПодразделения" id="157">
+											<DataPath>Объект.ЛимитСуммыДляОтправкиУведомленияОПоступленииТМЦДляРуководителяПодразделенияОт</DataPath>
+											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+											<ContextMenu name="ЛимитСуммыДляОтправкиУведомленияОПоступленииТМЦДляРуководителяПодразделенияКонтекстноеМеню" id="158"/>
+											<ExtendedTooltip name="ЛимитСуммыДляОтправкиУведомленияОПоступленииТМЦДляРуководителяПодразделенияРасширеннаяПодсказка" id="159"/>
+										</InputField>
+										<InputField name="ЛимитСуммыДляОтправкиУведомленияОПоступленииТМЦДляРуководителяПодразделенияДо" id="165">
+											<DataPath>1/0:b53e9c82-5bd1-483d-a807-3f7e34d0de54</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>до</v8:content>
+												</v8:item>
+											</Title>
+											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+											<ContextMenu name="ЛимитСуммыДляОтправкиУведомленияОПоступленииТМЦДляРуководителяПодразделенияДоКонтекстноеМеню" id="166"/>
+											<ExtendedTooltip name="ЛимитСуммыДляОтправкиУведомленияОПоступленииТМЦДляРуководителяПодразделенияДоРасширеннаяПодсказка" id="167"/>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="Группа3" id="173">
+									<Group>AlwaysHorizontal</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="174"/>
+									<ChildItems>
+										<InputField name="ЛимитСуммыДляОтправкиУведомленияОПоступленииТМЦДляПредседателяКомиссии" id="160">
+											<DataPath>Объект.ЛимитСуммыДляОтправкиУведомленияОПоступленииТМЦДляПредседателяКомиссииОт</DataPath>
+											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+											<ContextMenu name="ЛимитСуммыДляОтправкиУведомленияОПоступленииТМЦДляПредседателяКомиссииКонтекстноеМеню" id="161"/>
+											<ExtendedTooltip name="ЛимитСуммыДляОтправкиУведомленияОПоступленииТМЦДляПредседателяКомиссииРасширеннаяПодсказка" id="162"/>
+										</InputField>
+										<InputField name="ЛимитСуммыДляОтправкиУведомленияОПоступленииТМЦДляПредседателяКомиссииДо" id="168">
+											<DataPath>1/0:e80a2c21-b06d-494e-a338-b3928c6a8b60</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>до</v8:content>
+												</v8:item>
+											</Title>
+											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+											<ContextMenu name="ЛимитСуммыДляОтправкиУведомленияОПоступленииТМЦДляПредседателяКомиссииДоКонтекстноеМеню" id="169"/>
+											<ExtendedTooltip name="ЛимитСуммыДляОтправкиУведомленияОПоступленииТМЦДляПредседателяКомиссииДоРасширеннаяПодсказка" id="170"/>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+		<InputField name="Ответственный" id="145">
+			<DataPath>Объект.Ответственный</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<ContextMenu name="ОтветственныйКонтекстноеМеню" id="146"/>
+			<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="147"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.итЗаводы</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+	</Attributes>
+</Form>

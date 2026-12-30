@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Subsystem uuid="fe0b7d31-73f2-4501-959d-1d8f8c196850">
+		<Properties>
+			<Name>этпУправлениеЗакупками</Name>
+			<Synonym>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ЗП</v8:content>
+				</v8:item>
+			</Synonym>
+			<Comment/>
+			<IncludeHelpInContents>true</IncludeHelpInContents>
+			<IncludeInCommandInterface>true</IncludeInCommandInterface>
+			<UseOneCommand>false</UseOneCommand>
+			<Explanation/>
+			<Picture>
+				<xr:Ref>CommonPicture.Разделбтуби</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Content>
+				<xr:Item xsi:type="xr:MDObjectRef">Catalog.этпВидыДеятельности</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Catalog.этпВидыТорговыхПлощадок</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Catalog.этпПрограммы</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Catalog.этпСпособыЗакупки</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Catalog.этпСпособыПланирования</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Catalog.этпИсточникиФинансирования</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.этпЗаявкаНаЗакупку</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.этпЛот</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">AccumulationRegister.этпЗаявкиНаЗакупку</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">AccumulationRegister.этпЛотыПлан</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.этпРеестрЗаявокНаМТР</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.этпТорговаяПроцедура</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">AccumulationRegister.этпЛотыФакт</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.этпИсполнениеПланаЗакупки</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.этпНеучтенныеЗаявкиНаЗакупку</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.этпБюджетПоставокМТР</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.этпБюджетФинансирования</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.этпПереченьЗаявокНаМТР</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Catalog.этпОрганизаторыЗакупки</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Catalog.этпВидыЗакупаемойПродукции</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">CommonModule.этпУправлениеЗакупкамиКлиент</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">CommonModule.этпУправлениеЗакупками</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.этпОперативнаяСправкаОПроведенииТоргов</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.этпОтчетОФактическихЗакупкахМатериалов</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.этпЗагрузкаЦен</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Catalog.Номенклатура</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Catalog.этпПланыЗакупок</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Enum.этпСтатусыРезультатаТоргов</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">InformationRegister.этпУчастникиТоргов</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Catalog.Контрагенты</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">InformationRegister.этпНастройкаАвтоматическогоЗаполненияСпособаЗакупки</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">InformationRegister.этпНастройкаАвтоматическогоЗаполненияВидовЭТП</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">InformationRegister.этпСписокОКДПСвязанныхССМП</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.этпУчтенныеЗаявкиНаЗакупку</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">InformationRegister.этпНастройкаДоступаКРезультатуТоргов</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">InformationRegister.этпНастройкаДоступаКЗаявкамНаЗакупку</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">InformationRegister.этпНастройкаДоступаКЛотам</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.этпПланЗакупкиООС</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Enum.этпМСП</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Catalog.этпОКВЭД2</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Catalog.этпОКПД2</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Constant.этпЗакупочнаяЦена</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Catalog.этпОКДП</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Catalog.этпОКТМО</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Role.этпАдминистраторЗакупки</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Enum.этпТипЗакупки</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Enum.этпСтатусыЗаявокНаЗакупку</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Enum.этпСтатусыЛота</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Enum.этпВидыОперацийЛота</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Catalog.этпРазделыПрограммы</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">InformationRegister.этпИсторияСтатусовДокументов</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">CommonModule.этпУправлениеЗакупкамиПривилегированный</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">FunctionalOption.этпИспользоватьУправлениеЗакупками</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Constant.этпИспользоватьУправлениеЗакупками</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.этпПанельАдминистрирования</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">CommonPicture.этпУправлениеЗакупками</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.этпРезультатыТоргов</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">CommonCommand.СоздатьЗакупочнуюПроцедуру</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.ит_КонкурентныйЛист</xr:Item>
+			</Content>
+		</Properties>
+		<ChildObjects>
+			<Subsystem>Документы</Subsystem>
+			<Subsystem>Справочники</Subsystem>
+			<Subsystem>Классификаторы</Subsystem>
+		</ChildObjects>
+	</Subsystem>
+</MetaDataObject>

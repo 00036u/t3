@@ -1,0 +1,517 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>РемонтнаяРабота</dataPath>
+			<field>РемонтнаяРабота</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Ремонтная работа</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЕдиницаИзмерения</dataPath>
+			<field>ЕдиницаИзмерения</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Единица измерения</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Количество</dataPath>
+			<field>Количество</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Сумма</dataPath>
+			<field>Сумма</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сумма</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ХарактеристикаНоменклатуры</dataPath>
+			<field>ХарактеристикаНоменклатуры</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Характеристика номенклатуры</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидЗатрат</dataPath>
+			<field>ВидЗатрат</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вид затрат</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Затрата</dataPath>
+			<field>Затрата</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Затрата</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидРемонтныхРабот</dataPath>
+			<field>ВидРемонтныхРабот</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вид ремонтных работ</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОбъектРемонта</dataPath>
+			<field>ОбъектРемонта</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Объект ремонта</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ
+	торо_АктОВыполненииЭтапаРаботРемонтыОборудования.ОбъектРемонта,
+	торо_АктОВыполненииЭтапаРаботРемонтыОборудования.ВидРемонтныхРабот,
+	торо_АктОВыполненииЭтапаРаботРемонтныеРаботы.РемонтнаяРабота,
+	торо_АктОВыполненииЭтапаРаботРемонтныеРаботы.Ссылка,
+	торо_АктОВыполненииЭтапаРаботРемонтныеРаботы.ID,
+	торо_АктОВыполненииЭтапаРаботРемонтныеРаботы.РемонтыОборудования_ID,
+	торо_АктОВыполненииЭтапаРаботРемонтыОборудования.ДатаНачала
+ПОМЕСТИТЬ ТабРабот
+ИЗ
+	Документ.торо_АктОВыполненииЭтапаРабот.РемонтныеРаботы КАК торо_АктОВыполненииЭтапаРаботРемонтныеРаботы
+		ЛЕВОЕ СОЕДИНЕНИЕ Документ.торо_АктОВыполненииЭтапаРабот.РемонтыОборудования КАК торо_АктОВыполненииЭтапаРаботРемонтыОборудования
+		ПО (торо_АктОВыполненииЭтапаРаботРемонтыОборудования.ID = торо_АктОВыполненииЭтапаРаботРемонтныеРаботы.РемонтыОборудования_ID)
+			И (торо_АктОВыполненииЭтапаРаботРемонтыОборудования.Ссылка = торо_АктОВыполненииЭтапаРаботРемонтныеРаботы.Ссылка)
+ГДЕ
+	торо_АктОВыполненииЭтапаРаботРемонтныеРаботы.Ссылка.Проведен
+{ГДЕ
+	торо_АктОВыполненииЭтапаРаботРемонтныеРаботы.Ссылка.Дата МЕЖДУ &amp;ДатаНач И &amp;ДатаКон}
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ТабРабот.ОбъектРемонта,
+	ТабРабот.ВидРемонтныхРабот,
+	ТабРабот.РемонтнаяРабота,
+	торо_АктОВыполненииЭтапаРаботМатериальныеЗатраты.Номенклатура КАК Затрата,
+	торо_АктОВыполненииЭтапаРаботМатериальныеЗатраты.ХарактеристикаНоменклатуры,
+	торо_АктОВыполненииЭтапаРаботМатериальныеЗатраты.ЕдиницаИзмерения,
+	ТабРабот.ДатаНачала,
+	торо_АктОВыполненииЭтапаРаботМатериальныеЗатраты.Количество КАК Количество
+ПОМЕСТИТЬ НужнНоменклатура
+ИЗ
+	Документ.торо_АктОВыполненииЭтапаРабот.МатериальныеЗатраты КАК торо_АктОВыполненииЭтапаРаботМатериальныеЗатраты
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ ТабРабот КАК ТабРабот
+		ПО торо_АктОВыполненииЭтапаРаботМатериальныеЗатраты.ID = ТабРабот.ID
+			И торо_АктОВыполненииЭтапаРаботМатериальныеЗатраты.РемонтыОборудования_ID = ТабРабот.РемонтыОборудования_ID
+			И торо_АктОВыполненииЭтапаРаботМатериальныеЗатраты.Ссылка = ТабРабот.Ссылка
+
+СГРУППИРОВАТЬ ПО
+	торо_АктОВыполненииЭтапаРаботМатериальныеЗатраты.ЕдиницаИзмерения,
+	торо_АктОВыполненииЭтапаРаботМатериальныеЗатраты.ХарактеристикаНоменклатуры,
+	торо_АктОВыполненииЭтапаРаботМатериальныеЗатраты.Номенклатура,
+	ТабРабот.РемонтнаяРабота,
+	ТабРабот.ВидРемонтныхРабот,
+	ТабРабот.ОбъектРемонта,
+	ТабРабот.ДатаНачала,
+	торо_АктОВыполненииЭтапаРаботМатериальныеЗатраты.Количество
+
+ОБЪЕДИНИТЬ
+
+ВЫБРАТЬ
+	ТабРабот.ОбъектРемонта,
+	ТабРабот.ВидРемонтныхРабот,
+	"Запчасти",
+	торо_АктОВыполненииЭтапаРаботСерийныеЗапчасти.Номенклатура,
+	торо_АктОВыполненииЭтапаРаботСерийныеЗапчасти.ХарактеристикаНоменклатуры,
+	торо_АктОВыполненииЭтапаРаботСерийныеЗапчасти.Номенклатура.ЕдиницаХраненияОстатков,
+	ТабРабот.ДатаНачала,
+	1
+ИЗ
+	ТабРабот КАК ТабРабот
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Документ.торо_АктОВыполненииЭтапаРабот.СерийныеЗапчасти КАК торо_АктОВыполненииЭтапаРаботСерийныеЗапчасти
+		ПО ТабРабот.РемонтыОборудования_ID = торо_АктОВыполненииЭтапаРаботСерийныеЗапчасти.РемонтыОборудования_ID
+			И ТабРабот.Ссылка = торо_АктОВыполненииЭтапаРаботСерийныеЗапчасти.Ссылка
+
+СГРУППИРОВАТЬ ПО
+	торо_АктОВыполненииЭтапаРаботСерийныеЗапчасти.Номенклатура,
+	ТабРабот.РемонтнаяРабота,
+	ТабРабот.ДатаНачала,
+	ТабРабот.ОбъектРемонта,
+	торо_АктОВыполненииЭтапаРаботСерийныеЗапчасти.ЕдиницаИзмерения,
+	торо_АктОВыполненииЭтапаРаботСерийныеЗапчасти.ХарактеристикаНоменклатуры,
+	ТабРабот.ВидРемонтныхРабот,
+	торо_АктОВыполненииЭтапаРаботСерийныеЗапчасти.Номенклатура.ЕдиницаХраненияОстатков
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	МАКСИМУМ(ЦеныНоменклатуры.Период) КАК Период,
+	ЦеныНоменклатуры.ТипЦен,
+	ЦеныНоменклатуры.ЕдиницаИзмерения,
+	ЦеныНоменклатуры.ХарактеристикаНоменклатуры,
+	НужнНоменклатура.Затрата
+ПОМЕСТИТЬ ЦеныИзРег
+ИЗ
+	НужнНоменклатура КАК НужнНоменклатура
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ЦеныНоменклатуры КАК ЦеныНоменклатуры
+		ПО НужнНоменклатура.Затрата = ЦеныНоменклатуры.Номенклатура
+			И НужнНоменклатура.ДатаНачала &gt;= ЦеныНоменклатуры.Период
+			И НужнНоменклатура.ХарактеристикаНоменклатуры = ЦеныНоменклатуры.ХарактеристикаНоменклатуры
+			И НужнНоменклатура.ЕдиницаИзмерения = ЦеныНоменклатуры.ЕдиницаИзмерения
+ГДЕ
+	ЦеныНоменклатуры.ТипЦен = &amp;ТипЦен
+
+СГРУППИРОВАТЬ ПО
+	ЦеныНоменклатуры.ТипЦен,
+	ЦеныНоменклатуры.ЕдиницаИзмерения,
+	ЦеныНоменклатуры.ХарактеристикаНоменклатуры,
+	НужнНоменклатура.Затрата
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ЦеныНоменклатуры.ТипЦен,
+	ЦеныНоменклатуры.Номенклатура,
+	ЦеныНоменклатуры.ХарактеристикаНоменклатуры,
+	ЦеныНоменклатуры.Цена,
+	ЦеныНоменклатуры.ЕдиницаИзмерения,
+	ЦеныНоменклатуры.Период
+ПОМЕСТИТЬ НужныеЦеныНоменк
+ИЗ
+	ЦеныИзРег КАК ЦеныИзРег
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ЦеныНоменклатуры КАК ЦеныНоменклатуры
+		ПО ЦеныИзРег.Период = ЦеныНоменклатуры.Период
+			И ЦеныИзРег.ТипЦен = ЦеныНоменклатуры.ТипЦен
+			И ЦеныИзРег.ЕдиницаИзмерения = ЦеныНоменклатуры.ЕдиницаИзмерения
+			И ЦеныИзРег.ХарактеристикаНоменклатуры = ЦеныНоменклатуры.ХарактеристикаНоменклатуры
+
+СГРУППИРОВАТЬ ПО
+	ЦеныНоменклатуры.Период,
+	ЦеныНоменклатуры.ЕдиницаИзмерения,
+	ЦеныНоменклатуры.ТипЦен,
+	ЦеныНоменклатуры.Номенклатура,
+	ЦеныНоменклатуры.ХарактеристикаНоменклатуры,
+	ЦеныНоменклатуры.Цена
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	НужнНоменклатура.ОбъектРемонта,
+	НужнНоменклатура.ВидРемонтныхРабот,
+	НужнНоменклатура.РемонтнаяРабота,
+	НужнНоменклатура.Затрата,
+	НужнНоменклатура.ХарактеристикаНоменклатуры,
+	СУММА(НужнНоменклатура.Количество) КАК Количество,
+	НужнНоменклатура.ЕдиницаИзмерения,
+	СУММА(НужныеЦеныНоменк.Цена * НужнНоменклатура.Количество) КАК Сумма,
+	"Мат. затраты" КАК ВидЗатрат
+ИЗ
+	НужнНоменклатура КАК НужнНоменклатура
+		ЛЕВОЕ СОЕДИНЕНИЕ НужныеЦеныНоменк КАК НужныеЦеныНоменк
+		ПО НужнНоменклатура.ХарактеристикаНоменклатуры = НужныеЦеныНоменк.ХарактеристикаНоменклатуры
+			И НужнНоменклатура.ЕдиницаИзмерения = НужныеЦеныНоменк.ЕдиницаИзмерения
+			И НужнНоменклатура.Затрата = НужныеЦеныНоменк.Номенклатура
+ГДЕ
+	НужнНоменклатура.РемонтнаяРабота &lt;&gt; "Запчасти"
+
+СГРУППИРОВАТЬ ПО
+	НужнНоменклатура.ОбъектРемонта,
+	НужнНоменклатура.ВидРемонтныхРабот,
+	НужнНоменклатура.РемонтнаяРабота,
+	НужнНоменклатура.Затрата,
+	НужнНоменклатура.ХарактеристикаНоменклатуры,
+	НужнНоменклатура.ЕдиницаИзмерения
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	ТабРабот.ОбъектРемонта,
+	ТабРабот.ВидРемонтныхРабот,
+	ТабРабот.РемонтнаяРабота,
+	торо_АктОВыполненииЭтапаРаботТрудовыеЗатраты.Квалификация,
+	NULL,
+	СУММА(1),
+	"шт",
+	СУММА(торо_АктОВыполненииЭтапаРаботТрудовыеЗатраты.СуммаКНачислению),
+	"Труд. затраты"
+ИЗ
+	ТабРабот КАК ТабРабот
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Документ.торо_АктОВыполненииЭтапаРабот.ТрудовыеЗатраты КАК торо_АктОВыполненииЭтапаРаботТрудовыеЗатраты
+		ПО ТабРабот.ID = торо_АктОВыполненииЭтапаРаботТрудовыеЗатраты.ID
+			И ТабРабот.РемонтыОборудования_ID = торо_АктОВыполненииЭтапаРаботТрудовыеЗатраты.РемонтыОборудования_ID
+			И ТабРабот.Ссылка = торо_АктОВыполненииЭтапаРаботТрудовыеЗатраты.Ссылка
+
+СГРУППИРОВАТЬ ПО
+	ТабРабот.РемонтнаяРабота,
+	торо_АктОВыполненииЭтапаРаботТрудовыеЗатраты.Квалификация,
+	ТабРабот.ОбъектРемонта,
+	ТабРабот.ВидРемонтныхРабот
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	ТабРабот.ОбъектРемонта,
+	ТабРабот.ВидРемонтныхРабот,
+	"Запчасти",
+	торо_АктОВыполненииЭтапаРаботСерийныеЗапчасти.Номенклатура,
+	торо_АктОВыполненииЭтапаРаботСерийныеЗапчасти.ХарактеристикаНоменклатуры,
+	1,
+	торо_АктОВыполненииЭтапаРаботСерийныеЗапчасти.Номенклатура.ЕдиницаХраненияОстатков,
+	НужныеЦеныНоменк.Цена,
+	торо_АктОВыполненииЭтапаРаботСерийныеЗапчасти.СерияНоменклатуры
+ИЗ
+	ТабРабот КАК ТабРабот
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Документ.торо_АктОВыполненииЭтапаРабот.СерийныеЗапчасти КАК торо_АктОВыполненииЭтапаРаботСерийныеЗапчасти
+			ЛЕВОЕ СОЕДИНЕНИЕ НужныеЦеныНоменк КАК НужныеЦеныНоменк
+			ПО (НужныеЦеныНоменк.ХарактеристикаНоменклатуры = торо_АктОВыполненииЭтапаРаботСерийныеЗапчасти.ХарактеристикаНоменклатуры)
+				И (НужныеЦеныНоменк.ЕдиницаИзмерения = торо_АктОВыполненииЭтапаРаботСерийныеЗапчасти.Номенклатура.ЕдиницаХраненияОстатков)
+				И (НужныеЦеныНоменк.Номенклатура = торо_АктОВыполненииЭтапаРаботСерийныеЗапчасти.Номенклатура)
+		ПО ТабРабот.РемонтыОборудования_ID = торо_АктОВыполненииЭтапаРаботСерийныеЗапчасти.РемонтыОборудования_ID
+			И ТабРабот.Ссылка = торо_АктОВыполненииЭтапаРаботСерийныеЗапчасти.Ссылка
+
+СГРУППИРОВАТЬ ПО
+	торо_АктОВыполненииЭтапаРаботСерийныеЗапчасти.ХарактеристикаНоменклатуры,
+	ТабРабот.ВидРемонтныхРабот,
+	ТабРабот.ОбъектРемонта,
+	торо_АктОВыполненииЭтапаРаботСерийныеЗапчасти.Номенклатура,
+	торо_АктОВыполненииЭтапаРаботСерийныеЗапчасти.СерияНоменклатуры,
+	торо_АктОВыполненииЭтапаРаботСерийныеЗапчасти.Номенклатура.ЕдиницаХраненияОстатков,
+	НужныеЦеныНоменк.Цена</query>
+	</dataSet>
+	<totalField>
+		<dataPath>Сумма</dataPath>
+		<expression>Сумма(Сумма)</expression>
+		<group>ВидЗатрат</group>
+		<group>Затрата</group>
+		<group>РемонтнаяРабота</group>
+		<group>ХарактеристикаНоменклатуры</group>
+		<group>ОбщийИтог</group>
+	</totalField>
+	<parameter>
+		<name>ТипЦен</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Тип цен</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.ТипыЦенНоменклатуры</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Справочник.ТипыЦенНоменклатуры.ПустаяСсылка</value>
+		<useRestriction>false</useRestriction>
+		<availableAsField>false</availableAsField>
+		<use>Always</use>
+	</parameter>
+	<parameter>
+		<name>ПериодОтчета</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период отчета</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>v8:StandardPeriod</v8:Type>
+		</valueType>
+		<value xsi:type="v8:StandardPeriod">
+			<v8:variant xsi:type="v8:StandardPeriodVariant">ThisQuarter</v8:variant>
+		</value>
+		<useRestriction>false</useRestriction>
+		<availableAsField>false</availableAsField>
+	</parameter>
+	<parameter>
+		<name>ДатаКон</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Дата кон</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+		<expression>&amp;ПериодОтчета.ДатаОкончания</expression>
+		<availableAsField>false</availableAsField>
+	</parameter>
+	<parameter>
+		<name>ДатаНач</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Дата нач</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+		<expression>&amp;ПериодОтчета.ДатаНачала</expression>
+		<availableAsField>false</availableAsField>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ОбъектРемонта</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ВидРемонтныхРабот</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>РемонтнаяРабота</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ВидЗатрат</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Затрата</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ХарактеристикаНоменклатуры</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Количество</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ЕдиницаИзмерения</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Сумма</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ТипЦен</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ПериодОтчета</dcscor:parameter>
+					<dcscor:value xsi:type="v8:StandardPeriod">
+						<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+						<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+						<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+					</dcscor:value>
+					<dcsset:userSettingID>010657e1-a712-4ca7-aa35-99bd2b8f43e1</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:groupItems>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>ОбъектРемонта</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+				</dcsset:groupItems>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+				<dcsset:item xsi:type="dcsset:StructureItemGroup">
+					<dcsset:groupItems>
+						<dcsset:item xsi:type="dcsset:GroupItemField">
+							<dcsset:field>ВидРемонтныхРабот</dcsset:field>
+							<dcsset:groupType>Items</dcsset:groupType>
+							<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+							<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+							<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+						</dcsset:item>
+					</dcsset:groupItems>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+					</dcsset:selection>
+					<dcsset:item xsi:type="dcsset:StructureItemGroup">
+						<dcsset:groupItems>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>РемонтнаяРабота</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+						</dcsset:groupItems>
+						<dcsset:order>
+							<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+						</dcsset:order>
+						<dcsset:selection>
+							<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+						</dcsset:selection>
+						<dcsset:item xsi:type="dcsset:StructureItemGroup">
+							<dcsset:groupItems>
+								<dcsset:item xsi:type="dcsset:GroupItemField">
+									<dcsset:field>ВидЗатрат</dcsset:field>
+									<dcsset:groupType>Items</dcsset:groupType>
+									<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+									<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+									<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+								</dcsset:item>
+							</dcsset:groupItems>
+							<dcsset:order>
+								<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+							</dcsset:order>
+							<dcsset:selection>
+								<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+							</dcsset:selection>
+							<dcsset:item xsi:type="dcsset:StructureItemGroup">
+								<dcsset:order>
+									<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+								</dcsset:order>
+								<dcsset:selection>
+									<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+								</dcsset:selection>
+							</dcsset:item>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:item>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

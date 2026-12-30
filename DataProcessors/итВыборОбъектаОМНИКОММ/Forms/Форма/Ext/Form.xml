@@ -1,0 +1,100 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<ScalingMode>Compact</ScalingMode>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<Table name="СписокОбъектов" id="1">
+			<Representation>Tree</Representation>
+			<ReadOnly>true</ReadOnly>
+			<ChoiceMode>true</ChoiceMode>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<SearchOnInput>Use</SearchOnInput>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Объект.СписокОбъектов</DataPath>
+			<SearchStringLocation>Top</SearchStringLocation>
+			<ViewStatusLocation>Top</ViewStatusLocation>
+			<SearchControlLocation>CommandBar</SearchControlLocation>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="СписокОбъектовКонтекстноеМеню" id="2"/>
+			<AutoCommandBar name="СписокОбъектовКоманднаяПанель" id="3">
+				<ChildItems>
+					<Button name="СписокОбъектовНайти" id="32">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Item.СписокОбъектов.StandardCommand.Find</CommandName>
+						<ExtendedTooltip name="СписокОбъектовНайтиРасширеннаяПодсказка" id="33"/>
+					</Button>
+					<Button name="СписокОбъектовОтменитьПоиск" id="34">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Item.СписокОбъектов.StandardCommand.CancelSearch</CommandName>
+						<ExtendedTooltip name="СписокОбъектовОтменитьПоискРасширеннаяПодсказка" id="35"/>
+					</Button>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="СписокОбъектовРасширеннаяПодсказка" id="4"/>
+			<SearchStringAddition name="СписокОбъектовСтрокаПоиска" id="5">
+				<AdditionSource>
+					<Item>СписокОбъектов</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокОбъектовСтрокаПоискаКонтекстноеМеню" id="8"/>
+				<ExtendedTooltip name="СписокОбъектовСтрокаПоискаРасширеннаяПодсказка" id="9"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СписокОбъектовСостояниеПросмотра" id="10">
+				<AdditionSource>
+					<Item>СписокОбъектов</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокОбъектовСостояниеПросмотраКонтекстноеМеню" id="13"/>
+				<ExtendedTooltip name="СписокОбъектовСостояниеПросмотраРасширеннаяПодсказка" id="14"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СписокОбъектовУправлениеПоиском" id="15">
+				<AdditionSource>
+					<Item>СписокОбъектов</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокОбъектовУправлениеПоискомКонтекстноеМеню" id="18"/>
+				<ExtendedTooltip name="СписокОбъектовУправлениеПоискомРасширеннаяПодсказка" id="19"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="ValueChoice">СписокОбъектовВыборЗначения</Event>
+				<Event name="Selection">СписокОбъектовВыбор</Event>
+			</Events>
+			<ChildItems>
+				<InputField name="СписокОбъектовИДОбъекта" id="23">
+					<DataPath>Объект.СписокОбъектов.ИДОбъекта</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СписокОбъектовИДОбъектаКонтекстноеМеню" id="24"/>
+					<ExtendedTooltip name="СписокОбъектовИДОбъектаРасширеннаяПодсказка" id="25"/>
+				</InputField>
+				<InputField name="СписокОбъектовИДГруппы" id="29">
+					<DataPath>Объект.СписокОбъектов.Иерархия</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СписокОбъектовИДГруппыКонтекстноеМеню" id="30"/>
+					<ExtendedTooltip name="СписокОбъектовИДГруппыРасширеннаяПодсказка" id="31"/>
+				</InputField>
+				<InputField name="СписокОбъектовНаименованиеОбъета" id="26">
+					<DataPath>Объект.СписокОбъектов.НаименованиеОбъета</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СписокОбъектовНаименованиеОбъетаКонтекстноеМеню" id="27"/>
+					<ExtendedTooltip name="СписокОбъектовНаименованиеОбъетаРасширеннаяПодсказка" id="28"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.итВыборОбъектаОМНИКОММ</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+	</Attributes>
+</Form>

@@ -1,0 +1,384 @@
+﻿<package xmlns="http://v8.1c.ru/8.1/xdto" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" targetNamespace="itPowerBI">
+	<objectType name="КТИ_КТГ_ДанныеСтрока">
+		<property name="Организация" type="xs:string" lowerBound="0" form="Attribute"/>
+		<property name="Дата" type="xs:date" lowerBound="0" form="Attribute"/>
+		<property name="Цех" type="xs:string" lowerBound="0" form="Attribute"/>
+		<property name="ГруппаОР" type="xs:string" lowerBound="0" form="Attribute"/>
+		<property name="ТиповойОР" type="xs:string" lowerBound="0" form="Attribute"/>
+		<property name="КодОР" type="xs:string" lowerBound="0" form="Attribute"/>
+		<property name="ОбъектРемонта" type="xs:string" lowerBound="0" form="Attribute"/>
+		<property name="ГодВыпускаОР" type="xs:date" lowerBound="0" form="Attribute"/>
+		<property name="КТГ_План" type="xs:decimal" lowerBound="0" form="Attribute"/>
+		<property name="КТИ_План" type="xs:decimal" lowerBound="0" form="Attribute"/>
+		<property name="КТГ_Факт" type="xs:decimal" lowerBound="0" form="Attribute"/>
+		<property name="КТИ_Факт" type="xs:decimal" lowerBound="0" form="Attribute"/>
+		<property name="КТИ_GPS_Факт" type="xs:decimal" lowerBound="0" form="Attribute"/>
+	</objectType>
+	<objectType name="КТИ_КТГ_ДанныеТаблица">
+		<property xmlns:d3p1="itPowerBI" name="ДанныеСтрока" type="d3p1:КТИ_КТГ_ДанныеСтрока" upperBound="-1"/>
+	</objectType>
+	<objectType name="Plants">
+		<property name="Id" type="xs:string"/>
+		<property name="Name" type="xs:string"/>
+	</objectType>
+	<objectType name="Goods">
+		<property name="Id" type="xs:string"/>
+		<property name="Name" type="xs:string"/>
+		<property name="group" type="xs:string"/>
+	</objectType>
+	<objectType name="Documents">
+		<property name="Id" type="xs:string"/>
+		<property name="Name" type="xs:string"/>
+		<property name="docType" type="xs:string"/>
+		<property name="docNumber" type="xs:string"/>
+		<property name="docDate" type="xs:dateTime"/>
+		<property name="docCreator" type="xs:string"/>
+		<property name="b2b" type="xs:int"/>
+		<property name="plantId" type="xs:string"/>
+		<property name="incomingNumber" type="xs:string"/>
+		<property name="incomingDate" type="xs:dateTime"/>
+		<property name="totalSum" type="xs:float"/>
+	</objectType>
+	<objectType name="Partners">
+		<property name="Id" type="xs:string"/>
+		<property name="Name" type="xs:string"/>
+	</objectType>
+	<objectType name="PurchasePlanEntry">
+		<property name="RegId" type="xs:string"/>
+		<property name="EntryId" type="xs:int"/>
+		<property name="planningPeriod" type="xs:string"/>
+		<property name="plantId" type="xs:string"/>
+		<property name="goodsId" type="xs:string"/>
+		<property name="quantity" type="xs:float"/>
+		<property name="totalCost" type="xs:float"/>
+		<property name="dateTime" type="xs:string"/>
+		<property name="regView" type="xs:string"/>
+	</objectType>
+	<objectType name="PurchasePlacementEntry">
+		<property name="RegId" type="xs:string"/>
+		<property name="EntryId" type="xs:int"/>
+		<property name="planningPeriod" type="xs:string"/>
+		<property name="plantId" type="xs:string"/>
+		<property name="goodsId" type="xs:string"/>
+		<property name="documentId" type="xs:string"/>
+		<property name="quantity" type="xs:float"/>
+		<property name="totalCost" type="xs:float"/>
+		<property name="partnerId" type="xs:string"/>
+		<property name="equipmentId" type="xs:string"/>
+		<property name="dateTime" type="xs:string"/>
+		<property name="regView" type="xs:string"/>
+	</objectType>
+	<objectType name="DocumentStatusEntry">
+		<property name="time" type="xs:string"/>
+		<property name="documentId" type="xs:string"/>
+		<property name="status" type="xs:string"/>
+	</objectType>
+	<objectType name="plantSet">
+		<property xmlns:d3p1="itPowerBI" name="plant" type="d3p1:Plants" upperBound="-1"/>
+	</objectType>
+	<objectType name="goodsSet">
+		<property xmlns:d3p1="itPowerBI" name="goods" type="d3p1:Goods" upperBound="-1"/>
+	</objectType>
+	<objectType name="documentSet">
+		<property xmlns:d3p1="itPowerBI" name="document" type="d3p1:Documents" upperBound="-1"/>
+	</objectType>
+	<objectType name="purchasePlanSet">
+		<property xmlns:d3p1="itPowerBI" name="dataEntry" type="d3p1:PurchasePlanEntry" upperBound="-1"/>
+	</objectType>
+	<objectType name="purchasePlacementSet">
+		<property xmlns:d3p1="itPowerBI" name="dataEntry" type="d3p1:PurchasePlacementEntry" upperBound="-1"/>
+	</objectType>
+	<objectType name="documentStatusSet">
+		<property xmlns:d3p1="itPowerBI" name="dataEntry" type="d3p1:DocumentStatusEntry" upperBound="-1"/>
+	</objectType>
+	<objectType name="offerSet">
+		<property xmlns:d3p1="itPowerBI" name="dataEntry" type="d3p1:OfferEntry" upperBound="-1"/>
+	</objectType>
+	<objectType name="OfferEntry">
+		<property name="documentId" type="xs:string"/>
+		<property name="goodsId" type="xs:string"/>
+		<property name="partnerId" type="xs:string"/>
+		<property name="quantity" type="xs:float"/>
+		<property name="price" type="xs:float"/>
+		<property name="totalCost" type="xs:float"/>
+		<property name="winner" type="xs:decimal"/>
+		<property name="partnerName" type="xs:string"/>
+		<property name="planningPeriod" type="xs:string"/>
+		<property name="plantId" type="xs:string"/>
+	</objectType>
+	<objectType name="partnerSet">
+		<property xmlns:d3p1="itPowerBI" name="partner" type="d3p1:Partners" upperBound="-1"/>
+	</objectType>
+	<objectType name="Equipments">
+		<property name="Id" type="xs:string"/>
+		<property name="Name" type="xs:string"/>
+		<property name="group" type="xs:string"/>
+	</objectType>
+	<objectType name="equipmentSet">
+		<property xmlns:d3p1="itPowerBI" name="equipment" type="d3p1:Equipments" upperBound="-1"/>
+	</objectType>
+	<objectType name="TargetPriceSet">
+		<property xmlns:d3p1="itPowerBI" name="TargetPrice" type="d3p1:TargetPrice" upperBound="-1"/>
+	</objectType>
+	<objectType name="TargetPrice">
+		<property name="planningPeriod" type="xs:string"/>
+		<property name="plantId" type="xs:string"/>
+		<property name="goodsId" type="xs:string"/>
+		<property name="price" type="xs:float"/>
+	</objectType>
+	<objectType name="tendersSet">
+		<property xmlns:d3p1="itPowerBI" name="dataEntry" type="d3p1:TenderEntry" upperBound="-1"/>
+	</objectType>
+	<objectType name="TenderEntry">
+		<property name="RegId" type="xs:string"/>
+		<property name="EntryId" type="xs:int"/>
+		<property name="dateTime" type="xs:string"/>
+		<property name="planningPeriod" type="xs:string"/>
+		<property name="plantId" type="xs:string"/>
+		<property name="docLotId" type="xs:string"/>
+		<property name="docStageId" type="xs:string"/>
+		<property name="goodsId" type="xs:string"/>
+		<property name="quantity" type="xs:float"/>
+		<property name="totalCost" type="xs:float"/>
+		<property name="actualCost" type="xs:float"/>
+		<property name="regView" type="xs:string"/>
+		<property name="b2b" type="xs:int"/>
+	</objectType>
+	<objectType name="KL">
+		<property name="Месяц" type="xs:dateTime"/>
+		<property name="ТипПроцедуры" type="xs:string"/>
+		<property name="ВидПредложения" type="xs:string"/>
+		<property name="Сумма" type="xs:decimal"/>
+		<property name="ГруппаОтчетности" type="xs:string"/>
+		<property name="НаименованиеТМР" type="xs:string"/>
+		<property name="Контрагент" type="xs:string"/>
+		<property name="Количество" type="xs:decimal"/>
+		<property name="Цена" type="xs:decimal"/>
+		<property name="КомментарийКВыборуПобедителя" type="xs:string"/>
+		<property name="Ссылка" type="xs:string"/>
+		<property name="Организация" type="xs:string"/>
+		<property name="ВидЗаявкиКонкурентногоЛиста" type="xs:string"/>
+		<property name="ВидКонкурентногоЛиста" type="xs:string"/>
+		<property name="СостояниеСогласования" type="xs:string"/>
+		<property name="ОтветственноеЛицо" type="xs:string"/>
+		<property name="Должность" type="xs:string"/>
+		<property name="Телефон" type="xs:string"/>
+		<property name="ЭлектроннаяПочта" type="xs:string"/>
+		<property name="УсловияПоставки" type="xs:string"/>
+		<property name="СтоимостьПеревозки" type="xs:decimal"/>
+		<property name="УсловияОплаты" type="xs:string"/>
+		<property name="СрокиПоставки" type="xs:integer"/>
+		<property name="Гарантия" type="xs:string"/>
+		<property name="Производитель" type="xs:string"/>
+		<property name="Город" type="xs:string"/>
+		<property name="СтавкаНДС" type="xs:string"/>
+		<property name="Состояние" type="xs:string"/>
+		<property name="Ответственный" type="xs:string"/>
+		<property name="Период" type="xs:dateTime"/>
+		<property name="СуммаДокумента" type="xs:decimal"/>
+		<property name="МинЦенаЭтп" type="xs:decimal"/>
+		<property name="МинСуммаНаЭТП" type="xs:decimal"/>
+		<property name="НомерПозиции" type="xs:integer"/>
+		<property name="НомерЗакупкиНаЭТП" type="xs:string"/>
+		<property name="КоличествоПредложенийЭТП" type="xs:integer"/>
+		<property name="КоличествоПредложенийНеЭТП" type="xs:integer"/>
+		<property name="ЦенаБюджета" type="xs:decimal"/>
+		<property name="ДатаКонкурентногоЛиста" type="xs:dateTime"/>
+		<property name="НомерКонкурентногоЛиста" type="xs:string"/>
+		<property name="СредняяЦенаЭТП" type="xs:decimal" nillable="true"/>
+		<property name="СредняяСуммаНаЭТП" type="xs:decimal" nillable="true"/>
+		<property name="МаксЦенаЭТП" type="xs:decimal" nillable="true"/>
+		<property name="МаксСуммаНаЭТП" type="xs:decimal" nillable="true"/>
+		<property name="КодТМР" type="xs:string"/>
+	</objectType>
+	<objectType name="KLs">
+		<property xmlns:d3p1="itPowerBI" name="dataEntry" type="d3p1:KL" upperBound="-1"/>
+	</objectType>
+	<objectType name="ОстаткиТМЦ">
+		<property xmlns:d3p1="itPowerBI" name="СтрокаТМЦ" type="d3p1:ОстаткиТМЦСтрока" upperBound="-1"/>
+	</objectType>
+	<objectType name="ОстаткиТМЦСтрока">
+		<property name="Организация" type="xs:string" nillable="true"/>
+		<property name="Код" type="xs:string" nillable="true"/>
+		<property name="Номенклатура" type="xs:string" nillable="true"/>
+		<property name="ГруппаОтчетности" type="xs:string" nillable="true"/>
+		<property name="ЕдиницаИзмерения" type="xs:string" nillable="true"/>
+		<property name="Период" type="xs:date" nillable="true"/>
+		<property name="Счет" type="xs:string" nillable="true"/>
+		<property name="КоличествоОстаток" type="xs:double" nillable="true"/>
+		<property name="СуммаОстаток" type="xs:double" nillable="true"/>
+	</objectType>
+	<objectType name="StatisticsIPZ">
+		<property xmlns:d3p1="itPowerBI" name="dataEntry" type="d3p1:Statistic" upperBound="-1"/>
+	</objectType>
+	<objectType name="Statistic">
+		<property name="Дата" type="xs:dateTime"/>
+		<property name="Статусы" type="xs:string" nillable="true"/>
+		<property name="Организация" type="xs:string"/>
+		<property name="ГруппаОтчетности" type="xs:string"/>
+		<property name="Код" type="xs:string"/>
+		<property name="Номенклатура" type="xs:string"/>
+		<property name="ЕдиницаИзмерения" type="xs:string"/>
+		<property name="ДатаНачалаРемонта" type="xs:string" nillable="true"/>
+		<property name="СвободныйОстаток" type="xs:decimal"/>
+		<property name="Количество" type="xs:decimal"/>
+		<property name="ЦенаСНДС" type="xs:decimal"/>
+		<property name="СуммаСНДС" type="xs:decimal"/>
+		<property name="Скорректировано" type="xs:string" nillable="true"/>
+		<property name="Поставщик" type="xs:string" nillable="true"/>
+		<property name="ЗПКоличество" type="xs:decimal"/>
+		<property name="КЛКоличество" type="xs:decimal"/>
+		<property name="СПКоличество" type="xs:decimal"/>
+		<property name="ПостКоличество" type="xs:decimal"/>
+		<property name="НаСкладеКоличество" type="xs:decimal"/>
+		<property name="ОстПотрКоличество" type="xs:decimal"/>
+		<property name="ТекСтатус" type="xs:string" nillable="true"/>
+		<property name="Комментарий" type="xs:string" nillable="true"/>
+		<property name="ЗПСумма" type="xs:decimal"/>
+		<property name="КЛСумма" type="xs:decimal"/>
+		<property name="СПСумма" type="xs:decimal"/>
+		<property name="ПостСумма" type="xs:decimal"/>
+		<property name="ОстПотрСумма" type="xs:decimal"/>
+		<property name="ЗПСтатус" type="xs:decimal"/>
+		<property name="КЛСтатус" type="xs:decimal"/>
+		<property name="СПСтатус" type="xs:decimal"/>
+		<property name="ПостСтатус" type="xs:decimal"/>
+		<property name="НаСкладеСтатус" type="xs:decimal"/>
+		<property name="ОстПостСтатус" type="xs:decimal"/>
+		<property name="НаСкладеРучнойВводСтатус" type="xs:decimal"/>
+		<property name="ОтказЗаказчикаРучнойВводСтатус" type="xs:decimal"/>
+		<property name="НаСкладеПоПлануСтатус" type="xs:decimal"/>
+		<property name="НаСкладеВнеПланаСтатус" type="xs:decimal"/>
+		<property name="СпецификацияПоПлануСтатус" type="xs:decimal"/>
+		<property name="СпецификацияВнеПланаСтатус" type="xs:decimal"/>
+		<property name="ОсталосьПоставитьРасчетСтатус" type="xs:decimal"/>
+		<property name="ПериодПланирования" type="xs:dateTime"/>
+	</objectType>
+	<objectType name="MovementStage">
+		<property name="ПериодПланирования" type="xs:dateTime"/>
+		<property name="Организация" type="xs:string"/>
+		<property name="НоменклатураКод" type="xs:string"/>
+		<property name="НоменклатураНаименование" type="xs:string"/>
+		<property name="НоменклатураГруппаОтчетности" type="xs:string"/>
+		<property name="Регистратор" type="xs:string"/>
+		<property name="РегистраторДата" type="xs:dateTime"/>
+		<property name="РегистраторUID" type="xs:string"/>
+		<property name="АварийнаяПотребностьСтрокаСпецификации" type="xs:boolean"/>
+		<property name="КонкурентныйЛистДокумент" type="xs:string" nillable="true"/>
+		<property name="КонкурентныйЛистДокументАналитический" type="xs:boolean" nillable="true"/>
+		<property name="ВидПредложения" type="xs:string" nillable="true"/>
+		<property name="ДатаПоставки" type="xs:dateTime" nillable="true"/>
+		<property name="ПоздняяПоставка" type="xs:boolean"/>
+		<property name="ПоступлениеДокументКонтрагент" type="xs:string" nillable="true"/>
+		<property name="ПоказательНаименование" type="xs:string"/>
+		<property name="ИсточникПоявления" type="xs:string"/>
+		<property name="Курс" type="xs:decimal"/>
+		<property name="ПоказательКоличество" type="xs:decimal"/>
+		<property name="ПоказательСумма" type="xs:decimal"/>
+		<property name="СкладОтправительНаименование" type="xs:string"/>
+		<property name="СкладОтправительКод" type="xs:string"/>
+		<property name="СкладПолучательНаименование" type="xs:string"/>
+		<property name="СкладПолучательКод" type="xs:string"/>
+		<property name="ПеремещениеСОсновногоСклада" type="xs:boolean"/>
+		<property name="ТипЗакупочнойПроцедуры" type="xs:string" nillable="true"/>
+		<property name="КоличествоУчастниковКЛ" type="xs:decimal"/>
+		<property name="ПриходыКоличество" type="xs:decimal"/>
+		<property name="ПриходыСумма" type="xs:decimal"/>
+		<property name="КлКонтрагент" type="xs:string"/>
+		<property name="КлИНН" type="xs:string"/>
+		<property name="КлХарактеристика" type="xs:string"/>
+		<property name="СчетУчета" type="xs:string"/>
+		<property name="ОбъектыРемонта" type="xs:string"/>
+		<property name="ВыдачаАварийнаяПотребность" type="xs:boolean"/>
+		<property name="Потребность" type="xs:string"/>
+		<property name="ВыдачаДокументОснование" type="xs:string"/>
+		<property name="КонкурентныйЛистДокументСуммаДокумента" type="xs:decimal"/>
+		<property name="КонкурентныйЛистДокументКомментарийКВыборуПобедителя" type="xs:string"/>
+		<property name="ЭтапБР" type="xs:decimal"/>
+		<property name="Исполнитель" type="xs:string"/>
+		<property name="ДатаОкончанияРемонта" type="xs:dateTime" nillable="true"/>
+		<property name="ИсточникСписания" type="xs:string"/>
+	</objectType>
+	<objectType name="MovementStages">
+		<property xmlns:d3p1="itPowerBI" name="dataEntry" type="d3p1:MovementStage" upperBound="-1"/>
+	</objectType>
+	<objectType name="MovementStageListUID">
+		<property name="dataEntry" type="xs:string" upperBound="-1" nillable="false"/>
+	</objectType>
+	<objectType name="MovementStageRetval">
+		<property name="DateRecording" type="xs:dateTime"/>
+		<property xmlns:d3p1="itPowerBI" name="dataEntry" type="d3p1:MovementStage" upperBound="-1"/>
+	</objectType>
+	<objectType name="TurnoversOfMaterials">
+		<property name="ГодПериода" type="xs:decimal" nillable="true"/>
+		<property name="МесяцПериода" type="xs:decimal" nillable="true"/>
+		<property name="Период" type="xs:date" nillable="true"/>
+		<property name="Организация" type="xs:string" nillable="true"/>
+		<property name="ГруппаОтчетности" type="xs:string" nillable="true"/>
+		<property name="Номенклатура" type="xs:string" nillable="true"/>
+		<property name="Код" type="xs:string" nillable="true"/>
+		<property name="ЕдиницаИзмерения" type="xs:string" nillable="true"/>
+		<property name="Контрагент" type="xs:string" nillable="true"/>
+		<property name="ИНН" type="xs:string" nillable="true"/>
+		<property name="Операция" type="xs:string" nillable="true"/>
+		<property name="Счет" type="xs:string" nillable="true"/>
+		<property name="КоличествоОстаток" type="xs:double" nillable="true"/>
+		<property name="СуммаОстаток" type="xs:double" nillable="true"/>
+		<property name="КоличествоПриход" type="xs:double" nillable="true"/>
+		<property name="СуммаПриход" type="xs:double" nillable="true"/>
+		<property name="КоличествоРасход" type="xs:double" nillable="true"/>
+		<property name="СуммаРасход" type="xs:double" nillable="true"/>
+	</objectType>
+	<objectType name="TurnoversOfMaterials_Set">
+		<property xmlns:d3p1="itPowerBI" name="СтрокаТМЦ" type="d3p1:TurnoversOfMaterials" upperBound="-1"/>
+	</objectType>
+	<objectType name="NZFactSet">
+		<property xmlns:d3p1="itPowerBI" name="NZFact" type="d3p1:NZFacts" upperBound="-1"/>
+	</objectType>
+	<objectType name="NZFacts">
+		<property name="Год" type="xs:integer"/>
+		<property name="Месяц" type="xs:integer"/>
+		<property name="Организация" type="xs:string"/>
+		<property name="ГруппаОтчетности" type="xs:string"/>
+		<property name="Номенклатура" type="xs:string"/>
+		<property name="Код" type="xs:string"/>
+		<property name="ЕдиницаИзмерения" type="xs:string"/>
+		<property name="НЗКоличество" type="xs:double"/>
+		<property name="НЗСумма" type="xs:double"/>
+		<property name="Контрагент" type="xs:string" nillable="true"/>
+		<property name="ДатаПоследнейОперацииПрихода" type="xs:date" nillable="true"/>
+		<property name="Период" type="xs:date" nillable="true"/>
+	</objectType>
+	<objectType name="NZPlanSet">
+		<property xmlns:d3p1="itPowerBI" name="NZPlan" type="d3p1:NZPlans" upperBound="-1"/>
+	</objectType>
+	<objectType name="NZPlans">
+		<property name="Год" type="xs:integer"/>
+		<property name="Месяц" type="xs:integer"/>
+		<property name="Организация" type="xs:string"/>
+		<property name="ГруппаОтчетности" type="xs:string"/>
+		<property name="Номенклатура" type="xs:string"/>
+		<property name="Код" type="xs:string"/>
+		<property name="ЕдиницаИзмерения" type="xs:string"/>
+		<property name="НЗКоличество" type="xs:double"/>
+		<property name="НЗСумма" type="xs:double"/>
+		<property name="Период" type="xs:date" nillable="true"/>
+	</objectType>
+	<objectType name="IlliquidSet">
+		<property xmlns:d3p1="itPowerBI" name="Illiquid" type="d3p1:Illiquids" upperBound="-1"/>
+	</objectType>
+	<objectType name="Illiquids">
+		<property name="Год" type="xs:integer"/>
+		<property name="Месяц" type="xs:integer"/>
+		<property name="Организация" type="xs:string"/>
+		<property name="ГруппаОтчетности" type="xs:string"/>
+		<property name="Номенклатура" type="xs:string"/>
+		<property name="Код" type="xs:string"/>
+		<property name="ЕдиницаИзмерения" type="xs:string"/>
+		<property name="НЗКоличество" type="xs:double" nillable="true"/>
+		<property name="НЗСумма" type="xs:double" nillable="true"/>
+		<property name="НеликвидКоличество" type="xs:double"/>
+		<property name="НеликвидСумма" type="xs:double"/>
+		<property name="Период" type="xs:date" nillable="true"/>
+	</objectType>
+</package>

@@ -1,0 +1,247 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="AfterWrite">ПослеЗаписи</Event>
+		<Event name="BeforeWrite">ПередЗаписью</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="BeforeWriteAtServer">ПередЗаписьюНаСервере</Event>
+		<Event name="OnClose">ПриЗакрытии</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Код" id="1">
+			<DataPath>Объект.Code</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="КодКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="КодРасширеннаяПодсказка" id="3"/>
+		</InputField>
+		<InputField name="Наименование" id="4">
+			<DataPath>1/-3</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="6"/>
+		</InputField>
+		<InputField name="АктОВыполненииЭтапаРабот" id="7">
+			<DataPath>Объект.АктОВыполненииЭтапаРабот</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="АктОВыполненииЭтапаРаботКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="АктОВыполненииЭтапаРаботРасширеннаяПодсказка" id="9"/>
+		</InputField>
+		<InputField name="Номенклатура" id="28">
+			<DataPath>Объект.Номенклатура</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="НоменклатураКонтекстноеМеню" id="29"/>
+			<ExtendedTooltip name="НоменклатураРасширеннаяПодсказка" id="30"/>
+		</InputField>
+		<InputField name="ДемонтажЗапчастиПроизвел" id="10">
+			<DataPath>Объект.ДемонтажЗапчастиПроизвел</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ДемонтажЗапчастиПроизвелКонтекстноеМеню" id="11"/>
+			<ExtendedTooltip name="ДемонтажЗапчастиПроизвелРасширеннаяПодсказка" id="12"/>
+		</InputField>
+		<InputField name="УстановкуЗапчастиПроизвел" id="13">
+			<DataPath>Объект.УстановкуЗапчастиПроизвел</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="УстановкуЗапчастиПроизвелКонтекстноеМеню" id="14"/>
+			<ExtendedTooltip name="УстановкуЗапчастиПроизвелРасширеннаяПодсказка" id="15"/>
+		</InputField>
+		<InputField name="ФотоСделал" id="16">
+			<DataPath>Объект.ФотоСделал</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ФотоСделалКонтекстноеМеню" id="17"/>
+			<ExtendedTooltip name="ФотоСделалРасширеннаяПодсказка" id="18"/>
+		</InputField>
+		<LabelDecoration name="Декорация1" id="57">
+			<Width>50</Width>
+			<Height>10</Height>
+			<TextColor>style:ТекстСправочнойНадписи</TextColor>
+			<Font ref="style:LargeTextFont" kind="StyleItem"/>
+			<Title formatted="false">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>
+Прикрепите фото:
+
+1. Старая запчасть до демонтажа (с номером)
+2. Новая запчасть до монтажа (с номером)
+3. Новая запчасть после монтажа (с номером)
+4. Старая запчасть после демонтажа (с номером)</v8:content>
+				</v8:item>
+			</Title>
+			<ContextMenu name="Декорация1КонтекстноеМеню" id="58"/>
+			<ExtendedTooltip name="Декорация1РасширеннаяПодсказка" id="59"/>
+		</LabelDecoration>
+		<Table name="ПрикрепленныеФайлы" id="31">
+			<Representation>List</Representation>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<DataPath>Объект.ПрикрепленныеФайлы</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="ПрикрепленныеФайлыКонтекстноеМеню" id="32"/>
+			<AutoCommandBar name="ПрикрепленныеФайлыКоманднаяПанель" id="33">
+				<Autofill>false</Autofill>
+				<ChildItems>
+					<Button name="ПрикрепленныеФайлыПрикрепитьФайл" id="55">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ПрикрепитьФайл</CommandName>
+						<ExtendedTooltip name="ПрикрепленныеФайлыПрикрепитьФайлРасширеннаяПодсказка" id="56"/>
+					</Button>
+					<Button name="ПрикрепленныеФайлыОткрытьФайл" id="60">
+						<Type>CommandBarButton</Type>
+						<Representation>PictureAndText</Representation>
+						<CommandName>Form.Command.ОткрытьФайл</CommandName>
+						<Picture>
+							<xr:Ref>StdPicture.OpenFile</xr:Ref>
+							<xr:LoadTransparent>true</xr:LoadTransparent>
+						</Picture>
+						<ExtendedTooltip name="ПрикрепленныеФайлыОткрытьФайлРасширеннаяПодсказка" id="61"/>
+					</Button>
+					<Button name="СохранитьФайлНаДиск" id="53">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.СохранитьФайл</CommandName>
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Сохранить файл на диск</v8:content>
+							</v8:item>
+						</Title>
+						<ExtendedTooltip name="СохранитьФайлНаДискРасширеннаяПодсказка" id="54"/>
+					</Button>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="ПрикрепленныеФайлыРасширеннаяПодсказка" id="34"/>
+			<SearchStringAddition name="ПрикрепленныеФайлыСтрокаПоиска" id="35">
+				<AdditionSource>
+					<Item>ПрикрепленныеФайлы</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ПрикрепленныеФайлыСтрокаПоискаКонтекстноеМеню" id="36"/>
+				<ExtendedTooltip name="ПрикрепленныеФайлыСтрокаПоискаРасширеннаяПодсказка" id="37"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ПрикрепленныеФайлыСостояниеПросмотра" id="38">
+				<AdditionSource>
+					<Item>ПрикрепленныеФайлы</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ПрикрепленныеФайлыСостояниеПросмотраКонтекстноеМеню" id="39"/>
+				<ExtendedTooltip name="ПрикрепленныеФайлыСостояниеПросмотраРасширеннаяПодсказка" id="40"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ПрикрепленныеФайлыУправлениеПоиском" id="41">
+				<AdditionSource>
+					<Item>ПрикрепленныеФайлы</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ПрикрепленныеФайлыУправлениеПоискомКонтекстноеМеню" id="42"/>
+				<ExtendedTooltip name="ПрикрепленныеФайлыУправлениеПоискомРасширеннаяПодсказка" id="43"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="BeforeAddRow">ПрикрепленныеФайлыПередНачаломДобавления</Event>
+				<Event name="BeforeDeleteRow">ПрикрепленныеФайлыПередУдалением</Event>
+				<Event name="OnStartEdit">ПрикрепленныеФайлыПриНачалеРедактирования</Event>
+			</Events>
+			<ChildItems>
+				<LabelField name="ПрикрепленныеФайлыНомерСтроки" id="44">
+					<DataPath>Объект.ПрикрепленныеФайлы.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ПрикрепленныеФайлыНомерСтрокиКонтекстноеМеню" id="45"/>
+					<ExtendedTooltip name="ПрикрепленныеФайлыНомерСтрокиРасширеннаяПодсказка" id="46"/>
+				</LabelField>
+				<InputField name="ПрикрепленныеФайлыИмяФайла" id="47">
+					<DataPath>Объект.ПрикрепленныеФайлы.ИмяФайла</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<TextEdit>false</TextEdit>
+					<ContextMenu name="ПрикрепленныеФайлыИмяФайлаКонтекстноеМеню" id="48"/>
+					<ExtendedTooltip name="ПрикрепленныеФайлыИмяФайлаРасширеннаяПодсказка" id="49"/>
+					<Events>
+						<Event name="StartChoice">ПрикрепленныеФайлыИмяФайлаНачалоВыбора</Event>
+					</Events>
+				</InputField>
+				<InputField name="ПрикрепленныеФайлыКомментарий" id="50">
+					<DataPath>Объект.ПрикрепленныеФайлы.Комментарий</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ПрикрепленныеФайлыКомментарийКонтекстноеМеню" id="51"/>
+					<ExtendedTooltip name="ПрикрепленныеФайлыКомментарийРасширеннаяПодсказка" id="52"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+		<InputField name="Ответственный" id="19">
+			<DataPath>Объект.Ответственный</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ОтветственныйКонтекстноеМеню" id="20"/>
+			<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="21"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.ит_АктОВыполненииЭтапаРаботПрикрепленныеФайлы</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="СохранитьФайл" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить файл</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить файл</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.SaveFile</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СохранитьФайл</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+		<Command name="ПрикрепитьФайл" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Прикрепить файл</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Прикрепить файл</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.Attach</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ПрикрепитьФайл</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+		<Command name="ОткрытьФайл" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть файл</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть файл</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОткрытьФайл</Action>
+		</Command>
+	</Commands>
+</Form>

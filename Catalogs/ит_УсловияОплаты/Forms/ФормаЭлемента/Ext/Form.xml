@@ -1,0 +1,119 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Код" id="1">
+			<DataPath>Объект.Code</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="КодКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="КодРасширеннаяПодсказка" id="3"/>
+		</InputField>
+		<InputField name="Наименование" id="4">
+			<DataPath>Объект.Description</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<MultiLine>false</MultiLine>
+			<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="6"/>
+		</InputField>
+		<CheckBoxField name="ПолнаяПредоплата" id="30">
+			<DataPath>Объект.ПолнаяПредоплата</DataPath>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="ПолнаяПредоплатаКонтекстноеМеню" id="31"/>
+			<ExtendedTooltip name="ПолнаяПредоплатаРасширеннаяПодсказка" id="32"/>
+			<Events>
+				<Event name="OnChange">ПолнаяПредоплатаПриИзменении</Event>
+			</Events>
+		</CheckBoxField>
+		<InputField name="ТипУсловия" id="7">
+			<DataPath>Объект.ТипУсловия</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ТипУсловияКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="ТипУсловияРасширеннаяПодсказка" id="9"/>
+		</InputField>
+		<InputField name="ВариантОтсрочкиПлатежа" id="22">
+			<DataPath>Объект.ВариантОтсрочкиПлатежа</DataPath>
+			<ListChoiceMode>true</ListChoiceMode>
+			<TextEdit>false</TextEdit>
+			<ChoiceList>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation/>
+						<Value xsi:type="xr:DesignTimeRef">Enum.ит_ВариантыОтсрочкиПлатежа.EnumValue.СДатыОтгрузкиСоСкладаПоставщика</Value>
+					</xr:Value>
+				</xr:Item>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation/>
+						<Value xsi:type="xr:DesignTimeRef">Enum.ит_ВариантыОтсрочкиПлатежа.EnumValue.СДатыПоступленияНаСкладПокупателя</Value>
+					</xr:Value>
+				</xr:Item>
+			</ChoiceList>
+			<Font ref="style:NormalTextFont" kind="StyleItem" scale="90"/>
+			<HeightControlVariant>UseContentHeight</HeightControlVariant>
+			<ContextMenu name="ВариантОтсрочкиПлатежаКонтекстноеМеню" id="23"/>
+			<ExtendedTooltip name="ВариантОтсрочкиПлатежаРасширеннаяПодсказка" id="24"/>
+		</InputField>
+		<InputField name="Предоплата" id="14">
+			<DataPath>Объект.Предоплата</DataPath>
+			<Visible>false</Visible>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Предоплата (%)</v8:content>
+				</v8:item>
+			</Title>
+			<ContextMenu name="ПредоплатаКонтекстноеМеню" id="15"/>
+			<ExtendedTooltip name="ПредоплатаРасширеннаяПодсказка" id="16"/>
+		</InputField>
+		<InputField name="ПостОплата" id="17">
+			<DataPath>Объект.ПостОплата</DataPath>
+			<Visible>false</Visible>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Постоплата (%)  </v8:content>
+				</v8:item>
+			</Title>
+			<ContextMenu name="ПостОплатаКонтекстноеМеню" id="18"/>
+			<ExtendedTooltip name="ПостОплатаРасширеннаяПодсказка" id="19"/>
+		</InputField>
+		<InputField name="СрокПостоплаты" id="27">
+			<DataPath>Объект.СрокПостоплаты</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Срок постоплаты, дней: </v8:content>
+				</v8:item>
+			</Title>
+			<Width>5</Width>
+			<ContextMenu name="СрокПостоплатыКонтекстноеМеню" id="28"/>
+			<ExtendedTooltip name="СрокПостоплатыРасширеннаяПодсказка" id="29"/>
+		</InputField>
+		<CheckBoxField name="НеУчитыватьВРасчетеКредиторскойЗадолженности" id="33">
+			<DataPath>Объект.НеУчитыватьВРасчетеКредиторскойЗадолженности</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="НеУчитыватьВРасчетеКредиторскойЗадолженностиКонтекстноеМеню" id="34"/>
+			<ExtendedTooltip name="НеУчитыватьВРасчетеКредиторскойЗадолженностиРасширеннаяПодсказка" id="35"/>
+		</CheckBoxField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.ит_УсловияОплаты</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+	</Attributes>
+</Form>

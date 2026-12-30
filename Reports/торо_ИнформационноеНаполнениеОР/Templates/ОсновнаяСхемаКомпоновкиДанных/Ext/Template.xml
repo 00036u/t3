@@ -1,0 +1,501 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Количество</dataPath>
+			<field>Количество</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОбъектРемонта</dataPath>
+			<field>ОбъектРемонта</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Объект ремонта</v8:content>
+				</v8:item>
+			</title>
+			<presentationExpression>торо_ЗаполнениеДокументов.ПолучитьПредоставленияОРДляПечати(ОбъектРемонта)</presentationExpression>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПроцентНаполнения</dataPath>
+			<field>ПроцентНаполнения</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Процент наполнения</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	торо_НормативныеРемонтыОборудования.ГруппаОбьектовРемонтов,
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ торо_НормативныеРемонтыОборудования.ВидРемонта) КАК Количество
+ПОМЕСТИТЬ КолНормРем
+ИЗ
+	РегистрСведений.торо_НормативныеРемонтыОборудования КАК торо_НормативныеРемонтыОборудования
+
+СГРУППИРОВАТЬ ПО
+	торо_НормативныеРемонтыОборудования.ГруппаОбьектовРемонтов
+;
+
+//////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	торо_ИзмеряемыеПоказателиОбъектовРемонта.ОбъектРемонта,
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ торо_ИзмеряемыеПоказателиОбъектовРемонта.Показатель) КАК Количество
+ПОМЕСТИТЬ КолИзмПоказателей
+ИЗ
+	РегистрСведений.торо_ИзмеряемыеПоказателиОбъектовРемонта КАК торо_ИзмеряемыеПоказателиОбъектовРемонта
+
+СГРУППИРОВАТЬ ПО
+	торо_ИзмеряемыеПоказателиОбъектовРемонта.ОбъектРемонта
+;
+
+//////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	торо_ПараметрыНаработкиОбъектовРемонта.ОбъектРемонта,
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ торо_ПараметрыНаработкиОбъектовРемонта.Показатель) КАК Количество
+ПОМЕСТИТЬ КолПарамНараб
+ИЗ
+	РегистрСведений.торо_ПараметрыНаработкиОбъектовРемонта.СрезПоследних() КАК торо_ПараметрыНаработкиОбъектовРемонта
+
+СГРУППИРОВАТЬ ПО
+	торо_ПараметрыНаработкиОбъектовРемонта.ОбъектРемонта
+;
+
+//////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	торо_ЗначенияХарактеристикОбъектовРемонтов.ОбъектРемонта,
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ торо_ЗначенияХарактеристикОбъектовРемонтов.Свойство) КАК Количество
+ПОМЕСТИТЬ КолХарОбРем
+ИЗ
+	РегистрСведений.торо_ЗначенияХарактеристикОбъектовРемонтов КАК торо_ЗначенияХарактеристикОбъектовРемонтов
+
+СГРУППИРОВАТЬ ПО
+	торо_ЗначенияХарактеристикОбъектовРемонтов.ОбъектРемонта
+;
+
+//////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	торо_ОбъектыРемонтаДокументация.Ссылка КАК ОбъектРемонта,
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ торо_ОбъектыРемонтаДокументация.Документ) КАК Количество
+ПОМЕСТИТЬ КолДокументации
+ИЗ
+	Справочник.торо_ОбъектыРемонта.Документация КАК торо_ОбъектыРемонтаДокументация
+
+СГРУППИРОВАТЬ ПО
+	торо_ОбъектыРемонтаДокументация.Ссылка
+;
+
+//////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	торо_ОбъектыРемонта.Ссылка КАК ОбъектРемонта,
+	КОЛИЧЕСТВО(торо_ТипыОборудованияИсходныеКомплектующие.НомерСтроки) КАК Количество
+ПОМЕСТИТЬ КолЗапчасти
+ИЗ
+	Справочник.торо_ОбъектыРемонта КАК торо_ОбъектыРемонта
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Справочник.торо_ТипыОборудования.ИсходныеКомплектующие КАК торо_ТипыОборудованияИсходныеКомплектующие
+		ПО торо_ОбъектыРемонта.ТипОборудования = торо_ТипыОборудованияИсходныеКомплектующие.Ссылка
+ГДЕ
+	(НЕ торо_ОбъектыРемонта.ЭтоГруппаОбъектов)
+
+СГРУППИРОВАТЬ ПО
+	торо_ОбъектыРемонта.Ссылка
+;
+
+//////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ЗначенияСвойствОбъектов.Объект КАК ОбъектРемонта,
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ ЗначенияСвойствОбъектов.Свойство) КАК Количество
+ПОМЕСТИТЬ КолСвойстваОбъекта
+ИЗ
+	РегистрСведений.ЗначенияСвойствОбъектов КАК ЗначенияСвойствОбъектов
+ГДЕ
+	ЗначенияСвойствОбъектов.Объект ССЫЛКА Справочник.торо_ОбъектыРемонта
+
+СГРУППИРОВАТЬ ПО
+	ЗначенияСвойствОбъектов.Объект
+;
+
+//////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ЕСТЬNULL(КолДокументации.Количество, 0) КАК Количество,
+	торо_ОбъектыРемонта.Ссылка КАК ОбъектРемонта,
+	торо_ОбъектыРемонта.РемонтнаяГруппа КАК РемонтнаяГруппа
+ПОМЕСТИТЬ КолВсеВкладкиНеГруп
+ИЗ
+	Справочник.торо_ОбъектыРемонта КАК торо_ОбъектыРемонта
+		ЛЕВОЕ СОЕДИНЕНИЕ КолДокументации КАК КолДокументации
+		ПО (КолДокументации.ОбъектРемонта = торо_ОбъектыРемонта.Ссылка)
+ГДЕ
+	(НЕ торо_ОбъектыРемонта.ЭтоГруппаОбъектов)
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	ЕСТЬNULL(КолЗапчасти.Количество, 0),
+	торо_ОбъектыРемонта.Ссылка,
+	торо_ОбъектыРемонта.РемонтнаяГруппа КАК РемонтнаяГруппа
+ИЗ
+	Справочник.торо_ОбъектыРемонта КАК торо_ОбъектыРемонта
+		ЛЕВОЕ СОЕДИНЕНИЕ КолЗапчасти КАК КолЗапчасти
+		ПО (КолЗапчасти.ОбъектРемонта = торо_ОбъектыРемонта.Ссылка)
+ГДЕ
+	(НЕ торо_ОбъектыРемонта.ЭтоГруппаОбъектов)
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	ЕСТЬNULL(КолИзмПоказателей.Количество, 0),
+	торо_ОбъектыРемонта.Ссылка,
+	торо_ОбъектыРемонта.РемонтнаяГруппа КАК РемонтнаяГруппа
+ИЗ
+	Справочник.торо_ОбъектыРемонта КАК торо_ОбъектыРемонта
+		ЛЕВОЕ СОЕДИНЕНИЕ КолИзмПоказателей КАК КолИзмПоказателей
+		ПО (КолИзмПоказателей.ОбъектРемонта = торо_ОбъектыРемонта.Ссылка)
+ГДЕ
+	(НЕ торо_ОбъектыРемонта.ЭтоГруппаОбъектов)
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	ЕСТЬNULL(КолПарамНараб.Количество, 0),
+	торо_ОбъектыРемонта.Ссылка,
+	торо_ОбъектыРемонта.РемонтнаяГруппа КАК РемонтнаяГруппа
+ИЗ
+	Справочник.торо_ОбъектыРемонта КАК торо_ОбъектыРемонта
+		ЛЕВОЕ СОЕДИНЕНИЕ КолПарамНараб КАК КолПарамНараб
+		ПО (КолПарамНараб.ОбъектРемонта = торо_ОбъектыРемонта.Ссылка)
+ГДЕ
+	(НЕ торо_ОбъектыРемонта.ЭтоГруппаОбъектов)
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	ЕСТЬNULL(КолСвойстваОбъекта.Количество, 0),
+	торо_ОбъектыРемонта.Ссылка,
+	торо_ОбъектыРемонта.РемонтнаяГруппа КАК РемонтнаяГруппа
+ИЗ
+	Справочник.торо_ОбъектыРемонта КАК торо_ОбъектыРемонта
+		ЛЕВОЕ СОЕДИНЕНИЕ КолСвойстваОбъекта КАК КолСвойстваОбъекта
+		ПО торо_ОбъектыРемонта.Ссылка = КолСвойстваОбъекта.ОбъектРемонта
+ГДЕ
+	(НЕ торо_ОбъектыРемонта.ЭтоГруппаОбъектов)
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	ЕСТЬNULL(КолХарОбРем.Количество, 0),
+	торо_ОбъектыРемонта.Ссылка,
+	торо_ОбъектыРемонта.РемонтнаяГруппа КАК РемонтнаяГруппа
+ИЗ
+	Справочник.торо_ОбъектыРемонта КАК торо_ОбъектыРемонта
+		ЛЕВОЕ СОЕДИНЕНИЕ КолХарОбРем КАК КолХарОбРем
+		ПО (КолХарОбРем.ОбъектРемонта = торо_ОбъектыРемонта.Ссылка)
+ГДЕ
+	(НЕ торо_ОбъектыРемонта.ЭтоГруппаОбъектов)
+;
+
+//////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	МИНИМУМ(КолВсеВкладкиНеГруп.Количество) КАК Количество,
+	КолВсеВкладкиНеГруп.ОбъектРемонта,
+	КолВсеВкладкиНеГруп.РемонтнаяГруппа КАК РемонтнаяГруппа
+ПОМЕСТИТЬ КолВсеВкладкиГруп
+ИЗ
+	КолВсеВкладкиНеГруп КАК КолВсеВкладкиНеГруп
+
+СГРУППИРОВАТЬ ПО
+	КолВсеВкладкиНеГруп.ОбъектРемонта,
+	КолВсеВкладкиНеГруп.РемонтнаяГруппа
+;
+
+//////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	торо_РемонтныеГруппы.Ссылка КАК РемонтнаяГруппа,
+	ЕСТЬNULL(КолНормРем.Количество, 0) КАК Количество
+ПОМЕСТИТЬ КолНормРемГруп
+ИЗ
+	Справочник.торо_РемонтныеГруппы КАК торо_РемонтныеГруппы
+		ЛЕВОЕ СОЕДИНЕНИЕ КолНормРем КАК КолНормРем
+		ПО (КолНормРем.ГруппаОбьектовРемонтов = торо_РемонтныеГруппы.Ссылка)
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ВЫБОР
+		КОГДА КолНормРемГруп.Количество ЕСТЬ NULL 
+			ТОГДА "менее 10%"
+		ИНАЧЕ ВЫБОР
+				КОГДА КолВсеВкладкиГруп.Количество &gt;= 3
+						И КолНормРемГруп.Количество &gt;= 3
+					ТОГДА "более 90%"
+				КОГДА КолВсеВкладкиГруп.Количество &gt;= 1
+						И КолНормРемГруп.Количество &gt;= 3
+					ТОГДА "70% - 90%"
+				КОГДА КолВсеВкладкиГруп.Количество &gt; 1
+						И КолНормРемГруп.Количество &gt; 1
+					ТОГДА "50% - 70%"
+				КОГДА КолНормРемГруп.Количество &gt; 0
+					ТОГДА "30% - 50%"
+				ИНАЧЕ "10% - 30%"
+			КОНЕЦ
+	КОНЕЦ КАК ПроцентНаполнения,
+	КолВсеВкладкиГруп.ОбъектРемонта,
+	1 КАК Количество
+ПОМЕСТИТЬ ПроцентНаполненияТаб
+ИЗ
+	КолВсеВкладкиГруп КАК КолВсеВкладкиГруп
+		ЛЕВОЕ СОЕДИНЕНИЕ КолНормРемГруп КАК КолНормРемГруп
+		ПО КолВсеВкладкиГруп.РемонтнаяГруппа = КолНормРемГруп.РемонтнаяГруппа
+;
+
+//////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ВложенныйЗапрос.ПроцентНаполнения,
+	ЕСТЬNULL(ПроцентНаполненияТаб.Количество, 0) КАК Количество,
+	ПроцентНаполненияТаб.ОбъектРемонта
+ИЗ
+	(ВЫБРАТЬ
+		"более 90%" КАК ПроцентНаполнения
+	
+	ОБЪЕДИНИТЬ ВСЕ
+	
+	ВЫБРАТЬ
+		"менее 10%"
+	
+	ОБЪЕДИНИТЬ ВСЕ
+	
+	ВЫБРАТЬ
+		"10% - 30%"
+	
+	ОБЪЕДИНИТЬ ВСЕ
+	
+	ВЫБРАТЬ
+		"30% - 50%"
+	
+	ОБЪЕДИНИТЬ ВСЕ
+	
+	ВЫБРАТЬ
+		"50% - 70%"
+	
+	ОБЪЕДИНИТЬ ВСЕ
+	
+	ВЫБРАТЬ
+		"70% - 90%") КАК ВложенныйЗапрос
+		ЛЕВОЕ СОЕДИНЕНИЕ ПроцентНаполненияТаб КАК ПроцентНаполненияТаб
+		ПО (ПроцентНаполненияТаб.ПроцентНаполнения = ВложенныйЗапрос.ПроцентНаполнения)</query>
+	</dataSet>
+	<totalField>
+		<dataPath>Количество</dataPath>
+		<expression>Сумма(Количество)</expression>
+	</totalField>
+	<parameter>
+		<name>Период</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Заголовок</dcscor:parameter>
+					<dcscor:value xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Информационное наполнение объектов ремонта</v8:content>
+						</v8:item>
+					</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemChart">
+				<dcsset:series>
+					<dcsset:groupItems>
+						<dcsset:item xsi:type="dcsset:GroupItemField">
+							<dcsset:field>ПроцентНаполнения</dcsset:field>
+							<dcsset:groupType>Items</dcsset:groupType>
+							<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+							<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+							<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+						</dcsset:item>
+					</dcsset:groupItems>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+					</dcsset:selection>
+				</dcsset:series>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>Количество</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:conditionalAppearance>
+					<dcsset:item>
+						<dcsset:selection>
+							<dcsset:item>
+								<dcsset:field>ПроцентНаполнения</dcsset:field>
+							</dcsset:item>
+						</dcsset:selection>
+						<dcsset:filter>
+							<dcsset:item xsi:type="dcsset:FilterItemComparison">
+								<dcsset:left xsi:type="dcscor:Field">ПроцентНаполнения</dcsset:left>
+								<dcsset:comparisonType>Equal</dcsset:comparisonType>
+								<dcsset:right xsi:type="xs:string">более 90%</dcsset:right>
+							</dcsset:item>
+						</dcsset:filter>
+						<dcsset:appearance>
+							<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+								<dcscor:parameter>ЦветВДиаграмме</dcscor:parameter>
+								<dcscor:value xsi:type="v8ui:Color">#00FFFF</dcscor:value>
+							</dcscor:item>
+						</dcsset:appearance>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:selection>
+							<dcsset:item>
+								<dcsset:field>ПроцентНаполнения</dcsset:field>
+							</dcsset:item>
+						</dcsset:selection>
+						<dcsset:filter>
+							<dcsset:item xsi:type="dcsset:FilterItemComparison">
+								<dcsset:left xsi:type="dcscor:Field">ПроцентНаполнения</dcsset:left>
+								<dcsset:comparisonType>Equal</dcsset:comparisonType>
+								<dcsset:right xsi:type="xs:string">70% - 90%</dcsset:right>
+							</dcsset:item>
+						</dcsset:filter>
+						<dcsset:appearance>
+							<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+								<dcscor:parameter>ЦветВДиаграмме</dcscor:parameter>
+								<dcscor:value xsi:type="v8ui:Color">style:ЦветРаздела</dcscor:value>
+							</dcscor:item>
+						</dcsset:appearance>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:selection>
+							<dcsset:item>
+								<dcsset:field>ПроцентНаполнения</dcsset:field>
+							</dcsset:item>
+						</dcsset:selection>
+						<dcsset:filter>
+							<dcsset:item xsi:type="dcsset:FilterItemComparison">
+								<dcsset:left xsi:type="dcscor:Field">ПроцентНаполнения</dcsset:left>
+								<dcsset:comparisonType>Equal</dcsset:comparisonType>
+								<dcsset:right xsi:type="xs:string">50% - 70%</dcsset:right>
+							</dcsset:item>
+						</dcsset:filter>
+						<dcsset:appearance>
+							<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+								<dcscor:parameter>ЦветВДиаграмме</dcscor:parameter>
+								<dcscor:value xsi:type="v8ui:Color">web:Chartreuse</dcscor:value>
+							</dcscor:item>
+						</dcsset:appearance>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:selection>
+							<dcsset:item>
+								<dcsset:field>ПроцентНаполнения</dcsset:field>
+							</dcsset:item>
+						</dcsset:selection>
+						<dcsset:filter>
+							<dcsset:item xsi:type="dcsset:FilterItemComparison">
+								<dcsset:left xsi:type="dcscor:Field">ПроцентНаполнения</dcsset:left>
+								<dcsset:comparisonType>Equal</dcsset:comparisonType>
+								<dcsset:right xsi:type="xs:string">30% - 50%</dcsset:right>
+							</dcsset:item>
+						</dcsset:filter>
+						<dcsset:appearance>
+							<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+								<dcscor:parameter>ЦветВДиаграмме</dcscor:parameter>
+								<dcscor:value xsi:type="v8ui:Color">web:Yellow</dcscor:value>
+							</dcscor:item>
+						</dcsset:appearance>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:selection>
+							<dcsset:item>
+								<dcsset:field>ПроцентНаполнения</dcsset:field>
+							</dcsset:item>
+						</dcsset:selection>
+						<dcsset:filter>
+							<dcsset:item xsi:type="dcsset:FilterItemComparison">
+								<dcsset:left xsi:type="dcscor:Field">ПроцентНаполнения</dcsset:left>
+								<dcsset:comparisonType>Equal</dcsset:comparisonType>
+								<dcsset:right xsi:type="xs:string">10% - 30%</dcsset:right>
+							</dcsset:item>
+						</dcsset:filter>
+						<dcsset:appearance>
+							<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+								<dcscor:parameter>ЦветВДиаграмме</dcscor:parameter>
+								<dcscor:value xsi:type="v8ui:Color">style:SpecialTextColor</dcscor:value>
+							</dcscor:item>
+						</dcsset:appearance>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:selection>
+							<dcsset:item>
+								<dcsset:field>ПроцентНаполнения</dcsset:field>
+							</dcsset:item>
+						</dcsset:selection>
+						<dcsset:filter>
+							<dcsset:item xsi:type="dcsset:FilterItemComparison">
+								<dcsset:left xsi:type="dcscor:Field">ПроцентНаполнения</dcsset:left>
+								<dcsset:comparisonType>Equal</dcsset:comparisonType>
+								<dcsset:right xsi:type="xs:string">менее 10%</dcsset:right>
+							</dcsset:item>
+						</dcsset:filter>
+						<dcsset:appearance>
+							<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+								<dcscor:parameter>ЦветВДиаграмме</dcscor:parameter>
+								<dcscor:value xsi:type="v8ui:Color">style:ЦветПодобранногоЭлемента</dcscor:value>
+							</dcscor:item>
+						</dcsset:appearance>
+					</dcsset:item>
+				</dcsset:conditionalAppearance>
+				<dcsset:outputParameters>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ТипДиаграммы</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:ChartType">Pie3D</dcscor:value>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>ТипДиаграммы.ВидПодписей</dcscor:parameter>
+							<dcscor:value xsi:type="v8ui:ChartLabelType">Percent</dcscor:value>
+						</dcscor:item>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>ТипДиаграммы.Окантовка</dcscor:parameter>
+							<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+						</dcscor:item>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>ТипДиаграммы.Градиент</dcscor:parameter>
+							<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+						</dcscor:item>
+					</dcscor:item>
+				</dcsset:outputParameters>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

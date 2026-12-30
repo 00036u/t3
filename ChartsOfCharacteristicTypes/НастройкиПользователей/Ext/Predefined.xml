@@ -1,0 +1,667 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<PredefinedData xmlns="http://v8.1c.ru/8.3/xcf/predef" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="PlanOfCharacteristicKindPredefinedItems" version="2.20">
+	<Item id="d626d755-0803-4aa6-afdc-2efdd433aff6">
+		<Name>ТОиР</Name>
+		<Code>00000323201</Code>
+		<Description> ТОиР (Техническое обслуживание и ремонты)</Description>
+		<Type/>
+		<IsFolder>true</IsFolder>
+		<ChildItems>
+			<Item id="7f8477d4-e09c-4df4-8d4c-535ee842347a">
+				<Name>ГруппаДоступаКОРПоУмолчанию</Name>
+				<Code>00000323203</Code>
+				<Description> Группа доступа к объектам ремонта (по умолчанию)</Description>
+				<Type>
+					<v8:Type xmlns:d6p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d6p1:CatalogRef.торо_ГруппыДоступаКОбъектамРемонта</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="1e4fca55-65e4-45f2-a023-ef7ea39a8e24">
+				<Name>ИспользоватьТОиР</Name>
+				<Code>00000323202</Code>
+				<Description> Использовать управление ремонтами</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="e34f9b12-1f9a-4dc4-a8e9-3f63e948d7b4">
+				<Name>СтруктураОР</Name>
+				<Code>00000323206</Code>
+				<Description>Основная структура иерархии объектов рем. работ</Description>
+				<Type>
+					<v8:Type xmlns:d6p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d6p1:CatalogRef.торо_СтруктурыОР</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="bfe50c79-5746-4e02-b216-943708715a62">
+				<Name>ОсновноеНаправлениеОбъектовРемонтныхРабот</Name>
+				<Code>00000323212</Code>
+				<Description>Основное направление объектов ремонтных работ</Description>
+				<Type>
+					<v8:Type xmlns:d6p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d6p1:CatalogRef.торо_НаправленияОбъектовРемонтныхРабот</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="143adf18-82a2-4216-bbcd-40ab9874b987">
+				<Name>ОсновнойСпособСогласованияДокументовТОиР</Name>
+				<Code>00000323210</Code>
+				<Description>Основной способ согласования документов ТОиР</Description>
+				<Type>
+					<v8:Type xmlns:d6p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d6p1:CatalogRef.торо_СпособыСогласованияДокументов</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="d1195879-887e-4f04-a7d4-0eb198a57fe3">
+				<Name>ОтображатьВДокументахРодителейОР</Name>
+				<Code>00000323209</Code>
+				<Description>Отображать в документах родителей объектов рем. работ</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="1b4bbf12-a90a-43a5-b4c4-2be199f3bd60">
+				<Name>ОтображатьПанельЗадачТОиР</Name>
+				<Code>00000323207</Code>
+				<Description>Отображать панель задач ТОиР</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="8d04fc00-3a94-40df-b36d-daed7f8bfb35">
+				<Name>ОтображатьПанельФункцийТОиР</Name>
+				<Code>00000323208</Code>
+				<Description>Отображать панель функций ТОиР</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="a6ef05ea-cd78-412e-85e9-1efb1387c7db">
+				<Name>ПарольДокументооборот</Name>
+				<Code>00000323217</Code>
+				<Description>Пароль пользователя документооборота</Description>
+				<Type>
+					<v8:Type>xs:string</v8:Type>
+					<v8:StringQualifiers>
+						<v8:Length>300</v8:Length>
+						<v8:AllowedLength>Variable</v8:AllowedLength>
+					</v8:StringQualifiers>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="7f8aafd0-f3d9-4846-aca2-b303d8e958e2">
+				<Name>ПользовательДокументооборот</Name>
+				<Code>00000323216</Code>
+				<Description>Пользователь документооборота</Description>
+				<Type>
+					<v8:Type>xs:string</v8:Type>
+					<v8:StringQualifiers>
+						<v8:Length>300</v8:Length>
+						<v8:AllowedLength>Variable</v8:AllowedLength>
+					</v8:StringQualifiers>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="db53e3a8-1f95-4089-9b2a-1d02a7cf3471">
+				<Name>РазрешеноИзменятьСостояниеОР</Name>
+				<Code>00000323219</Code>
+				<Description>Разрешено изменять состояние ОР</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="4023061a-40b5-43e2-9e5d-926ce8282bbe">
+				<Name>СохранятьФайлыВХранилищеЗначений</Name>
+				<Code>00000323211</Code>
+				<Description>Сохранять файлы в хранилище значений</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+		</ChildItems>
+	</Item>
+	<Item id="59a1b2ae-aebd-49d5-94e2-eee9786e7522">
+		<Name>ит_ДополнительныеНастройки</Name>
+		<Code>00000323220</Code>
+		<Description>Дополнительные настройки (ит)</Description>
+		<Type/>
+		<IsFolder>true</IsFolder>
+		<ChildItems>
+			<Item id="ee97cd6e-0fb9-4aae-9e44-0b01f332c515">
+				<Name>ит_АвтооткрытиеИнтерфейсаМастераПриЗапускеПрограммы</Name>
+				<Code>00000323222</Code>
+				<Description>Автооткрытие интерфейса мастера при запуске программы</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="475bebbf-c94f-45e2-9319-a796293f8616">
+				<Name>ит_АвтооткрытиеИнтерфейсаТерминалаПриЗапускеПрограммы</Name>
+				<Code>00000323221</Code>
+				<Description>Автооткрытие интерфейса терминала при запуске программы</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="9488621f-b7a3-431e-b949-8cc2257f6305">
+				<Name>ит_ГлавныйМеханик</Name>
+				<Code>00000323234</Code>
+				<Description>Главный механик</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="c8e17991-418d-449c-ab8c-ba59d45d0e2f">
+				<Name>ит_ДоступнаРаботаС_ЗП_КЛ_НаПериод</Name>
+				<Code>00000323247</Code>
+				<Description>Доступна работа с ЗП/КЛ на период</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="859b7a6d-61d6-447a-93c1-6965d530e77e">
+				<Name>ит_ДоступноРедактированиеНеснижаемогоЗапаса</Name>
+				<Code>00000323238</Code>
+				<Description>Доступно редактирование неснижаемого запаса</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="f5f9af07-fd7f-4b8a-aed2-ff2dd0b58217">
+				<Name>ит_ДоступноСозданиеЗаявокПоИсполнителям</Name>
+				<Code>00000323246</Code>
+				<Description>Доступно создание заявок по исполнителям</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="3627d120-d228-4ffa-b946-b93d86918025">
+				<Name>ит_ДоступноУтверждениеНеснижаемогоЗапаса</Name>
+				<Code>00000323239</Code>
+				<Description>Доступно утверждение неснижаемого запаса</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="10d7dfab-43b9-4edb-bcbf-6da79bcbc450">
+				<Name>ит_ДоступноУтверждениеПроизводственныхПоказателей</Name>
+				<Code>00000323249</Code>
+				<Description>Доступно утверждение производственных показателей (ит)</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="2b761008-a941-4141-a712-2b1fbdec7672">
+				<Name>ит_ДоступныНарядыПодразделения</Name>
+				<Code>00000323232</Code>
+				<Description>Доступны наряды подразделения</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="5b616b6f-5f0a-49f6-b0a4-02eca42e782f">
+				<Name>ит_ДоступныСотрудникиПодразделения</Name>
+				<Code>00000323236</Code>
+				<Description>Доступны сотрудники подразделения</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="7a2aeeae-6ac7-4c5f-a444-7f47c2f189cd">
+				<Name>ит_ИспользоватьДляВыбораЕНС</Name>
+				<Code>00000323242</Code>
+				<Description>Использовать для выбора номенклатуры группу ЕНС</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="32e10171-1155-4e54-be8a-c1bbf7d8803d">
+				<Name>ит_ИспользоватьРежимАдминистрирования</Name>
+				<Code>00000323224</Code>
+				<Description>Использовать режим администрирования</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="893c8f54-c250-44e4-b308-e34ca287988e">
+				<Name>ит_ИспользоватьРежимРазработчика</Name>
+				<Code>00000323226</Code>
+				<Description>Использовать режим разработчика</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="e5a6f71e-ea7a-4630-ad48-312efb2643cb">
+				<Name>ит_ИспользоватьРежимТестирования</Name>
+				<Code>00000323223</Code>
+				<Description>Использовать режим тестирования</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="b638960c-8a65-4e8e-8f49-a7d7235d6efa">
+				<Name>ит_НачальникПоЭксплуатацииИРемонтуННК</Name>
+				<Code>00000323241</Code>
+				<Description>Начальник по эксплуатации и ремонту ННК</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="3b2d8a1d-4efa-43e5-91e0-1603558dadca">
+				<Name>ит_ОтправлятьСообщенияПослеСогласования</Name>
+				<Code>00000323237</Code>
+				<Description>Отправлять сообщения после согласования </Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="dcfc0c27-d953-4dc8-bb77-11879efc6335">
+				<Name>итПолучатьОповещенияИзмененияСтатусаБюджетаРемонтов</Name>
+				<Code>00000323250</Code>
+				<Description>Получать оповещения об изменении статуса бюджета ремонтов (ит)</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="ff446859-569b-440f-a253-76eb524f842b">
+				<Name>ит_РазрешеноВнесениеКорректировокСтоимостиДляГодовогоБюджета</Name>
+				<Code>00000323240</Code>
+				<Description>Разрешено внесение корректировок стоимости для годового бюджета</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="9ffc62a9-ad35-4283-a1f8-1f213816ee03">
+				<Name>ит_РазрешеноЗакрытиеПериодаОрганизации</Name>
+				<Code>00000323235</Code>
+				<Description>Разрешено закрытие периода организации</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="8b913b34-ab52-4270-95fb-d94ef92e32c6">
+				<Name>ит_РазрешеноИзменятьОсновнойОР</Name>
+				<Code>00000323245</Code>
+				<Description>Разрешено изменять основной ОР (ит)</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="cd796588-2741-4765-bd31-ad7cc9230bde">
+				<Name>ит_РазрешеноИзменятьПривязкуОРКПеределу</Name>
+				<Code>00000323251</Code>
+				<Description>Разрешено изменять привязку ОР к Переделу (ит)</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="cab9af4e-a6f2-4810-96af-cb7aeaa387f8">
+				<Name>ит_РазрешеноОпределятьОРДляОценкиРемПерсонала</Name>
+				<Code>00000323229</Code>
+				<Description>Разрешено определять объекты для оценки ремонтного персонала</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="961a2154-48ba-44c7-90bc-1fc400c42ea0">
+				<Name>ит_РазрешеноСоздаватьОбъектыРемонта</Name>
+				<Code>00000323243</Code>
+				<Description>Разрешено создавать объекты ремонта</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="59860183-f305-43fd-bce9-7cc77433cace">
+				<Name>ит_РазрешитьРедактированиеЦенВПредложенияхПоставщиков</Name>
+				<Code>00000323244</Code>
+				<Description>Разрешить редактирование цен в предложениях поставщиков</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="55773ccc-e5e6-4681-8d52-0c4307dffed7">
+				<Name>ит_РассылкаПриИзмененииПроизводственныхПоказателей</Name>
+				<Code>00000323230</Code>
+				<Description>Рассылка при изменении производственных показателей</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="da35baea-8a7a-4172-a632-0bef52d93e46">
+				<Name>ит_РецензентАктОРасследовании</Name>
+				<Code>00000323225</Code>
+				<Description>Рецензент (акт о расследовании аварии)</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="131a99eb-a5bb-4b42-8002-3facbf6c6f2d">
+				<Name>ит_СкладОтправитель</Name>
+				<Code>00000323227</Code>
+				<Description>Склад отправитель</Description>
+				<Type>
+					<v8:Type xmlns:d6p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d6p1:CatalogRef.Склады</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="53321874-d1f0-4f60-8b6f-f66258bef633">
+				<Name>ит_СкладПолучатель</Name>
+				<Code>00000323228</Code>
+				<Description>Склад получатель</Description>
+				<Type>
+					<v8:Type xmlns:d6p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d6p1:CatalogRef.Склады</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="fac6a03d-8273-4473-a0eb-0c557718e92b">
+				<Name>ит_СотрудникУправляющейКомпании</Name>
+				<Code>00000323231</Code>
+				<Description>Сотрудник управляющей компании</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="0233f4e1-9652-4af7-b162-492c8fa4c742">
+				<Name>ит_УправлениеПричинамиДемонтажа</Name>
+				<Code>00000323248</Code>
+				<Description>Управление причинами демонтажа (ит)</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="616968fc-77d9-4e48-85d1-ae6ef0f7f6b1">
+				<Name>ит_УтверждениеПлановогоКТИ</Name>
+				<Code>00000323233</Code>
+				<Description>Утверждение планового КТИ</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+		</ChildItems>
+	</Item>
+	<Item id="ef6fd868-f3cf-4e73-aced-29a260520ff4">
+		<Name>ДругиеНастройки</Name>
+		<Code>00000000062</Code>
+		<Description>Другие настройки</Description>
+		<Type/>
+		<IsFolder>true</IsFolder>
+		<ChildItems>
+			<Item id="e276060c-9976-4093-9a0e-53a785546048">
+				<Name>ВыводитьСообщенияВПанельКомментариев</Name>
+				<Code>00000000069</Code>
+				<Description>Выводить сообщения в панель комментариев</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="eaf128cd-1038-4f13-ad2c-ce0ceebe4aa0">
+				<Name>ЗапрашиватьПодтверждениеПриЗакрытии</Name>
+				<Code>00000000045</Code>
+				<Description>Запрашивать подтверждение при закрытии программы</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="63fabbc8-59c7-4d83-a1fb-f3ab3433b091">
+				<Name>ЗапретитьОткрытиеНесколькихСеансов</Name>
+				<Code>00000323218</Code>
+				<Description>Запретить открытие нескольких сеансов</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="811d92ac-bc75-403a-80c6-a975c599820d">
+				<Name>ОсновнаяДатаНачалаОтчетов</Name>
+				<Code>00000000014</Code>
+				<Description>Основная дата начала отчетов</Description>
+				<Type>
+					<v8:Type>xs:dateTime</v8:Type>
+					<v8:DateQualifiers>
+						<v8:DateFractions>Date</v8:DateFractions>
+					</v8:DateQualifiers>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="9dce035e-c2fd-47f9-befe-ad0d5eaa5713">
+				<Name>ОсновнойКаталогФайлов</Name>
+				<Code>00000000018</Code>
+				<Description>Основной каталог файлов пользователя</Description>
+				<Type>
+					<v8:Type>xs:string</v8:Type>
+					<v8:StringQualifiers>
+						<v8:Length>300</v8:Length>
+						<v8:AllowedLength>Variable</v8:AllowedLength>
+					</v8:StringQualifiers>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="0e934dd4-8d40-4e4e-8327-832a572dd5ee">
+				<Name>ПечатьДокументовБезПредварительногоПросмотра</Name>
+				<Code>00000000032</Code>
+				<Description>Печать документов без предварительного просмотра</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="5e5650ce-906e-4068-ac28-b49ad1e016e9">
+				<Name>РасширеннаяФормаНастройкиОтчетов</Name>
+				<Code>00000000099</Code>
+				<Description>Расширенная форма настройки отчетов</Description>
+				<Type>
+					<v8:Type>xs:boolean</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+		</ChildItems>
+	</Item>
+	<Item id="2c286d66-121f-4563-a0fd-cf227f232c18">
+		<Name>МенеджерКонтактов</Name>
+		<Code>00000000100</Code>
+		<Description>Менеджер контактов</Description>
+		<Type/>
+		<IsFolder>true</IsFolder>
+		<ChildItems>
+			<Item id="29a26020-cb7b-46bf-addf-7d61f1411792">
+				<Name>ВстроенныйПочтовыйКлиент</Name>
+				<Code>00000000040</Code>
+				<Description>Встроенный почтовый клиент</Description>
+				<Type/>
+				<IsFolder>true</IsFolder>
+				<ChildItems>
+					<Item id="3951811a-9a75-472f-9ab1-5d0c96bea6fd">
+						<Name>КодировкаПисьмаЭлектроннойПочтыПоУмолчанию</Name>
+						<Code>00000323215</Code>
+						<Description>Кодировка письма электронной почты по умолчанию</Description>
+						<Type>
+							<v8:Type>xs:string</v8:Type>
+							<v8:StringQualifiers>
+								<v8:Length>300</v8:Length>
+								<v8:AllowedLength>Variable</v8:AllowedLength>
+							</v8:StringQualifiers>
+						</Type>
+						<IsFolder>false</IsFolder>
+					</Item>
+					<Item id="dde20bed-8ff9-4660-bb5e-4859ae4ed37c">
+						<Name>КоманднаяСтрокаДляЗапускаВнешнегоХТМЛРедактора</Name>
+						<Code>00000000054</Code>
+						<Description>Командная строка для запуска внешнего редактора HTML-текстов</Description>
+						<Type>
+							<v8:Type>xs:string</v8:Type>
+							<v8:StringQualifiers>
+								<v8:Length>300</v8:Length>
+								<v8:AllowedLength>Variable</v8:AllowedLength>
+							</v8:StringQualifiers>
+						</Type>
+						<IsFolder>false</IsFolder>
+					</Item>
+					<Item id="f4e050be-69a2-4891-ace8-435fcad3e253">
+						<Name>ОсновнаяУчетнаяЗапись</Name>
+						<Code>00000000029</Code>
+						<Description>Учетная запись электронной почты по умолчанию</Description>
+						<Type>
+							<v8:Type xmlns:d8p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d8p1:CatalogRef.УчетныеЗаписиЭлектроннойПочты</v8:Type>
+						</Type>
+						<IsFolder>false</IsFolder>
+					</Item>
+				</ChildItems>
+			</Item>
+		</ChildItems>
+	</Item>
+	<Item id="4b2bf187-42c9-4d6d-8f86-d63fc30575fb">
+		<Name>ОсновныеЗначенияДляПодстановки</Name>
+		<Code>00000000042</Code>
+		<Description>Основные значения для подстановки в документы и справочники</Description>
+		<Type/>
+		<IsFolder>true</IsFolder>
+		<ChildItems>
+			<Item id="c2a38ab7-c64a-4a99-baf5-bd632577315b">
+				<Name>Инициатор</Name>
+				<Code>00000323204</Code>
+				<Description> Инициатор</Description>
+				<Type>
+					<v8:Type>xs:string</v8:Type>
+					<v8:Type xmlns:d6p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d6p1:CatalogRef.Контрагенты</v8:Type>
+					<v8:Type xmlns:d6p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d6p1:CatalogRef.Подразделения</v8:Type>
+					<v8:StringQualifiers>
+						<v8:Length>300</v8:Length>
+						<v8:AllowedLength>Variable</v8:AllowedLength>
+					</v8:StringQualifiers>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="b72c4c82-1290-41bf-8aaf-cf056f2e4c63">
+				<Name>КонтактноеЛицоИнициатора</Name>
+				<Code>00000323205</Code>
+				<Description> Контактное лицо инициатора</Description>
+				<Type>
+					<v8:Type xmlns:d6p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d6p1:CatalogRef.СотрудникиОрганизаций</v8:Type>
+					<v8:Type>xs:string</v8:Type>
+					<v8:Type xmlns:d6p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d6p1:CatalogRef.КонтактныеЛица</v8:Type>
+					<v8:StringQualifiers>
+						<v8:Length>300</v8:Length>
+						<v8:AllowedLength>Variable</v8:AllowedLength>
+					</v8:StringQualifiers>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="ff877f6a-f391-4727-acd3-49a289dd2b81">
+				<Name>ОсновнаяОрганизация</Name>
+				<Code>00000000022</Code>
+				<Description>Основная организация</Description>
+				<Type>
+					<v8:Type xmlns:d6p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d6p1:CatalogRef.Организации</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="fc4c0ded-2d6c-42ef-8a07-6f2e2f948ac3">
+				<Name>ОсновноеПодразделение</Name>
+				<Code>00000000004</Code>
+				<Description>Основное подразделение</Description>
+				<Type>
+					<v8:Type xmlns:d6p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d6p1:CatalogRef.Подразделения</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="5a073d49-48a4-4e40-b7fc-ab61f700f972">
+				<Name>ОсновноеПодразделениеОрганизации</Name>
+				<Code>00000000044</Code>
+				<Description>Основное подразделение организации</Description>
+				<Type>
+					<v8:Type xmlns:d6p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d6p1:CatalogRef.ПодразделенияОрганизаций</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="295a40db-d50c-48a9-9020-459500010144">
+				<Name>ОсновнойКодГородаТелефона</Name>
+				<Code>00000000074</Code>
+				<Description>Основной код города телефона</Description>
+				<Type>
+					<v8:Type>xs:string</v8:Type>
+					<v8:StringQualifiers>
+						<v8:Length>100</v8:Length>
+						<v8:AllowedLength>Variable</v8:AllowedLength>
+					</v8:StringQualifiers>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="f15c8750-2487-4ee6-81ba-514c969a591d">
+				<Name>ОсновнойКодСтраныТелефона</Name>
+				<Code>00000000073</Code>
+				<Description>Основной код страны телефона</Description>
+				<Type>
+					<v8:Type>xs:string</v8:Type>
+					<v8:StringQualifiers>
+						<v8:Length>100</v8:Length>
+						<v8:AllowedLength>Variable</v8:AllowedLength>
+					</v8:StringQualifiers>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+			<Item id="e93229d3-b7e1-4068-aeff-669dcd47097d">
+				<Name>ОсновнойОтветственный</Name>
+				<Code>00000000005</Code>
+				<Description>Основной ответственный</Description>
+				<Type>
+					<v8:Type xmlns:d6p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d6p1:CatalogRef.Пользователи</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
+		</ChildItems>
+	</Item>
+	<Item id="463dc1fd-3eba-473f-8bf3-0306e4449708">
+		<Name>ГрафикРаботы</Name>
+		<Code>00000000019</Code>
+		<Description>График работы</Description>
+		<Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.ГрафикиРаботы</v8:Type>
+		</Type>
+		<IsFolder>false</IsFolder>
+	</Item>
+	<Item id="e77be319-e0b8-4f8c-85c8-1db89f3c3bed">
+		<Name>ТипОповещения</Name>
+		<Code>00000323214</Code>
+		<Description>Тип оповещения</Description>
+		<Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.торо_ТипОповещения</v8:Type>
+		</Type>
+		<IsFolder>false</IsFolder>
+	</Item>
+</PredefinedData>

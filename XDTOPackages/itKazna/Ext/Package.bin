@@ -1,0 +1,19 @@
+﻿<package xmlns="http://v8.1c.ru/8.1/xdto" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" targetNamespace="itKazna">
+	<valueType name="ХранилищеЗначений" itemType="xs:string"/>
+	<objectType name="ОтветМероприятиеИП">
+		<property name="Успешно" type="xs:boolean"/>
+		<property name="ОписаниеОшибки" type="xs:string"/>
+	</objectType>
+	<objectType name="МероприятиеИП">
+		<property name="Код" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+		<property name="Владелец" type="xs:string"/>
+		<property name="Раздел" type="xs:string"/>
+		<property name="ПериодИнветиционнойПрограммы" type="xs:integer"/>
+		<property name="СуммаМероприятия" type="xs:decimal"/>
+		<property name="Корректировка" type="xs:decimal"/>
+	</objectType>
+	<objectType name="ФормированиеОтчетов">
+		<property xmlns:d3p1="itKazna" name="Таблица" type="d3p1:ХранилищеЗначений"/>
+	</objectType>
+</package>

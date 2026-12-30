@@ -1,0 +1,133 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Родитель" id="10">
+			<DataPath>Объект.Parent</DataPath>
+			<ContextMenu name="РодительКонтекстноеМеню" id="11"/>
+			<ExtendedTooltip name="РодительРасширеннаяПодсказка" id="12"/>
+		</InputField>
+		<InputField name="Код" id="1">
+			<DataPath>Объект.Code</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="КодКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="КодРасширеннаяПодсказка" id="3"/>
+		</InputField>
+		<InputField name="Наименование" id="4">
+			<DataPath>Объект.Description</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="6"/>
+		</InputField>
+		<InputField name="Организация" id="13">
+			<DataPath>Объект.Организация</DataPath>
+			<ContextMenu name="ОрганизацияКонтекстноеМеню" id="14"/>
+			<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="15"/>
+		</InputField>
+		<InputField name="УровеньЗакупочнойКомиссии" id="7">
+			<DataPath>Объект.УровеньЗакупочнойКомиссии</DataPath>
+			<ContextMenu name="УровеньЗакупочнойКомиссииКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="УровеньЗакупочнойКомиссииРасширеннаяПодсказка" id="9"/>
+		</InputField>
+		<UsualGroup name="ГруппаПараметрыЭТП" id="34">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа параметры ЭТП</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа параметры ЭТП</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаПараметрыЭТПРасширеннаяПодсказка" id="35"/>
+			<ChildItems>
+				<InputField name="ПользовательБ2Б" id="28">
+					<DataPath>Объект.ПользовательБ2Б</DataPath>
+					<Visible>false</Visible>
+					<ContextMenu name="ПользовательБ2БКонтекстноеМеню" id="29"/>
+					<ExtendedTooltip name="ПользовательБ2БРасширеннаяПодсказка" id="30"/>
+				</InputField>
+				<InputField name="ПарольБ2Б" id="31">
+					<DataPath>Объект.ПарольБ2Б</DataPath>
+					<Visible>false</Visible>
+					<ContextMenu name="ПарольБ2БКонтекстноеМеню" id="32"/>
+					<ExtendedTooltip name="ПарольБ2БРасширеннаяПодсказка" id="33"/>
+				</InputField>
+				<InputField name="Телефон" id="16">
+					<DataPath>Объект.Телефон</DataPath>
+					<ContextMenu name="ТелефонКонтекстноеМеню" id="17"/>
+					<ExtendedTooltip name="ТелефонРасширеннаяПодсказка" id="18"/>
+				</InputField>
+				<InputField name="Почта" id="19">
+					<DataPath>Объект.Почта</DataPath>
+					<ContextMenu name="ПочтаКонтекстноеМеню" id="20"/>
+					<ExtendedTooltip name="ПочтаРасширеннаяПодсказка" id="21"/>
+				</InputField>
+				<InputField name="ФактическийАдрес" id="22">
+					<DataPath>Объект.ФактическийАдрес</DataPath>
+					<ContextMenu name="ФактическийАдресКонтекстноеМеню" id="23"/>
+					<ExtendedTooltip name="ФактическийАдресРасширеннаяПодсказка" id="24"/>
+				</InputField>
+				<InputField name="ПочтовыйАдрес" id="25">
+					<DataPath>Объект.ПочтовыйАдрес</DataPath>
+					<ContextMenu name="ПочтовыйАдресКонтекстноеМеню" id="26"/>
+					<ExtendedTooltip name="ПочтовыйАдресРасширеннаяПодсказка" id="27"/>
+				</InputField>
+				<UsualGroup name="Группа1" id="42">
+					<Group>Horizontal</Group>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="43"/>
+					<ChildItems>
+						<InputField name="ОтветственныйПользовательИД" id="36">
+							<DataPath>Объект.ОтветственныйПользовательИД</DataPath>
+							<Width>40</Width>
+							<ListChoiceMode>true</ListChoiceMode>
+							<ContextMenu name="ОтветственныйПользовательИДКонтекстноеМеню" id="37"/>
+							<ExtendedTooltip name="ОтветственныйПользовательИДРасширеннаяПодсказка" id="38"/>
+							<Events>
+								<Event name="OnChange">ОтветственныйПользовательИДПриИзменении</Event>
+							</Events>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="Группа2" id="44">
+					<Group>Horizontal</Group>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="45"/>
+					<ChildItems>
+						<InputField name="МестоПоставкиИД" id="39">
+							<DataPath>Объект.МестоПоставкиИД</DataPath>
+							<Width>40</Width>
+							<ListChoiceMode>true</ListChoiceMode>
+							<ContextMenu name="МестоПоставкиИДКонтекстноеМеню" id="40"/>
+							<ExtendedTooltip name="МестоПоставкиИДРасширеннаяПодсказка" id="41"/>
+							<Events>
+								<Event name="OnChange">МестоПоставкиИДПриИзменении</Event>
+							</Events>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.этпОрганизаторыЗакупки</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+	</Attributes>
+</Form>

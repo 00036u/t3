@@ -1,0 +1,571 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ID</dataPath>
+			<field>ID</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВыполненоГл</dataPath>
+			<field>ВыполненоГл</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВыполненоПодч</dataPath>
+			<field>ВыполненоПодч</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>% Выполненных работ</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДокументОснование</dataPath>
+			<field>ДокументОснование</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Заявка</dataPath>
+			<field>Заявка</field>
+			<role>
+				<dcscom:periodNumber>1</dcscom:periodNumber>
+				<dcscom:periodType>Main</dcscom:periodType>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НарядНаВыполнениеРемонтныхРабот</dataPath>
+			<field>НарядНаВыполнениеРемонтныхРабот</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НужноВыполнитьГл</dataPath>
+			<field>НужноВыполнитьГл</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НужноВыполнитьПодч</dataPath>
+			<field>НужноВыполнитьПодч</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>% Не выполненных работ</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>РаспределеноГл</dataPath>
+			<field>РаспределеноГл</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>РаспределеноПодч</dataPath>
+			<field>РаспределеноПодч</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>% Распределенных работ</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>РемонтнаяРабота</dataPath>
+			<field>РемонтнаяРабота</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>РемонтнаяРаботаВерхнегоУровня</dataPath>
+			<field>РемонтнаяРаботаВерхнегоУровня</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Технологическая карта</v8:content>
+				</v8:item>
+			</title>
+			<useRestriction>
+				<group>true</group>
+			</useRestriction>
+			<attributeUseRestriction>
+				<group>true</group>
+			</attributeUseRestriction>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>РемонтнаяРаботаПодчиненная</dataPath>
+			<field>РемонтнаяРаботаПодчиненная</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Ремонтные работы</v8:content>
+				</v8:item>
+			</title>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>РемонтыОборудования_ID</dataPath>
+			<field>РемонтыОборудования_ID</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Родитель_ID</dataPath>
+			<field>Родитель_ID</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидРемонта</dataPath>
+			<field>ВидРемонта</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОбъектРемонта</dataPath>
+			<field>ОбъектРемонта</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДатаНачала</dataPath>
+			<field>ДатаНачала</field>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ
+	торо_СостояниеРемонтныхРабот.Регистратор КАК Заявка,
+	торо_СостояниеРемонтныхРабот.РемонтнаяРабота КАК РемонтнаяРаботаВерхнегоУровня,
+	ЕСТЬNULL(торо_СостояниеРемонтныхРабот.ПроцентНевыполненныхРабот, 0) КАК НужноВыполнитьГл,
+	торо_СостояниеРемонтныхРабот.ID КАК IDГл,
+	торо_СостояниеРемонтныхРабот1.РемонтнаяРабота КАК РемонтнаяРаботаПодчиненная,
+	ЕСТЬNULL(торо_СостояниеРемонтныхРабот1.ПроцентНевыполненныхРабот, 0) КАК НужноВыполнитьПодч,
+	торо_СостояниеРемонтныхРабот1.ID КАК IDподч,
+	торо_СостояниеРемонтныхРабот1.Родитель_ID,
+	торо_Ремонты.ОбъектРемонта,
+	торо_Ремонты.ВидРемонта,
+	торо_Ремонты.ДатаНачалаПлан
+ПОМЕСТИТЬ РаботыПоЗаявкам
+ИЗ
+	РегистрНакопления.торо_СостояниеРемонтныхРабот КАК торо_СостояниеРемонтныхРабот
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрНакопления.торо_СостояниеРемонтныхРабот КАК торо_СостояниеРемонтныхРабот1
+		ПО торо_СостояниеРемонтныхРабот.ID = торо_СостояниеРемонтныхРабот1.Родитель_ID
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.торо_Ремонты КАК торо_Ремонты
+		ПО торо_СостояниеРемонтныхРабот.РемонтыОборудования_ID = торо_Ремонты.ID
+			И (торо_Ремонты.Регистратор ССЫЛКА Документ.торо_ЗаявкаНаРемонт)
+ГДЕ
+	торо_СостояниеРемонтныхРабот.Родитель_ID = ""
+	И торо_СостояниеРемонтныхРабот.Регистратор ССЫЛКА Документ.торо_ЗаявкаНаРемонт
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	РаботыПоЗаявкам.Заявка,
+	РаботыПоЗаявкам.РемонтнаяРаботаВерхнегоУровня,
+	РаботыПоЗаявкам.РемонтнаяРаботаПодчиненная,
+	РаботыПоЗаявкам.НужноВыполнитьГл,
+	РаботыПоЗаявкам.НужноВыполнитьПодч,
+	ЕСТЬNULL(торо_ВыполняемыеРемонтныеРаботы.ПроцентНевыполненныхРаботОстаток, 0) КАК РаспределеноГл,
+	ЕСТЬNULL(торо_ВыполняемыеРемонтныеРаботы1.ПроцентНевыполненныхРаботОстаток, 0) КАК РаспределеноПодч,
+	ВЫБОР
+		КОГДА НЕ торо_ВыполненныеЭтапыРемонтныхРабот.Регистратор ЕСТЬ NULL 
+			ТОГДА РаботыПоЗаявкам.НужноВыполнитьГл
+		ИНАЧЕ РаботыПоЗаявкам.НужноВыполнитьГл * торо_ПроцентыВыполненныхРабот.ПроцентНевыполненныхРабот / 100
+	КОНЕЦ КАК ВыполненоГл,
+	ВЫБОР
+		КОГДА НЕ торо_ВыполненныеЭтапыРемонтныхРабот.Регистратор ЕСТЬ NULL 
+			ТОГДА РаботыПоЗаявкам.НужноВыполнитьПодч
+		ИНАЧЕ РаботыПоЗаявкам.НужноВыполнитьПодч * торо_ПроцентыВыполненныхРабот1.ПроцентНевыполненныхРабот / 100
+	КОНЕЦ КАК ВыполненоПодч,
+	РаботыПоЗаявкам.IDподч,
+	РаботыПоЗаявкам.ОбъектРемонта,
+	РаботыПоЗаявкам.ВидРемонта,
+	ВЫБОР
+		КОГДА торо_ВыполняемыеРемонтныеРаботы.НарядНаВыполнениеРемонтныхРабот = НЕОПРЕДЕЛЕНО
+				ИЛИ торо_ВыполняемыеРемонтныеРаботы.НарядНаВыполнениеРемонтныхРабот ЕСТЬ NULL 
+				ИЛИ торо_ВыполняемыеРемонтныеРаботы.НарядНаВыполнениеРемонтныхРабот = ЗНАЧЕНИЕ(Документ.торо_НарядНаВыполнениеРемонтныхРабот.ПустаяСсылка)
+			ТОГДА ЛОЖЬ
+		ИНАЧЕ ИСТИНА
+	КОНЕЦ КАК Наряд,
+	РаботыПоЗаявкам.ДатаНачалаПлан
+ПОМЕСТИТЬ ИтоговаяТаб
+ИЗ
+	РаботыПоЗаявкам КАК РаботыПоЗаявкам
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрНакопления.торо_ВыполняемыеРемонтныеРаботы.Остатки КАК торо_ВыполняемыеРемонтныеРаботы
+		ПО РаботыПоЗаявкам.IDГл = торо_ВыполняемыеРемонтныеРаботы.ID
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрНакопления.торо_ВыполняемыеРемонтныеРаботы.Остатки КАК торо_ВыполняемыеРемонтныеРаботы1
+		ПО РаботыПоЗаявкам.IDподч = торо_ВыполняемыеРемонтныеРаботы1.ID
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрНакопления.торо_ВыполненныеЭтапыРемонтныхРабот КАК торо_ВыполненныеЭтапыРемонтныхРабот
+		ПО РаботыПоЗаявкам.IDГл = торо_ВыполненныеЭтапыРемонтныхРабот.ID
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрНакопления.торо_ПроцентыВыполненныхРабот КАК торо_ПроцентыВыполненныхРабот
+		ПО РаботыПоЗаявкам.IDГл = торо_ПроцентыВыполненныхРабот.ID
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрНакопления.торо_ПроцентыВыполненныхРабот КАК торо_ПроцентыВыполненныхРабот1
+		ПО РаботыПоЗаявкам.IDподч = торо_ПроцентыВыполненныхРабот1.ID
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ИтоговаяТаб.Заявка,
+	ИтоговаяТаб.РемонтнаяРаботаВерхнегоУровня,
+	ИтоговаяТаб.РемонтнаяРаботаПодчиненная,
+	ИтоговаяТаб.НужноВыполнитьГл,
+	ИтоговаяТаб.НужноВыполнитьПодч,
+	ВЫБОР
+		КОГДА ИтоговаяТаб.Наряд
+			ТОГДА ИтоговаяТаб.РаспределеноГл
+		ИНАЧЕ ИтоговаяТаб.РаспределеноГл * ИтоговаяТаб.НужноВыполнитьГл / 100
+	КОНЕЦ КАК РаспределеноГл,
+	ВЫБОР
+		КОГДА ИтоговаяТаб.Наряд
+			ТОГДА ИтоговаяТаб.РаспределеноПодч
+		ИНАЧЕ ИтоговаяТаб.РаспределеноПодч * ИтоговаяТаб.НужноВыполнитьПодч / 100
+	КОНЕЦ КАК РаспределеноПодч,
+	ИтоговаяТаб.ВыполненоГл,
+	СРЕДНЕЕ(ЕСТЬNULL(ИтоговаяТаб.ВыполненоПодч, торо_ПроцентыВыполненныхРабот.ПроцентНевыполненныхРабот * ИтоговаяТаб.НужноВыполнитьПодч / 100)) КАК ВыполненоПодч,
+	ИтоговаяТаб.ОбъектРемонта,
+	ИтоговаяТаб.ВидРемонта,
+	ИтоговаяТаб.ДатаНачалаПлан
+ПОМЕСТИТЬ Таб
+ИЗ
+	ИтоговаяТаб КАК ИтоговаяТаб
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрНакопления.торо_СостояниеРемонтныхРабот КАК торо_СостояниеРемонтныхРабот
+			ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрНакопления.торо_ПроцентыВыполненныхРабот КАК торо_ПроцентыВыполненныхРабот
+			ПО торо_СостояниеРемонтныхРабот.ID = торо_ПроцентыВыполненныхРабот.ID
+		ПО ИтоговаяТаб.IDподч = торо_СостояниеРемонтныхРабот.Родитель_ID
+
+СГРУППИРОВАТЬ ПО
+	ИтоговаяТаб.Заявка,
+	ИтоговаяТаб.РемонтнаяРаботаВерхнегоУровня,
+	ИтоговаяТаб.РемонтнаяРаботаПодчиненная,
+	ИтоговаяТаб.НужноВыполнитьГл,
+	ИтоговаяТаб.НужноВыполнитьПодч,
+	ИтоговаяТаб.ВыполненоГл,
+	ИтоговаяТаб.ОбъектРемонта,
+	ИтоговаяТаб.ВидРемонта,
+	ВЫБОР
+		КОГДА ИтоговаяТаб.Наряд
+			ТОГДА ИтоговаяТаб.РаспределеноГл
+		ИНАЧЕ ИтоговаяТаб.РаспределеноГл * ИтоговаяТаб.НужноВыполнитьГл / 100
+	КОНЕЦ,
+	ВЫБОР
+		КОГДА ИтоговаяТаб.Наряд
+			ТОГДА ИтоговаяТаб.РаспределеноПодч
+		ИНАЧЕ ИтоговаяТаб.РаспределеноПодч * ИтоговаяТаб.НужноВыполнитьПодч / 100
+	КОНЕЦ,
+	ИтоговаяТаб.ДатаНачалаПлан
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	Таб.Заявка,
+	Таб.ОбъектРемонта,
+	Таб.ВидРемонта,
+	Таб.РемонтнаяРаботаВерхнегоУровня,
+	Таб.РемонтнаяРаботаПодчиненная,
+	ВЫБОР
+		КОГДА Таб.РаспределеноГл &lt;&gt; 0
+			ТОГДА Таб.НужноВыполнитьГл - Таб.РаспределеноГл
+		КОГДА ЕСТЬNULL(Таб.ВыполненоГл, Таб.ВыполненоПодч / Таб.НужноВыполнитьПодч * Таб.НужноВыполнитьГл) &lt;&gt; 0
+			ТОГДА Таб.НужноВыполнитьГл - ЕСТЬNULL(Таб.ВыполненоГл, Таб.ВыполненоПодч / Таб.НужноВыполнитьПодч * Таб.НужноВыполнитьГл)
+		ИНАЧЕ Таб.НужноВыполнитьГл
+	КОНЕЦ КАК НужноВыполнитьГл,
+	ВЫБОР
+		КОГДА Таб.РаспределеноПодч &lt;&gt; 0
+			ТОГДА Таб.НужноВыполнитьПодч - Таб.РаспределеноПодч
+		КОГДА ЕСТЬNULL(Таб.ВыполненоПодч, 0) &lt;&gt; 0
+			ТОГДА Таб.НужноВыполнитьПодч - ЕСТЬNULL(Таб.ВыполненоПодч, 0)
+		ИНАЧЕ Таб.НужноВыполнитьПодч
+	КОНЕЦ КАК НужноВыполнитьПодч,
+	ВЫБОР
+		КОГДА ЕСТЬNULL(Таб.ВыполненоГл, Таб.ВыполненоПодч / Таб.НужноВыполнитьПодч * Таб.НужноВыполнитьГл) &lt;&gt; 0
+			ТОГДА Таб.НужноВыполнитьГл - ЕСТЬNULL(Таб.ВыполненоГл, Таб.ВыполненоПодч / Таб.НужноВыполнитьПодч * Таб.НужноВыполнитьГл)
+		ИНАЧЕ Таб.РаспределеноГл
+	КОНЕЦ КАК РаспределеноГл,
+	ВЫБОР
+		КОГДА ЕСТЬNULL(Таб.ВыполненоПодч, 0) &lt;&gt; 0
+			ТОГДА Таб.НужноВыполнитьПодч - ЕСТЬNULL(Таб.ВыполненоПодч, 0)
+		ИНАЧЕ Таб.РаспределеноПодч
+	КОНЕЦ КАК РаспределеноПодч,
+	ЕСТЬNULL(Таб.ВыполненоГл, Таб.ВыполненоПодч / Таб.НужноВыполнитьПодч * Таб.НужноВыполнитьГл) КАК ВыполненоГл,
+	ЕСТЬNULL(Таб.ВыполненоПодч, 0) КАК ВыполненоПодч,
+	Таб.ДатаНачалаПлан КАК ДатаНачала
+ИЗ
+	Таб КАК Таб</query>
+	</dataSet>
+	<totalField>
+		<dataPath>ВыполненоПодч</dataPath>
+		<expression>Среднее(ВыполненоГл)</expression>
+		<group>РемонтнаяРаботаВерхнегоУровня</group>
+	</totalField>
+	<totalField>
+		<dataPath>РаспределеноПодч</dataPath>
+		<expression>Среднее(РаспределеноГл)</expression>
+		<group>РемонтнаяРаботаВерхнегоУровня</group>
+	</totalField>
+	<totalField>
+		<dataPath>НужноВыполнитьПодч</dataPath>
+		<expression>Среднее(НужноВыполнитьГл)</expression>
+		<group>РемонтнаяРаботаВерхнегоУровня</group>
+	</totalField>
+	<totalField>
+		<dataPath>ВыполненоПодч</dataPath>
+		<expression>Сумма(ВычислитьВыражениеСГруппировкойМассив("Среднее(ВыполненоГл)", "РемонтнаяРаботаВерхнегоУровня"))</expression>
+		<group>ВидРемонта</group>
+		<group>ДатаНачала</group>
+		<group>ОбъектРемонта</group>
+	</totalField>
+	<totalField>
+		<dataPath>НужноВыполнитьПодч</dataPath>
+		<expression>Сумма(ВычислитьВыражениеСГруппировкойМассив("Среднее(НужноВыполнитьГл)", "РемонтнаяРаботаВерхнегоУровня"))</expression>
+		<group>ВидРемонта</group>
+		<group>ДатаНачала</group>
+		<group>ОбъектРемонта</group>
+	</totalField>
+	<totalField>
+		<dataPath>РаспределеноПодч</dataPath>
+		<expression>Сумма(ВычислитьВыражениеСГруппировкойМассив("Среднее(РаспределеноГл)", "РемонтнаяРаботаВерхнегоУровня"))</expression>
+		<group>ВидРемонта</group>
+		<group>ДатаНачала</group>
+		<group>ОбъектРемонта</group>
+	</totalField>
+	<totalField>
+		<dataPath>ВыполненоПодч</dataPath>
+		<expression>ВыполненоПодч</expression>
+		<group>РемонтнаяРаботаПодчиненная</group>
+	</totalField>
+	<totalField>
+		<dataPath>НужноВыполнитьПодч</dataPath>
+		<expression>НужноВыполнитьПодч</expression>
+		<group>РемонтнаяРаботаПодчиненная</group>
+	</totalField>
+	<totalField>
+		<dataPath>РаспределеноПодч</dataPath>
+		<expression>РаспределеноПодч</expression>
+		<group>РемонтнаяРаботаПодчиненная</group>
+	</totalField>
+	<totalField>
+		<dataPath>ВыполненоПодч</dataPath>
+		<expression>100*Сумма(ВычислитьВыражениеСГруппировкойМассив("Среднее(ВыполненоГл)", "РемонтнаяРаботаВерхнегоУровня"))/ (Сумма(ВычислитьВыражениеСГруппировкойМассив("Среднее(ВыполненоГл)", "РемонтнаяРаботаВерхнегоУровня")) +Сумма(ВычислитьВыражениеСГруппировкойМассив("Среднее(НужноВыполнитьГл)", "РемонтнаяРаботаВерхнегоУровня")) + Сумма(ВычислитьВыражениеСГруппировкойМассив("Среднее(РаспределеноГл)", "РемонтнаяРаботаВерхнегоУровня")))</expression>
+	</totalField>
+	<totalField>
+		<dataPath>НужноВыполнитьПодч</dataPath>
+		<expression>100*Сумма(ВычислитьВыражениеСГруппировкойМассив("Среднее(НужноВыполнитьГл)", "РемонтнаяРаботаВерхнегоУровня")) / (Сумма(ВычислитьВыражениеСГруппировкойМассив("Среднее(ВыполненоГл)", "РемонтнаяРаботаВерхнегоУровня")) +Сумма(ВычислитьВыражениеСГруппировкойМассив("Среднее(НужноВыполнитьГл)", "РемонтнаяРаботаВерхнегоУровня")) + Сумма(ВычислитьВыражениеСГруппировкойМассив("Среднее(РаспределеноГл)", "РемонтнаяРаботаВерхнегоУровня")))</expression>
+	</totalField>
+	<totalField>
+		<dataPath>РаспределеноПодч</dataPath>
+		<expression>100*Сумма(ВычислитьВыражениеСГруппировкойМассив("Среднее(РаспределеноГл)", "РемонтнаяРаботаВерхнегоУровня"))/ (Сумма(ВычислитьВыражениеСГруппировкойМассив("Среднее(ВыполненоГл)", "РемонтнаяРаботаВерхнегоУровня")) +Сумма(ВычислитьВыражениеСГруппировкойМассив("Среднее(НужноВыполнитьГл)", "РемонтнаяРаботаВерхнегоУровня")) + Сумма(ВычислитьВыражениеСГруппировкойМассив("Среднее(РаспределеноГл)", "РемонтнаяРаботаВерхнегоУровня")))</expression>
+	</totalField>
+	<totalField>
+		<dataPath>НужноВыполнитьПодч</dataPath>
+		<expression>Сумма(ВычислитьВыражениеСГруппировкойМассив("НужноВыполнитьГл", "ОбъектРемонта, ВидРемонта, ДатаНачала, РемонтнаяРаботаВерхнегоУровня"))</expression>
+		<group>Заявка</group>
+	</totalField>
+	<totalField>
+		<dataPath>ВыполненоПодч</dataPath>
+		<expression>Сумма(ВычислитьВыражениеСГруппировкойМассив("ВыполненоГл", "ОбъектРемонта, ВидРемонта, ДатаНачала, РемонтнаяРаботаВерхнегоУровня"))</expression>
+		<group>Заявка</group>
+	</totalField>
+	<totalField>
+		<dataPath>РаспределеноПодч</dataPath>
+		<expression>Сумма(ВычислитьВыражениеСГруппировкойМассив("РаспределеноГл", "ОбъектРемонта, ВидРемонта, ДатаНачала, РемонтнаяРаботаВерхнегоУровня"))</expression>
+		<group>Заявка</group>
+	</totalField>
+	<parameter>
+		<name>Период</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Заявка</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ОбъектРемонта</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ВидРемонта</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>РемонтнаяРаботаВерхнегоУровня</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>РемонтнаяРаботаПодчиненная</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>НужноВыполнитьПодч</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>РаспределеноПодч</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ВыполненоПодч</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:conditionalAppearance>
+				<dcsset:item>
+					<dcsset:selection>
+						<dcsset:item>
+							<dcsset:field>ВыполненоПодч</dcsset:field>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:field>НужноВыполнитьПодч</dcsset:field>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:field>РаспределеноПодч</dcsset:field>
+						</dcsset:item>
+					</dcsset:selection>
+					<dcsset:filter/>
+					<dcsset:appearance>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>Формат</dcscor:parameter>
+							<dcscor:value xsi:type="v8:LocalStringType">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>ЧЦ=5; ЧДЦ=2</v8:content>
+								</v8:item>
+							</dcscor:value>
+						</dcscor:item>
+					</dcsset:appearance>
+				</dcsset:item>
+			</dcsset:conditionalAppearance>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ТипДиаграммы</dcscor:parameter>
+					<dcscor:value xsi:type="v8ui:ChartType">Pie3D</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Заголовок</dcscor:parameter>
+					<dcscor:value xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Отчет "Выполнение работ по сметам ремонта (заявкам на ремонт)"</v8:content>
+						</v8:item>
+					</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:groupItems>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>Заявка</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+				</dcsset:groupItems>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+				<dcsset:item xsi:type="dcsset:StructureItemGroup">
+					<dcsset:groupItems>
+						<dcsset:item xsi:type="dcsset:GroupItemField">
+							<dcsset:field>ОбъектРемонта</dcsset:field>
+							<dcsset:groupType>Items</dcsset:groupType>
+							<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+							<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+							<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:GroupItemField">
+							<dcsset:field>ВидРемонта</dcsset:field>
+							<dcsset:groupType>Items</dcsset:groupType>
+							<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+							<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+							<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:GroupItemField">
+							<dcsset:field>ДатаНачала</dcsset:field>
+							<dcsset:groupType>Items</dcsset:groupType>
+							<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+							<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+							<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+						</dcsset:item>
+					</dcsset:groupItems>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+					</dcsset:selection>
+					<dcsset:item xsi:type="dcsset:StructureItemGroup">
+						<dcsset:groupItems>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>РемонтнаяРаботаВерхнегоУровня</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+						</dcsset:groupItems>
+						<dcsset:order>
+							<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+						</dcsset:order>
+						<dcsset:selection>
+							<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+						</dcsset:selection>
+						<dcsset:item xsi:type="dcsset:StructureItemGroup">
+							<dcsset:groupItems>
+								<dcsset:item xsi:type="dcsset:GroupItemField">
+									<dcsset:field>РемонтнаяРаботаПодчиненная</dcsset:field>
+									<dcsset:groupType>Items</dcsset:groupType>
+									<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+									<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+									<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+								</dcsset:item>
+							</dcsset:groupItems>
+							<dcsset:order>
+								<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+							</dcsset:order>
+							<dcsset:selection>
+								<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+							</dcsset:selection>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:item>
+			</dcsset:item>
+			<dcsset:item xsi:type="dcsset:StructureItemChart">
+				<dcsset:use>false</dcsset:use>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+				<dcsset:conditionalAppearance>
+					<dcsset:item>
+						<dcsset:selection>
+							<dcsset:item>
+								<dcsset:field>ВыполненоПодч</dcsset:field>
+							</dcsset:item>
+							<dcsset:item>
+								<dcsset:field>НужноВыполнитьПодч</dcsset:field>
+							</dcsset:item>
+							<dcsset:item>
+								<dcsset:field>РаспределеноПодч</dcsset:field>
+							</dcsset:item>
+						</dcsset:selection>
+						<dcsset:filter/>
+						<dcsset:appearance>
+							<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+								<dcscor:parameter>Формат</dcscor:parameter>
+								<dcscor:value xsi:type="v8:LocalStringType">
+									<v8:item>
+										<v8:lang>ru</v8:lang>
+										<v8:content>ЧЦ=5; ЧДЦ=2</v8:content>
+									</v8:item>
+								</dcscor:value>
+							</dcscor:item>
+						</dcsset:appearance>
+					</dcsset:item>
+				</dcsset:conditionalAppearance>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

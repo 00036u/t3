@@ -1,0 +1,695 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаЗаполнитьПоИНН" id="101">
+				<Type>CommandBarButton</Type>
+				<Representation>PictureAndText</Representation>
+				<CommandName>Form.Command.ЗаполнитьПоИНН</CommandName>
+				<Font ref="style:NormalTextFont" kind="StyleItem"/>
+				<Picture>
+					<xr:Ref>CommonPicture.ЗаполнитьФорму</xr:Ref>
+					<xr:LoadTransparent>true</xr:LoadTransparent>
+				</Picture>
+				<ExtendedTooltip name="ФормаЗаполнитьПоИННРасширеннаяПодсказка" id="102"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="BeforeClose">ПередЗакрытием</Event>
+		<Event name="BeforeWrite">ПередЗаписью</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="BeforeWriteAtServer">ПередЗаписьюНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаРеквизиты" id="166">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Реквизиты</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа реквизиты</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаРеквизитыРасширеннаяПодсказка" id="167"/>
+			<ChildItems>
+				<UsualGroup name="НаименованиеКод" id="31">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Наименование код</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Наименование код</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Horizontal</Group>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="НаименованиеКодРасширеннаяПодсказка" id="32"/>
+					<ChildItems>
+						<InputField name="Наименование" id="4">
+							<DataPath>Объект.Description</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
+							<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="6"/>
+						</InputField>
+						<InputField name="Код" id="1">
+							<DataPath>Объект.Code</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="КодКонтекстноеМеню" id="2"/>
+							<ExtendedTooltip name="КодРасширеннаяПодсказка" id="3"/>
+						</InputField>
+						<CheckBoxField name="ВАрхиве" id="230">
+							<DataPath>Объект.ВАрхиве</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ВАрхивеКонтекстноеМеню" id="231"/>
+							<ExtendedTooltip name="ВАрхивеРасширеннаяПодсказка" id="232"/>
+						</CheckBoxField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ВидПокупательПоставщик" id="33">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Вид покупатель поставщик</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Вид покупатель поставщик</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Horizontal</Group>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ВидПокупательПоставщикРасширеннаяПодсказка" id="34"/>
+					<ChildItems>
+						<InputField name="ЮрФизЛицо" id="22">
+							<DataPath>Объект.ЮрФизЛицо</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Вид</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ЮрФизЛицоКонтекстноеМеню" id="23"/>
+							<ExtendedTooltip name="ЮрФизЛицоРасширеннаяПодсказка" id="24"/>
+						</InputField>
+						<CheckBoxField name="НеЯвляетсяРезидентом" id="179">
+							<DataPath>Объект.НеЯвляетсяРезидентом</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="НеЯвляетсяРезидентомКонтекстноеМеню" id="180"/>
+							<ExtendedTooltip name="НеЯвляетсяРезидентомРасширеннаяПодсказка" id="181"/>
+						</CheckBoxField>
+						<CheckBoxField name="Покупатель" id="25">
+							<DataPath>Объект.Покупатель</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ПокупательКонтекстноеМеню" id="26"/>
+							<ExtendedTooltip name="ПокупательРасширеннаяПодсказка" id="27"/>
+						</CheckBoxField>
+						<CheckBoxField name="Поставщик" id="28">
+							<DataPath>Объект.Поставщик</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ПоставщикКонтекстноеМеню" id="29"/>
+							<ExtendedTooltip name="ПоставщикРасширеннаяПодсказка" id="30"/>
+						</CheckBoxField>
+					</ChildItems>
+				</UsualGroup>
+				<InputField name="Характеристика" id="176">
+					<DataPath>Объект.Характеристика</DataPath>
+					<ContextMenu name="ХарактеристикаКонтекстноеМеню" id="177"/>
+					<ExtendedTooltip name="ХарактеристикаРасширеннаяПодсказка" id="178"/>
+				</InputField>
+				<InputField name="НаименованиеПолное" id="16">
+					<DataPath>Объект.НаименованиеПолное</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НаименованиеПолноеКонтекстноеМеню" id="17"/>
+					<ExtendedTooltip name="НаименованиеПолноеРасширеннаяПодсказка" id="18"/>
+				</InputField>
+				<InputField name="Родитель" id="7">
+					<DataPath>Объект.Parent</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа контрагентов</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РодительКонтекстноеМеню" id="8"/>
+					<ExtendedTooltip name="РодительРасширеннаяПодсказка" id="9"/>
+				</InputField>
+				<UsualGroup name="ИННКПП" id="35">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ИННКПП</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ИННКПП</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Horizontal</Group>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ИННКППРасширеннаяПодсказка" id="36"/>
+					<ChildItems>
+						<InputField name="ИНН" id="10">
+							<DataPath>Объект.ИНН</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ИННКонтекстноеМеню" id="11"/>
+							<ExtendedTooltip name="ИННРасширеннаяПодсказка" id="12"/>
+						</InputField>
+						<InputField name="КПП" id="13">
+							<DataPath>Объект.КПП</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="КППКонтекстноеМеню" id="14"/>
+							<ExtendedTooltip name="КППРасширеннаяПодсказка" id="15"/>
+						</InputField>
+						<InputField name="КодПоОКПО" id="19">
+							<DataPath>Объект.КодПоОКПО</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="КодПоОКПОКонтекстноеМеню" id="20"/>
+							<ExtendedTooltip name="КодПоОКПОРасширеннаяПодсказка" id="21"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="ОсновнойБанковскийСчет" id="168">
+			<DataPath>Объект.ОсновнойБанковскийСчет</DataPath>
+			<ChoiceParameterLinks>
+				<xr:Link>
+					<xr:Name>Отбор.Владелец</xr:Name>
+					<xr:DataPath xsi:type="xs:string">Объект.Ref</xr:DataPath>
+					<xr:ValueChange>Clear</xr:ValueChange>
+				</xr:Link>
+			</ChoiceParameterLinks>
+			<ContextMenu name="ОсновнойБанковскийСчетКонтекстноеМеню" id="169"/>
+			<ExtendedTooltip name="ОсновнойБанковскийСчетРасширеннаяПодсказка" id="170"/>
+			<Events>
+				<Event name="OnChange">ОсновнойБанковскийСчетПриИзменении</Event>
+			</Events>
+		</InputField>
+		<InputField name="ОсновнойДоговорКонтрагента" id="171">
+			<DataPath>Объект.ОсновнойДоговорКонтрагента</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Основной договор</v8:content>
+				</v8:item>
+			</Title>
+			<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+			<ChoiceParameterLinks>
+				<xr:Link>
+					<xr:Name>Отбор.Владелец</xr:Name>
+					<xr:DataPath xsi:type="xs:string">Объект.Ref</xr:DataPath>
+					<xr:ValueChange>Clear</xr:ValueChange>
+				</xr:Link>
+			</ChoiceParameterLinks>
+			<ContextMenu name="ОсновнойДоговорКонтрагентаКонтекстноеМеню" id="172"/>
+			<ExtendedTooltip name="ОсновнойДоговорКонтрагентаРасширеннаяПодсказка" id="173"/>
+		</InputField>
+		<InputField name="итКодВКазначействе" id="233">
+			<DataPath>Объект.итКодВКазначействе</DataPath>
+			<ContextMenu name="итКодВКазначействеКонтекстноеМеню" id="234"/>
+			<ExtendedTooltip name="итКодВКазначействеРасширеннаяПодсказка" id="235"/>
+		</InputField>
+		<InputField name="итКодУПП" id="236">
+			<DataPath>Объект.итКодУПП</DataPath>
+			<ContextMenu name="итКодУППКонтекстноеМеню" id="237"/>
+			<ExtendedTooltip name="итКодУППРасширеннаяПодсказка" id="238"/>
+		</InputField>
+		<Pages name="ГруппаСтраницы" id="182">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа страницы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа страницы</v8:content>
+				</v8:item>
+			</ToolTip>
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="ГруппаСтраницыРасширеннаяПодсказка" id="183"/>
+			<ChildItems>
+				<Page name="СтраницаКонтактнаяИнформация" id="223">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Контактная информация</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Страница контактная информация</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="СтраницаКонтактнаяИнформацияРасширеннаяПодсказка" id="224"/>
+					<ChildItems>
+						<Table name="Контакты" id="103">
+							<Height>5</Height>
+							<UseAlternationRowColor>true</UseAlternationRowColor>
+							<EnableStartDrag>true</EnableStartDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>Контакты</DataPath>
+							<RowPictureDataPath>Контакты.DefaultPicture</RowPictureDataPath>
+							<AutoRefresh>false</AutoRefresh>
+							<AutoRefreshPeriod>60</AutoRefreshPeriod>
+							<Period>
+								<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+								<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+								<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+							</Period>
+							<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+							<RestoreCurrentRow>false</RestoreCurrentRow>
+							<TopLevelParent xsi:nil="true"/>
+							<ShowRoot>true</ShowRoot>
+							<AllowRootChoice>false</AllowRootChoice>
+							<UpdateOnDataChange>Auto</UpdateOnDataChange>
+							<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+							<ContextMenu name="КонтактыКонтекстноеМеню" id="104"/>
+							<AutoCommandBar name="КонтактыКоманднаяПанель" id="105"/>
+							<ExtendedTooltip name="КонтактыРасширеннаяПодсказка" id="106"/>
+							<SearchStringAddition name="КонтактыСтрокаПоиска" id="107">
+								<AdditionSource>
+									<Item>Контакты</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="КонтактыСтрокаПоискаКонтекстноеМеню" id="108"/>
+								<ExtendedTooltip name="КонтактыСтрокаПоискаРасширеннаяПодсказка" id="109"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="КонтактыСостояниеПросмотра" id="110">
+								<AdditionSource>
+									<Item>Контакты</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="КонтактыСостояниеПросмотраКонтекстноеМеню" id="111"/>
+								<ExtendedTooltip name="КонтактыСостояниеПросмотраРасширеннаяПодсказка" id="112"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="КонтактыУправлениеПоиском" id="113">
+								<AdditionSource>
+									<Item>Контакты</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="КонтактыУправлениеПоискомКонтекстноеМеню" id="114"/>
+								<ExtendedTooltip name="КонтактыУправлениеПоискомРасширеннаяПодсказка" id="115"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="ValueChoice">КонтактыВыборЗначения</Event>
+								<Event name="OnChange">КонтактыПриИзменении</Event>
+							</Events>
+							<ChildItems>
+								<LabelField name="КонтактыОбъект" id="116">
+									<DataPath>Контакты.Объект</DataPath>
+									<Visible>false</Visible>
+									<ContextMenu name="КонтактыОбъектКонтекстноеМеню" id="117"/>
+									<ExtendedTooltip name="КонтактыОбъектРасширеннаяПодсказка" id="118"/>
+								</LabelField>
+								<LabelField name="КонтактыТип" id="119">
+									<DataPath>Контакты.Тип</DataPath>
+									<HeaderHorizontalAlign>Center</HeaderHorizontalAlign>
+									<ContextMenu name="КонтактыТипКонтекстноеМеню" id="120"/>
+									<ExtendedTooltip name="КонтактыТипРасширеннаяПодсказка" id="121"/>
+								</LabelField>
+								<LabelField name="КонтактыВид" id="122">
+									<DataPath>Контакты.Вид</DataPath>
+									<HeaderHorizontalAlign>Center</HeaderHorizontalAlign>
+									<ContextMenu name="КонтактыВидКонтекстноеМеню" id="123"/>
+									<ExtendedTooltip name="КонтактыВидРасширеннаяПодсказка" id="124"/>
+								</LabelField>
+								<LabelField name="КонтактыПредставление" id="125">
+									<DataPath>Контакты.Представление</DataPath>
+									<HeaderHorizontalAlign>Center</HeaderHorizontalAlign>
+									<ContextMenu name="КонтактыПредставлениеКонтекстноеМеню" id="126"/>
+									<ExtendedTooltip name="КонтактыПредставлениеРасширеннаяПодсказка" id="127"/>
+								</LabelField>
+								<LabelField name="КонтактыПоле1" id="128">
+									<DataPath>Контакты.Поле1</DataPath>
+									<Visible>false</Visible>
+									<ContextMenu name="КонтактыПоле1КонтекстноеМеню" id="129"/>
+									<ExtendedTooltip name="КонтактыПоле1РасширеннаяПодсказка" id="130"/>
+								</LabelField>
+								<LabelField name="КонтактыПоле2" id="131">
+									<DataPath>Контакты.Поле2</DataPath>
+									<Visible>false</Visible>
+									<ContextMenu name="КонтактыПоле2КонтекстноеМеню" id="132"/>
+									<ExtendedTooltip name="КонтактыПоле2РасширеннаяПодсказка" id="133"/>
+								</LabelField>
+								<LabelField name="КонтактыПоле3" id="134">
+									<DataPath>Контакты.Поле3</DataPath>
+									<Visible>false</Visible>
+									<ContextMenu name="КонтактыПоле3КонтекстноеМеню" id="135"/>
+									<ExtendedTooltip name="КонтактыПоле3РасширеннаяПодсказка" id="136"/>
+								</LabelField>
+								<LabelField name="КонтактыПоле4" id="137">
+									<DataPath>Контакты.Поле4</DataPath>
+									<Visible>false</Visible>
+									<ContextMenu name="КонтактыПоле4КонтекстноеМеню" id="138"/>
+									<ExtendedTooltip name="КонтактыПоле4РасширеннаяПодсказка" id="139"/>
+								</LabelField>
+								<LabelField name="КонтактыПоле5" id="140">
+									<DataPath>Контакты.Поле5</DataPath>
+									<Visible>false</Visible>
+									<ContextMenu name="КонтактыПоле5КонтекстноеМеню" id="141"/>
+									<ExtendedTooltip name="КонтактыПоле5РасширеннаяПодсказка" id="142"/>
+								</LabelField>
+								<LabelField name="КонтактыПоле6" id="143">
+									<DataPath>Контакты.Поле6</DataPath>
+									<Visible>false</Visible>
+									<ContextMenu name="КонтактыПоле6КонтекстноеМеню" id="144"/>
+									<ExtendedTooltip name="КонтактыПоле6РасширеннаяПодсказка" id="145"/>
+								</LabelField>
+								<LabelField name="КонтактыПоле7" id="146">
+									<DataPath>Контакты.Поле7</DataPath>
+									<Visible>false</Visible>
+									<ContextMenu name="КонтактыПоле7КонтекстноеМеню" id="147"/>
+									<ExtendedTooltip name="КонтактыПоле7РасширеннаяПодсказка" id="148"/>
+								</LabelField>
+								<LabelField name="КонтактыПоле8" id="149">
+									<DataPath>Контакты.Поле8</DataPath>
+									<Visible>false</Visible>
+									<ContextMenu name="КонтактыПоле8КонтекстноеМеню" id="150"/>
+									<ExtendedTooltip name="КонтактыПоле8РасширеннаяПодсказка" id="151"/>
+								</LabelField>
+								<LabelField name="КонтактыПоле9" id="152">
+									<DataPath>Контакты.Поле9</DataPath>
+									<Visible>false</Visible>
+									<ContextMenu name="КонтактыПоле9КонтекстноеМеню" id="153"/>
+									<ExtendedTooltip name="КонтактыПоле9РасширеннаяПодсказка" id="154"/>
+								</LabelField>
+								<LabelField name="КонтактыПоле10" id="155">
+									<DataPath>Контакты.Поле10</DataPath>
+									<Visible>false</Visible>
+									<ContextMenu name="КонтактыПоле10КонтекстноеМеню" id="156"/>
+									<ExtendedTooltip name="КонтактыПоле10РасширеннаяПодсказка" id="157"/>
+								</LabelField>
+								<LabelField name="КонтактыКомментарий" id="158">
+									<DataPath>Контакты.Комментарий</DataPath>
+									<Visible>false</Visible>
+									<ContextMenu name="КонтактыКомментарийКонтекстноеМеню" id="159"/>
+									<ExtendedTooltip name="КонтактыКомментарийРасширеннаяПодсказка" id="160"/>
+								</LabelField>
+								<CheckBoxField name="КонтактыЗначениеПоУмолчанию" id="161">
+									<DataPath>Контакты.ЗначениеПоУмолчанию</DataPath>
+									<Visible>false</Visible>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="КонтактыЗначениеПоУмолчаниюКонтекстноеМеню" id="162"/>
+									<ExtendedTooltip name="КонтактыЗначениеПоУмолчаниюРасширеннаяПодсказка" id="163"/>
+								</CheckBoxField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="СтраницаБанковскиеСчета" id="184">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Банковские счета</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Страница банковские счета</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="СтраницаБанковскиеСчетаРасширеннаяПодсказка" id="185"/>
+					<ChildItems>
+						<Table name="БанковскиеСчета" id="186">
+							<UseAlternationRowColor>true</UseAlternationRowColor>
+							<EnableStartDrag>true</EnableStartDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>БанковскиеСчета</DataPath>
+							<RowPictureDataPath>БанковскиеСчета.DefaultPicture</RowPictureDataPath>
+							<AutoRefresh>false</AutoRefresh>
+							<AutoRefreshPeriod>60</AutoRefreshPeriod>
+							<Period>
+								<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+								<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+								<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+							</Period>
+							<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+							<RestoreCurrentRow>false</RestoreCurrentRow>
+							<TopLevelParent xsi:nil="true"/>
+							<ShowRoot>true</ShowRoot>
+							<AllowRootChoice>false</AllowRootChoice>
+							<UpdateOnDataChange>Auto</UpdateOnDataChange>
+							<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+							<ContextMenu name="БанковскиеСчетаКонтекстноеМеню" id="187"/>
+							<AutoCommandBar name="БанковскиеСчетаКоманднаяПанель" id="188">
+								<ChildItems>
+									<Button name="БанковскиеСчетаСделатьОсновным" id="225">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.БанковскиеСчетаСделатьОсновным</CommandName>
+										<ExtendedTooltip name="БанковскиеСчетаСделатьОсновнымРасширеннаяПодсказка" id="226"/>
+									</Button>
+								</ChildItems>
+							</AutoCommandBar>
+							<ExtendedTooltip name="БанковскиеСчетаРасширеннаяПодсказка" id="189"/>
+							<SearchStringAddition name="БанковскиеСчетаСтрокаПоиска" id="190">
+								<AdditionSource>
+									<Item>БанковскиеСчета</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="БанковскиеСчетаСтрокаПоискаКонтекстноеМеню" id="191"/>
+								<ExtendedTooltip name="БанковскиеСчетаСтрокаПоискаРасширеннаяПодсказка" id="192"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="БанковскиеСчетаСостояниеПросмотра" id="193">
+								<AdditionSource>
+									<Item>БанковскиеСчета</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="БанковскиеСчетаСостояниеПросмотраКонтекстноеМеню" id="194"/>
+								<ExtendedTooltip name="БанковскиеСчетаСостояниеПросмотраРасширеннаяПодсказка" id="195"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="БанковскиеСчетаУправлениеПоиском" id="196">
+								<AdditionSource>
+									<Item>БанковскиеСчета</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="БанковскиеСчетаУправлениеПоискомКонтекстноеМеню" id="197"/>
+								<ExtendedTooltip name="БанковскиеСчетаУправлениеПоискомРасширеннаяПодсказка" id="198"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="БанковскиеСчетаСсылка" id="227">
+									<DataPath>БанковскиеСчета.Ref</DataPath>
+									<ContextMenu name="БанковскиеСчетаСсылкаКонтекстноеМеню" id="228"/>
+									<ExtendedTooltip name="БанковскиеСчетаСсылкаРасширеннаяПодсказка" id="229"/>
+								</LabelField>
+								<LabelField name="БанковскиеСчетаНаименование" id="202">
+									<DataPath>БанковскиеСчета.Description</DataPath>
+									<Visible>false</Visible>
+									<ContextMenu name="БанковскиеСчетаНаименованиеКонтекстноеМеню" id="203"/>
+									<ExtendedTooltip name="БанковскиеСчетаНаименованиеРасширеннаяПодсказка" id="204"/>
+								</LabelField>
+								<LabelField name="БанковскиеСчетаБанк" id="211">
+									<DataPath>БанковскиеСчета.Банк</DataPath>
+									<ContextMenu name="БанковскиеСчетаБанкКонтекстноеМеню" id="212"/>
+									<ExtendedTooltip name="БанковскиеСчетаБанкРасширеннаяПодсказка" id="213"/>
+								</LabelField>
+								<LabelField name="БанковскиеСчетаНомерСчета" id="214">
+									<DataPath>БанковскиеСчета.НомерСчета</DataPath>
+									<ContextMenu name="БанковскиеСчетаНомерСчетаКонтекстноеМеню" id="215"/>
+									<ExtendedTooltip name="БанковскиеСчетаНомерСчетаРасширеннаяПодсказка" id="216"/>
+								</LabelField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+		<InputField name="Комментарий" id="37">
+			<DataPath>Объект.Комментарий</DataPath>
+			<ContextMenu name="КомментарийКонтекстноеМеню" id="38"/>
+			<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="39"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.Контрагенты</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="Контакты" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Контакты</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>false</ManualQuery>
+				<DynamicDataRead>true</DynamicDataRead>
+				<MainTable>InformationRegister.КонтактнаяИнформация</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+		<Attribute name="НаборКонтактнойИнформации" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Набор контактной информации</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:InformationRegisterRecordSet.КонтактнаяИнформация</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ЗаполненПоИНН" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнен по ИНН</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="БанковскиеСчета" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Банковские счета</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<Settings xsi:type="DynamicList">
+				<AutoFillAvailableFields>false</AutoFillAvailableFields>
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>true</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ
+	СправочникБанковскиеСчета.Ссылка,
+	СправочникБанковскиеСчета.Наименование,
+	СправочникБанковскиеСчета.НомерСчета,
+	СправочникБанковскиеСчета.Банк,
+	СправочникБанковскиеСчета.ВалютаДенежныхСредств,
+	СправочникБанковскиеСчета.Ссылка = &amp;ОсновнойСчет КАК Основной
+ИЗ
+	Справочник.БанковскиеСчета КАК СправочникБанковскиеСчета</QueryText>
+				<MainTable>Catalog.БанковскиеСчета</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:item>
+							<dcsset:selection/>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">Основной</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>Шрифт</dcscor:parameter>
+									<dcscor:value xsi:type="v8ui:Font" ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ЗаполнитьПоИНН" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить по ИНН</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить по ИНН</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаполнитьПоИНН</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="БанковскиеСчетаСделатьОсновным" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сделать основным</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Банковские счета сделать основным</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>БанковскиеСчетаСделатьОсновным</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+	<CommandInterface>
+		<NavigationPanel>
+			<Item>
+				<Command>InformationRegister.НазначенияСвойствОбъектов.StandardCommand.OpenByValue.Объект</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormNavigationPanelGoTo</CommandGroup>
+				<Index>1</Index>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+		</NavigationPanel>
+	</CommandInterface>
+</Form>

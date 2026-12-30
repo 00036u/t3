@@ -1,0 +1,138 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+	</Events>
+	<ChildItems>
+		<Pages name="Группа2" id="19">
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="20"/>
+			<ChildItems>
+				<Page name="Группа3" id="21">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Подключение к веб-сервису</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="22"/>
+					<ChildItems>
+						<InputField name="ит_ЛогинВСистемеOmnicomm" id="1">
+							<DataPath>НаборКонстант.ит_ЛогинВСистемеOmnicomm</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ит_ЛогинВСистемеOmnicommКонтекстноеМеню" id="2"/>
+							<ExtendedTooltip name="ит_ЛогинВСистемеOmnicommРасширеннаяПодсказка" id="3"/>
+						</InputField>
+						<InputField name="ит_ПарольВСистемеOmnicomm" id="4">
+							<DataPath>НаборКонстант.ит_ПарольВСистемеOmnicomm</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ит_ПарольВСистемеOmnicommКонтекстноеМеню" id="5"/>
+							<ExtendedTooltip name="ит_ПарольВСистемеOmnicommРасширеннаяПодсказка" id="6"/>
+						</InputField>
+						<InputField name="ит_АдресСервисаOmnicomm" id="7">
+							<DataPath>НаборКонстант.ит_АдресСервисаOmnicomm</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ит_АдресСервисаOmnicommКонтекстноеМеню" id="8"/>
+							<ExtendedTooltip name="ит_АдресСервисаOmnicommРасширеннаяПодсказка" id="9"/>
+						</InputField>
+					</ChildItems>
+				</Page>
+				<Page name="Группа4" id="23">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Подключение к БД</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="Группа4РасширеннаяПодсказка" id="24"/>
+					<ChildItems>
+						<InputField name="уатСпособПодключенияКСистемеOmnicomm" id="46">
+							<DataPath>НаборКонстант.уатСпособПодключенияКСистемеOmnicomm</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Подключение</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="уатСпособПодключенияКСистемеOmnicommКонтекстноеМеню" id="47"/>
+							<ExtendedTooltip name="уатСпособПодключенияКСистемеOmnicommРасширеннаяПодсказка" id="48"/>
+						</InputField>
+						<InputField name="итЛогинБДОмникомм" id="49">
+							<DataPath>НаборКонстант.итЛогинБДОмникомм</DataPath>
+							<ContextMenu name="итЛогинБДОмникоммКонтекстноеМеню" id="50"/>
+							<ExtendedTooltip name="итЛогинБДОмникоммРасширеннаяПодсказка" id="51"/>
+						</InputField>
+						<InputField name="итПарольБДОмникомм" id="52">
+							<DataPath>НаборКонстант.итПарольБДОмникомм</DataPath>
+							<ContextMenu name="итПарольБДОмникоммКонтекстноеМеню" id="53"/>
+							<ExtendedTooltip name="итПарольБДОмникоммРасширеннаяПодсказка" id="54"/>
+						</InputField>
+						<InputField name="уатСерверВСистемеOmnicomm" id="55">
+							<DataPath>НаборКонстант.уатСерверВСистемеOmnicomm</DataPath>
+							<ContextMenu name="уатСерверВСистемеOmnicommКонтекстноеМеню" id="56"/>
+							<ExtendedTooltip name="уатСерверВСистемеOmnicommРасширеннаяПодсказка" id="57"/>
+						</InputField>
+						<InputField name="уатИмяБДВСистемеOmnicomm" id="58">
+							<DataPath>НаборКонстант.уатИмяБДВСистемеOmnicomm</DataPath>
+							<ContextMenu name="уатИмяБДВСистемеOmnicommКонтекстноеМеню" id="59"/>
+							<ExtendedTooltip name="уатИмяБДВСистемеOmnicommРасширеннаяПодсказка" id="60"/>
+						</InputField>
+						<InputField name="уатДрайверВСистемеOmnicomm" id="61">
+							<DataPath>НаборКонстант.уатДрайверВСистемеOmnicomm</DataPath>
+							<ContextMenu name="уатДрайверВСистемеOmnicommКонтекстноеМеню" id="62"/>
+							<ExtendedTooltip name="уатДрайверВСистемеOmnicommРасширеннаяПодсказка" id="63"/>
+						</InputField>
+						<InputField name="уатИмяPIPEСистемеOmnicomm" id="64">
+							<DataPath>НаборКонстант.уатИмяPIPEСистемеOmnicomm</DataPath>
+							<ContextMenu name="уатИмяPIPEСистемеOmnicommКонтекстноеМеню" id="65"/>
+							<ExtendedTooltip name="уатИмяPIPEСистемеOmnicommРасширеннаяПодсказка" id="66"/>
+						</InputField>
+						<InputField name="уатИмяDSNСистемеOmnicomm" id="43">
+							<DataPath>НаборКонстант.уатИмяDSNСистемеOmnicomm</DataPath>
+							<Enabled>false</Enabled>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Имя DNS</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="уатИмяDSNСистемеOmnicommКонтекстноеМеню" id="44"/>
+							<ExtendedTooltip name="уатИмяDSNСистемеOmnicommРасширеннаяПодсказка" id="45"/>
+						</InputField>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+		<UsualGroup name="Группа1" id="12">
+			<Group>Horizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="13"/>
+			<ChildItems>
+				<LabelDecoration name="Декорация1" id="14">
+					<HorizontalStretch>true</HorizontalStretch>
+					<ContextMenu name="Декорация1КонтекстноеМеню" id="15"/>
+					<ExtendedTooltip name="Декорация1РасширеннаяПодсказка" id="16"/>
+				</LabelDecoration>
+				<Button name="Записать" id="17">
+					<Type>UsualButton</Type>
+					<CommandName>Form.StandardCommand.Write</CommandName>
+					<ExtendedTooltip name="ЗаписатьРасширеннаяПодсказка" id="18"/>
+				</Button>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="НаборКонстант" id="1">
+			<Type>
+				<v8:Type>cfg:ConstantsSet</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+	</Attributes>
+</Form>

@@ -1,0 +1,2167 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Рабочее место руководителя</v8:content>
+		</v8:item>
+	</Title>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ПараметрыРабочегоСтола" id="80">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Параметры рабочего стола</v8:content>
+				</v8:item>
+			</Title>
+			<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Параметры рабочего стола</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Horizontal</Group>
+			<ExtendedTooltip name="ПараметрыРабочегоСтолаРасширеннаяПодсказка" id="81"/>
+			<ChildItems>
+				<InputField name="ДатаРабочегоСтола" id="77">
+					<DataPath>ДатаРабочегоСтола</DataPath>
+					<ContextMenu name="ДатаРабочегоСтолаКонтекстноеМеню" id="78"/>
+					<ExtendedTooltip name="ДатаРабочегоСтолаРасширеннаяПодсказка" id="79"/>
+				</InputField>
+				<InputField name="Организация" id="74">
+					<DataPath>Организация</DataPath>
+					<HorizontalStretch>false</HorizontalStretch>
+					<ContextMenu name="ОрганизацияКонтекстноеМеню" id="75"/>
+					<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="76"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<Pages name="ГруппаСтраницы" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа страницы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа страницы</v8:content>
+				</v8:item>
+			</ToolTip>
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="ГруппаСтраницыРасширеннаяПодсказка" id="2"/>
+			<ChildItems>
+				<Page name="ОсновныеОтчеты" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Основные отчеты</v8:content>
+						</v8:item>
+					</Title>
+					<TitleFont faceName="MS Shell Dlg" height="12" bold="true" italic="false" underline="false" strikeout="false" kind="Absolute"/>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Основные отчеты</v8:content>
+						</v8:item>
+					</ToolTip>
+					<HorizontalStretch>true</HorizontalStretch>
+					<VerticalStretch>true</VerticalStretch>
+					<Picture>
+						<xr:Ref>CommonPicture.АВС_КлассификацияПокупателей</xr:Ref>
+						<xr:LoadTransparent>false</xr:LoadTransparent>
+					</Picture>
+					<Group>Horizontal</Group>
+					<ChildItemsWidth>Equal</ChildItemsWidth>
+					<BackColor>win:WindowBackground</BackColor>
+					<ExtendedTooltip name="ОсновныеОтчетыРасширеннаяПодсказка" id="4"/>
+					<ChildItems>
+						<UsualGroup name="ОборудованиеЭксплуатация" id="7">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Оборудование и эксплуатация</v8:content>
+								</v8:item>
+							</Title>
+							<TitleTextColor>style:FormTextColor</TitleTextColor>
+							<TitleFont faceName="MS Shell Dlg" height="10" bold="true" italic="false" underline="false" strikeout="false" kind="Absolute"/>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Оборудование эксплуатация</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Width>45</Width>
+							<HorizontalStretch>true</HorizontalStretch>
+							<VerticalStretch>true</VerticalStretch>
+							<Group>Vertical</Group>
+							<Representation>StrongSeparation</Representation>
+							<ExtendedTooltip name="ОборудованиеЭксплуатацияРасширеннаяПодсказка" id="8"/>
+							<ChildItems>
+								<LabelDecoration name="_1" id="36">
+									<ContextMenu name="_1КонтекстноеМеню" id="37"/>
+									<ExtendedTooltip name="_1РасширеннаяПодсказка" id="38"/>
+								</LabelDecoration>
+								<Button name="Отчетит_ДиаграммаПростоевПоПричинамОткрыть" id="32">
+									<Type>Hyperlink</Type>
+									<Representation>PictureAndText</Representation>
+									<Width>40</Width>
+									<Height>3</Height>
+									<CommandName>Report.ит_ДиаграммаПростоевПоПричинам.StandardCommand.Open</CommandName>
+									<TextColor>style:FieldSelectionBackColor</TextColor>
+									<BackColor>style:ButtonBackColor</BackColor>
+									<BorderColor>style:BorderColor</BorderColor>
+									<Font faceName="MS Shell Dlg" height="10" bold="true" italic="false" underline="false" strikeout="false" kind="Absolute"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Диаграмма простоев по причинам</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="Отчетит_ДиаграммаПростоевПоПричинамОткрытьРасширеннаяПодсказка" id="33"/>
+								</Button>
+								<LabelDecoration name="_4" id="45">
+									<ContextMenu name="_4КонтекстноеМеню" id="46"/>
+									<ExtendedTooltip name="_4РасширеннаяПодсказка" id="47"/>
+								</LabelDecoration>
+								<Button name="Отчетит_ОстаточныйПроцентРесурсаОборудованияОткрыть" id="30">
+									<Type>Hyperlink</Type>
+									<Representation>PictureAndText</Representation>
+									<Width>40</Width>
+									<Height>3</Height>
+									<CommandName>Report.ит_ОстаточныйПроцентРесурсаОборудования.StandardCommand.Open</CommandName>
+									<TextColor>style:FieldSelectionBackColor</TextColor>
+									<BackColor>style:ButtonBackColor</BackColor>
+									<Font faceName="MS Shell Dlg" height="10" bold="true" italic="false" underline="false" strikeout="false" kind="Absolute"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Остаточный ресурс оборудования</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="Отчетит_ОстаточныйПроцентРесурсаОборудованияОткрытьРасширеннаяПодсказка" id="31"/>
+								</Button>
+								<LabelDecoration name="_5" id="48">
+									<ContextMenu name="_5КонтекстноеМеню" id="49"/>
+									<ExtendedTooltip name="_5РасширеннаяПодсказка" id="50"/>
+								</LabelDecoration>
+								<Button name="Отчетит_ДиаграммаПростоевПоПричинамОткрыть1" id="297">
+									<Type>Hyperlink</Type>
+									<Representation>PictureAndText</Representation>
+									<Width>40</Width>
+									<Height>3</Height>
+									<CommandName>Report.ит_АнализПростоевОборудования.StandardCommand.Open</CommandName>
+									<TextColor>style:FieldSelectionBackColor</TextColor>
+									<BackColor>style:ButtonBackColor</BackColor>
+									<BorderColor>style:BorderColor</BorderColor>
+									<Font faceName="MS Shell Dlg" height="10" bold="true" italic="false" underline="false" strikeout="false" kind="Absolute"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Анализ простоев оборудования</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="Отчетит_ДиаграммаПростоевПоПричинамОткрыть1РасширеннаяПодсказка" id="298"/>
+								</Button>
+								<LabelDecoration name="Декорация1" id="397">
+									<ContextMenu name="Декорация1КонтекстноеМеню" id="398"/>
+									<ExtendedTooltip name="Декорация1РасширеннаяПодсказка" id="399"/>
+								</LabelDecoration>
+								<Button name="Отчетит_СреднееВремяПростоевОткрыть" id="402">
+									<Type>Hyperlink</Type>
+									<Representation>PictureAndText</Representation>
+									<Width>40</Width>
+									<Height>3</Height>
+									<CommandName>Report.ит_СреднееВремяПростоев2.StandardCommand.Open</CommandName>
+									<TextColor>#536AC2</TextColor>
+									<Font ref="sys:DefaultGUIFont" faceName="MS Shell Dlg" height="10" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Среднее время простоя</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="Отчетит_СреднееВремяПростоевОткрытьРасширеннаяПодсказка" id="403"/>
+								</Button>
+								<LabelDecoration name="Декорация2" id="404">
+									<ContextMenu name="Декорация2КонтекстноеМеню" id="405"/>
+									<ExtendedTooltip name="Декорация2РасширеннаяПодсказка" id="406"/>
+								</LabelDecoration>
+								<Button name="ОткрытьАктыКСогласованию" id="407">
+									<Type>Hyperlink</Type>
+									<Representation>PictureAndText</Representation>
+									<Width>40</Width>
+									<Height>3</Height>
+									<CommandName>Form.Command.ОткрытьАктыКСогласованию</CommandName>
+									<TextColor>#536AC2</TextColor>
+									<Font ref="sys:DefaultGUIFont" height="10" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Согласование актов расследования инцидентов</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="ОткрытьАктыКСогласованиюРасширеннаяПодсказка" id="408"/>
+								</Button>
+								<LabelDecoration name="Декорация3" id="409">
+									<ContextMenu name="Декорация3КонтекстноеМеню" id="410"/>
+									<ExtendedTooltip name="Декорация3РасширеннаяПодсказка" id="411"/>
+								</LabelDecoration>
+								<Button name="Отчетит_ТехническоеСостояниеАвтоИСпецтранспортаОткрыть" id="412">
+									<Type>Hyperlink</Type>
+									<Representation>PictureAndText</Representation>
+									<Width>40</Width>
+									<Height>3</Height>
+									<CommandName>Report.ит_ТехническоеСостояниеАвтоИСпецтранспорта.StandardCommand.Open</CommandName>
+									<TextColor>#536AC2</TextColor>
+									<Font ref="sys:DefaultGUIFont" height="10" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+									<Picture>
+										<xr:Ref>CommonPicture.Ремонт</xr:Ref>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Техническое состояние технологического авто и спецтранспорта</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="Отчетит_ТехническоеСостояниеАвтоИСпецтранспортаОткрытьРасширеннаяПодсказка" id="413"/>
+								</Button>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="Планирование" id="19">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Планирование</v8:content>
+								</v8:item>
+							</Title>
+							<TitleTextColor>style:FormTextColor</TitleTextColor>
+							<TitleFont ref="sys:DefaultGUIFont" height="10" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Планирование</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Width>45</Width>
+							<HorizontalStretch>true</HorizontalStretch>
+							<VerticalStretch>true</VerticalStretch>
+							<Group>Vertical</Group>
+							<Representation>StrongSeparation</Representation>
+							<ChildItemsWidth>Equal</ChildItemsWidth>
+							<ExtendedTooltip name="ПланированиеРасширеннаяПодсказка" id="20"/>
+							<ChildItems>
+								<LabelDecoration name="_2" id="39">
+									<ContextMenu name="_2КонтекстноеМеню" id="40"/>
+									<ExtendedTooltip name="_2РасширеннаяПодсказка" id="41"/>
+								</LabelDecoration>
+								<Button name="Отчетит_ОтчетПоПотребностямНоменклатурыОткрыть" id="28">
+									<Type>Hyperlink</Type>
+									<Representation>PictureAndText</Representation>
+									<Width>40</Width>
+									<Height>3</Height>
+									<CommandName>Report.ит_ОтчетПоПотребностямНоменклатуры.StandardCommand.Open</CommandName>
+									<TextColor>style:FieldSelectionBackColor</TextColor>
+									<BackColor>style:ButtonBackColor</BackColor>
+									<Font ref="sys:DefaultGUIFont" height="10" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Анализ потребности номенклатуры</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="Отчетит_ОтчетПоПотребностямНоменклатурыОткрытьРасширеннаяПодсказка" id="29"/>
+								</Button>
+								<LabelDecoration name="_6" id="51">
+									<ContextMenu name="_6КонтекстноеМеню" id="52"/>
+									<ExtendedTooltip name="_6РасширеннаяПодсказка" id="53"/>
+								</LabelDecoration>
+								<Button name="Отчетит_АнализЗанятостиСотрудниковДляРемонтныхРаботОткрыть" id="34">
+									<Type>Hyperlink</Type>
+									<Representation>PictureAndText</Representation>
+									<Width>40</Width>
+									<Height>3</Height>
+									<CommandName>Report.ит_АнализПотребностиТрудовыхЗатрат.StandardCommand.Open</CommandName>
+									<TextColor>style:FieldSelectionBackColor</TextColor>
+									<BackColor>style:ButtonBackColor</BackColor>
+									<Font ref="sys:DefaultGUIFont" height="10" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Анализ потребности трудовых затрат</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="Отчетит_АнализЗанятостиСотрудниковДляРемонтныхРаботОткрытьРасширеннаяПодсказка" id="35"/>
+								</Button>
+								<LabelDecoration name="_11" id="357">
+									<ContextMenu name="_11КонтекстноеМеню" id="358"/>
+									<ExtendedTooltip name="_11РасширеннаяПодсказка" id="359"/>
+								</LabelDecoration>
+								<Button name="ДокументыБюджетРемонтов" id="355">
+									<Type>Hyperlink</Type>
+									<Representation>PictureAndText</Representation>
+									<Width>40</Width>
+									<Height>3</Height>
+									<CommandName>Form.Command.ОткрытьБюджетыКсогласованию</CommandName>
+									<TextColor>style:FieldSelectionBackColor</TextColor>
+									<BackColor>style:ButtonBackColor</BackColor>
+									<Font ref="sys:DefaultGUIFont" height="10" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Согласование бюджетов</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="ДокументыБюджетРемонтовРасширеннаяПодсказка" id="356"/>
+								</Button>
+								<LabelDecoration name="_7" id="54">
+									<ContextMenu name="_7КонтекстноеМеню" id="55"/>
+									<ExtendedTooltip name="_7РасширеннаяПодсказка" id="56"/>
+								</LabelDecoration>
+								<Button name="Кнопка1" id="421">
+									<Type>Hyperlink</Type>
+									<Representation>PictureAndText</Representation>
+									<Width>40</Width>
+									<Height>3</Height>
+									<CommandName>Report.ит_АнализЗанятостиСотрудниковДляРемонтныхРабот2.StandardCommand.Open</CommandName>
+									<TextColor>style:FieldSelectionBackColor</TextColor>
+									<Font ref="style:NormalTextFont" faceName="MS Shell Dlg" height="10" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+									<Picture>
+										<xr:Abs>Picture.ico</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Анализ занятости сотрудников для ремонтных работ</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="Кнопка1РасширеннаяПодсказка" id="422"/>
+								</Button>
+								<LabelDecoration name="_14" id="428">
+									<ContextMenu name="_14КонтекстноеМеню" id="429"/>
+									<ExtendedTooltip name="_14РасширеннаяПодсказка" id="430"/>
+								</LabelDecoration>
+								<Button name="ДокументыНаСогласование" id="431">
+									<Type>Hyperlink</Type>
+									<Representation>PictureAndText</Representation>
+									<Width>40</Width>
+									<Height>3</Height>
+									<CommandName>DocumentJournal.ит_ДокументыНаСогласование.StandardCommand.OpenList</CommandName>
+									<TextColor>style:FieldSelectionBackColor</TextColor>
+									<Font ref="style:NormalTextFont" faceName="MS Shell Dlg" height="10" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Документы на согласование</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="ДокументыНаСогласованиеРасширеннаяПодсказка" id="432"/>
+								</Button>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="АнализЭффективности" id="26">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Анализ эффективности</v8:content>
+								</v8:item>
+							</Title>
+							<TitleTextColor>style:FormTextColor</TitleTextColor>
+							<TitleFont ref="sys:DefaultGUIFont" height="10" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Анализ эффективности</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Width>45</Width>
+							<HorizontalStretch>true</HorizontalStretch>
+							<VerticalStretch>true</VerticalStretch>
+							<Group>Vertical</Group>
+							<Representation>StrongSeparation</Representation>
+							<ChildItemsWidth>Equal</ChildItemsWidth>
+							<ExtendedTooltip name="АнализЭффективностиРасширеннаяПодсказка" id="27"/>
+							<ChildItems>
+								<LabelDecoration name="_3" id="42">
+									<ContextMenu name="_3КонтекстноеМеню" id="43"/>
+									<ExtendedTooltip name="_3РасширеннаяПодсказка" id="44"/>
+								</LabelDecoration>
+								<Button name="Отчетит_ПланФактныйАнализПрограммыППРОткрыть" id="24">
+									<Type>Hyperlink</Type>
+									<Representation>PictureAndText</Representation>
+									<Width>40</Width>
+									<Height>3</Height>
+									<CommandName>DataProcessor.ит_ПланФактныйАнализППР.StandardCommand.Open</CommandName>
+									<TextColor>style:FieldSelectionBackColor</TextColor>
+									<BackColor>style:ButtonBackColor</BackColor>
+									<Font ref="sys:DefaultGUIFont" height="10" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>План-фактный анализ ППР</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="Отчетит_ПланФактныйАнализПрограммыППРОткрытьРасширеннаяПодсказка" id="25"/>
+								</Button>
+								<LabelDecoration name="_9" id="60">
+									<ContextMenu name="_9КонтекстноеМеню" id="61"/>
+									<ExtendedTooltip name="_9РасширеннаяПодсказка" id="62"/>
+								</LabelDecoration>
+								<Button name="Отчетит_ПланФактныйАнализЗатратОбщийОткрыть" id="63">
+									<Type>Hyperlink</Type>
+									<Representation>PictureAndText</Representation>
+									<Width>40</Width>
+									<Height>3</Height>
+									<CommandName>Report.ит_ПФАЗ.StandardCommand.Open</CommandName>
+									<TextColor>style:FieldSelectionBackColor</TextColor>
+									<Font ref="sys:DefaultGUIFont" height="10" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>План-фактный анализ затрат</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="Отчетит_ПланФактныйАнализЗатратОбщийОткрытьРасширеннаяПодсказка" id="64"/>
+								</Button>
+								<LabelDecoration name="_8" id="57">
+									<ContextMenu name="_8КонтекстноеМеню" id="58"/>
+									<ExtendedTooltip name="_8РасширеннаяПодсказка" id="59"/>
+								</LabelDecoration>
+								<Button name="Отчетит_АнализВремениПростоевНаработкиОборудованияОткрыть" id="65">
+									<Type>Hyperlink</Type>
+									<Representation>PictureAndText</Representation>
+									<Width>40</Width>
+									<Height>3</Height>
+									<CommandName>Report.ит_АнализВремениПростоевНаработкиОборудования1.StandardCommand.Open</CommandName>
+									<TextColor>style:FieldSelectionBackColor</TextColor>
+									<Font ref="sys:DefaultGUIFont" height="10" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Анализ времени простоев и наработки оборудования</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="Отчетит_АнализВремениПростоевНаработкиОборудованияОткрытьРасширеннаяПодсказка" id="66"/>
+								</Button>
+								<LabelDecoration name="_10" id="211">
+									<ContextMenu name="_10КонтекстноеМеню" id="212"/>
+									<ExtendedTooltip name="_10РасширеннаяПодсказка" id="213"/>
+								</LabelDecoration>
+								<Button name="Отчетит_АнализВремениПростоевНаработкиОборудованияОткрыть1" id="214">
+									<Type>Hyperlink</Type>
+									<Representation>PictureAndText</Representation>
+									<Width>40</Width>
+									<Height>3</Height>
+									<CommandName>Report.ит_АнализТрудозатрат_02_УДАЛИТЬ.StandardCommand.Open</CommandName>
+									<TextColor>style:FieldSelectionBackColor</TextColor>
+									<Font ref="sys:DefaultGUIFont" height="10" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Анализ трудозатрат</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="Отчетит_АнализВремениПростоевНаработкиОборудованияОткрыть1РасширеннаяПодсказка" id="215"/>
+								</Button>
+								<LabelDecoration name="_12" id="414">
+									<ContextMenu name="_12КонтекстноеМеню" id="415"/>
+									<ExtendedTooltip name="_12РасширеннаяПодсказка" id="416"/>
+								</LabelDecoration>
+								<Button name="Отчетит_КонтрольБюджетаОткрыть" id="419">
+									<Type>Hyperlink</Type>
+									<Representation>PictureAndText</Representation>
+									<Width>40</Width>
+									<Height>3</Height>
+									<CommandName>Report.ит_КонтрольБюджета.StandardCommand.Open</CommandName>
+									<TextColor>style:FieldSelectionBackColor</TextColor>
+									<Font ref="sys:DefaultGUIFont" height="10" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Контроль бюджета</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="Отчетит_КонтрольБюджетаОткрытьРасширеннаяПодсказка" id="420"/>
+								</Button>
+								<LabelDecoration name="_13" id="423">
+									<ContextMenu name="_13КонтекстноеМеню" id="424"/>
+									<ExtendedTooltip name="_13РасширеннаяПодсказка" id="425"/>
+								</LabelDecoration>
+								<Button name="Отчетит_КонтрольБюджетаДетализацияОткрыть" id="426">
+									<Type>Hyperlink</Type>
+									<Representation>PictureAndText</Representation>
+									<Width>40</Width>
+									<Height>3</Height>
+									<CommandName>Report.ит_КонтрольБюджетаДетализация.StandardCommand.Open</CommandName>
+									<TextColor>style:FieldSelectionBackColor</TextColor>
+									<Font ref="sys:DefaultGUIFont" height="10" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+									<Picture>
+										<xr:Abs>Picture.png</xr:Abs>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<ExtendedTooltip name="Отчетит_КонтрольБюджетаДетализацияОткрытьРасширеннаяПодсказка" id="427"/>
+								</Button>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+				<Page name="ЦентрКонтроля" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Центр контроля</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Центр контроля</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ЦентрКонтроляРасширеннаяПодсказка" id="6"/>
+					<ChildItems>
+						<UsualGroup name="ОперативныеДанные" id="82">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Оперативные данные</v8:content>
+								</v8:item>
+							</Title>
+							<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Оперативные данные</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<ExtendedTooltip name="ОперативныеДанныеРасширеннаяПодсказка" id="83"/>
+							<ChildItems>
+								<UsualGroup name="Группа1" id="207">
+									<Group>Horizontal</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="208"/>
+									<ChildItems>
+										<InputField name="ПериодАнализаОД" id="204">
+											<DataPath>ПериодАнализаОД</DataPath>
+											<HorizontalAlign>Left</HorizontalAlign>
+											<HorizontalStretch>false</HorizontalStretch>
+											<ContextMenu name="ПериодАнализаОДКонтекстноеМеню" id="205"/>
+											<ExtendedTooltip name="ПериодАнализаОДРасширеннаяПодсказка" id="206"/>
+										</InputField>
+										<Button name="ОбновитьОперативныеДанные" id="84">
+											<Type>UsualButton</Type>
+											<CommandName>Form.Command.ОбновитьОперативныеДанные</CommandName>
+											<ExtendedTooltip name="ОбновитьОперативныеДанныеРасширеннаяПодсказка" id="85"/>
+										</Button>
+										<Button name="Печать" id="209">
+											<Type>UsualButton</Type>
+											<Visible>false</Visible>
+											<CommandName>Form.Command.Печать</CommandName>
+											<ExtendedTooltip name="ПечатьРасширеннаяПодсказка" id="210"/>
+										</Button>
+										<Button name="Сохранить" id="395">
+											<Type>UsualButton</Type>
+											<CommandName>Form.Command.Сохранить</CommandName>
+											<ExtendedTooltip name="СохранитьРасширеннаяПодсказка" id="396"/>
+										</Button>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="ПлановыеДанные" id="105">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Общие показатели</v8:content>
+										</v8:item>
+									</Title>
+									<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Плановые данные</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Height>20</Height>
+									<HorizontalStretch>true</HorizontalStretch>
+									<VerticalStretch>true</VerticalStretch>
+									<Group>Horizontal</Group>
+									<ExtendedTooltip name="ПлановыеДанныеРасширеннаяПодсказка" id="106"/>
+									<ChildItems>
+										<Table name="ТаблицаОперДанные1" id="86">
+											<Representation>List</Representation>
+											<CommandBarLocation>None</CommandBarLocation>
+											<ReadOnly>true</ReadOnly>
+											<SkipOnInput>true</SkipOnInput>
+											<ChangeRowSet>false</ChangeRowSet>
+											<ChangeRowOrder>false</ChangeRowOrder>
+											<HeightInTableRows>5</HeightInTableRows>
+											<RowSelectionMode>Row</RowSelectionMode>
+											<HorizontalLines>false</HorizontalLines>
+											<VerticalLines>false</VerticalLines>
+											<UseAlternationRowColor>true</UseAlternationRowColor>
+											<AutoInsertNewRow>true</AutoInsertNewRow>
+											<Output>Enable</Output>
+											<VerticalStretch>false</VerticalStretch>
+											<FileDragMode>AsFile</FileDragMode>
+											<DataPath>ТаблицаОперДанные1</DataPath>
+											<BackColor>style:FormBackColor</BackColor>
+											<BorderColor>style:ButtonBackColor</BorderColor>
+											<Font ref="sys:DefaultGUIFont" height="9" kind="WindowsFont"/>
+											<SearchStringLocation>None</SearchStringLocation>
+											<ViewStatusLocation>None</ViewStatusLocation>
+											<SearchControlLocation>None</SearchControlLocation>
+											<RowFilter xsi:nil="true"/>
+											<ContextMenu name="ТаблицаОперДанные1КонтекстноеМеню" id="87"/>
+											<AutoCommandBar name="ТаблицаОперДанные1КоманднаяПанель" id="88"/>
+											<ExtendedTooltip name="ТаблицаОперДанные1РасширеннаяПодсказка" id="89"/>
+											<SearchStringAddition name="ТаблицаОперДанные1СтрокаПоиска" id="299">
+												<AdditionSource>
+													<Item>ТаблицаОперДанные1</Item>
+													<Type>SearchStringRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="ТаблицаОперДанные1СтрокаПоискаКонтекстноеМеню" id="300"/>
+												<ExtendedTooltip name="ТаблицаОперДанные1СтрокаПоискаРасширеннаяПодсказка" id="301"/>
+											</SearchStringAddition>
+											<ViewStatusAddition name="ТаблицаОперДанные1СостояниеПросмотра" id="302">
+												<AdditionSource>
+													<Item>ТаблицаОперДанные1</Item>
+													<Type>ViewStatusRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="ТаблицаОперДанные1СостояниеПросмотраКонтекстноеМеню" id="303"/>
+												<ExtendedTooltip name="ТаблицаОперДанные1СостояниеПросмотраРасширеннаяПодсказка" id="304"/>
+											</ViewStatusAddition>
+											<SearchControlAddition name="ТаблицаОперДанные1УправлениеПоиском" id="305">
+												<AdditionSource>
+													<Item>ТаблицаОперДанные1</Item>
+													<Type>SearchControl</Type>
+												</AdditionSource>
+												<ContextMenu name="ТаблицаОперДанные1УправлениеПоискомКонтекстноеМеню" id="306"/>
+												<ExtendedTooltip name="ТаблицаОперДанные1УправлениеПоискомРасширеннаяПодсказка" id="307"/>
+											</SearchControlAddition>
+											<ChildItems>
+												<InputField name="ТаблицаОперДанные1Показатель" id="90">
+													<DataPath>ТаблицаОперДанные1.Показатель</DataPath>
+													<TitleBackColor>style:ButtonBackColor</TitleBackColor>
+													<TitleLocation>None</TitleLocation>
+													<EditMode>EnterOnInput</EditMode>
+													<Width>25</Width>
+													<BorderColor>style:ButtonBackColor</BorderColor>
+													<ContextMenu name="ТаблицаОперДанные1ПоказательКонтекстноеМеню" id="91"/>
+													<ExtendedTooltip name="ТаблицаОперДанные1ПоказательРасширеннаяПодсказка" id="92"/>
+												</InputField>
+												<ColumnGroup name="ТаблицаОперДанные1Группа1" id="216">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Оперативный план</v8:content>
+														</v8:item>
+													</Title>
+													<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+													<Group>Horizontal</Group>
+													<TitleBackColor>web:Turquoise</TitleBackColor>
+													<ShowInHeader>true</ShowInHeader>
+													<HeaderHorizontalAlign>Center</HeaderHorizontalAlign>
+													<ExtendedTooltip name="ТаблицаОперДанные1Группа1РасширеннаяПодсказка" id="217"/>
+													<ChildItems>
+														<ColumnGroup name="ТаблицаОперДанные1Группа6" id="262">
+															<Group>Horizontal</Group>
+															<TitleBackColor>web:Turquoise</TitleBackColor>
+															<ShowInHeader>true</ShowInHeader>
+															<ExtendedTooltip name="ТаблицаОперДанные1Группа6РасширеннаяПодсказка" id="263"/>
+															<ChildItems>
+																<InputField name="ТаблицаОперДанные1Количество" id="93">
+																	<DataPath>ТаблицаОперДанные1.Количество</DataPath>
+																	<TitleBackColor>web:Turquoise</TitleBackColor>
+																	<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+																	<EditMode>EnterOnInput</EditMode>
+																	<Width>3</Width>
+																	<BorderColor>web:LightGreen</BorderColor>
+																	<ContextMenu name="ТаблицаОперДанные1КоличествоКонтекстноеМеню" id="94"/>
+																	<ExtendedTooltip name="ТаблицаОперДанные1КоличествоРасширеннаяПодсказка" id="95"/>
+																</InputField>
+																<InputField name="ТаблицаОперДанные1Сумма" id="96">
+																	<DataPath>ТаблицаОперДанные1.Сумма</DataPath>
+																	<TitleBackColor>web:Turquoise</TitleBackColor>
+																	<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+																	<EditMode>EnterOnInput</EditMode>
+																	<HeaderHorizontalAlign>Center</HeaderHorizontalAlign>
+																	<Width>10</Width>
+																	<ContextMenu name="ТаблицаОперДанные1СуммаКонтекстноеМеню" id="97"/>
+																	<ExtendedTooltip name="ТаблицаОперДанные1СуммаРасширеннаяПодсказка" id="98"/>
+																</InputField>
+															</ChildItems>
+														</ColumnGroup>
+													</ChildItems>
+												</ColumnGroup>
+												<ColumnGroup name="ТаблицаОперДанные1Группа2" id="218">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Проведено по факту</v8:content>
+														</v8:item>
+													</Title>
+													<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+													<Group>Horizontal</Group>
+													<TitleBackColor>web:Violet</TitleBackColor>
+													<ShowInHeader>true</ShowInHeader>
+													<HeaderHorizontalAlign>Center</HeaderHorizontalAlign>
+													<ExtendedTooltip name="ТаблицаОперДанные1Группа2РасширеннаяПодсказка" id="219"/>
+													<ChildItems>
+														<ColumnGroup name="ТаблицаОперДанные1Группа8" id="317">
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Всего</v8:content>
+																</v8:item>
+															</Title>
+															<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+															<Group>Horizontal</Group>
+															<TitleBackColor>web:Violet</TitleBackColor>
+															<ShowInHeader>true</ShowInHeader>
+															<HeaderHorizontalAlign>Center</HeaderHorizontalAlign>
+															<ExtendedTooltip name="ТаблицаОперДанные1Группа8РасширеннаяПодсказка" id="318"/>
+															<ChildItems>
+																<InputField name="ТаблицаОперДанные1КоличествоПроведноВсего" id="319">
+																	<DataPath>ТаблицаОперДанные1.КоличествоПроведеноВсего</DataPath>
+																	<TitleBackColor>web:Violet</TitleBackColor>
+																	<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+																	<EditMode>EnterOnInput</EditMode>
+																	<ContextMenu name="ТаблицаОперДанные1КоличествоПроведноВсегоКонтекстноеМеню" id="320"/>
+																	<ExtendedTooltip name="ТаблицаОперДанные1КоличествоПроведноВсегоРасширеннаяПодсказка" id="321"/>
+																</InputField>
+																<InputField name="ТаблицаОперДанные1СуммаПроведеноВсего" id="322">
+																	<DataPath>ТаблицаОперДанные1.СуммаПроведеноВсего</DataPath>
+																	<TitleBackColor>web:Violet</TitleBackColor>
+																	<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+																	<EditMode>EnterOnInput</EditMode>
+																	<ContextMenu name="ТаблицаОперДанные1СуммаПроведеноВсегоКонтекстноеМеню" id="323"/>
+																	<ExtendedTooltip name="ТаблицаОперДанные1СуммаПроведеноВсегоРасширеннаяПодсказка" id="324"/>
+																</InputField>
+															</ChildItems>
+														</ColumnGroup>
+														<ColumnGroup name="ТаблицаОперДанные1Группа3" id="220">
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>плановых</v8:content>
+																</v8:item>
+															</Title>
+															<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+															<Group>Horizontal</Group>
+															<TitleBackColor>web:PaleGreen</TitleBackColor>
+															<ShowInHeader>true</ShowInHeader>
+															<HeaderHorizontalAlign>Center</HeaderHorizontalAlign>
+															<ExtendedTooltip name="ТаблицаОперДанные1Группа3РасширеннаяПодсказка" id="221"/>
+															<ChildItems>
+																<InputField name="ТаблицаОперДанные1КоличествоПроведноПоПлану" id="226">
+																	<DataPath>ТаблицаОперДанные1.КоличествоПроведноПоПлану</DataPath>
+																	<TitleBackColor>web:PaleGreen</TitleBackColor>
+																	<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+																	<EditMode>EnterOnInput</EditMode>
+																	<Width>3</Width>
+																	<ContextMenu name="ТаблицаОперДанные1КоличествоПроведноПоПлануКонтекстноеМеню" id="227"/>
+																	<ExtendedTooltip name="ТаблицаОперДанные1КоличествоПроведноПоПлануРасширеннаяПодсказка" id="228"/>
+																</InputField>
+																<InputField name="ТаблицаОперДанные1ОтклонениеКоличество" id="229">
+																	<DataPath>ТаблицаОперДанные1.ОтклонениеКоличество</DataPath>
+																	<TitleBackColor>web:PaleGreen</TitleBackColor>
+																	<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+																	<EditMode>EnterOnInput</EditMode>
+																	<ContextMenu name="ТаблицаОперДанные1ОтклонениеКоличествоКонтекстноеМеню" id="230"/>
+																	<ExtendedTooltip name="ТаблицаОперДанные1ОтклонениеКоличествоРасширеннаяПодсказка" id="231"/>
+																</InputField>
+																<InputField name="ТаблицаОперДанные1СуммаПроведеноПоПлану" id="232">
+																	<DataPath>ТаблицаОперДанные1.СуммаПроведеноПоПлану</DataPath>
+																	<TitleBackColor>web:PaleGreen</TitleBackColor>
+																	<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+																	<EditMode>EnterOnInput</EditMode>
+																	<ContextMenu name="ТаблицаОперДанные1СуммаПроведеноПоПлануКонтекстноеМеню" id="233"/>
+																	<ExtendedTooltip name="ТаблицаОперДанные1СуммаПроведеноПоПлануРасширеннаяПодсказка" id="234"/>
+																</InputField>
+																<InputField name="ТаблицаОперДанные1ОтклонениеСумма" id="235">
+																	<DataPath>ТаблицаОперДанные1.ОтклонениеСумма</DataPath>
+																	<TitleBackColor>web:PaleGreen</TitleBackColor>
+																	<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+																	<EditMode>EnterOnInput</EditMode>
+																	<ContextMenu name="ТаблицаОперДанные1ОтклонениеСуммаКонтекстноеМеню" id="236"/>
+																	<ExtendedTooltip name="ТаблицаОперДанные1ОтклонениеСуммаРасширеннаяПодсказка" id="237"/>
+																</InputField>
+															</ChildItems>
+														</ColumnGroup>
+														<ColumnGroup name="ТаблицаОперДанные1Группа4" id="222">
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>вне плана</v8:content>
+																</v8:item>
+															</Title>
+															<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+															<Group>Horizontal</Group>
+															<TitleBackColor>web:LightPink</TitleBackColor>
+															<ShowInHeader>true</ShowInHeader>
+															<HeaderHorizontalAlign>Center</HeaderHorizontalAlign>
+															<ExtendedTooltip name="ТаблицаОперДанные1Группа4РасширеннаяПодсказка" id="223"/>
+															<ChildItems>
+																<InputField name="ТаблицаОперДанные1КоличествоВнеплан" id="238">
+																	<DataPath>ТаблицаОперДанные1.КоличествоВнеплан</DataPath>
+																	<TitleBackColor>web:LightPink</TitleBackColor>
+																	<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+																	<EditMode>EnterOnInput</EditMode>
+																	<Width>3</Width>
+																	<ContextMenu name="ТаблицаОперДанные1КоличествоВнепланКонтекстноеМеню" id="239"/>
+																	<ExtendedTooltip name="ТаблицаОперДанные1КоличествоВнепланРасширеннаяПодсказка" id="240"/>
+																</InputField>
+																<InputField name="ТаблицаОперДанные1ДоляФактаКоличество" id="241">
+																	<DataPath>ТаблицаОперДанные1.ДоляФактаКоличество</DataPath>
+																	<TitleBackColor>web:LightPink</TitleBackColor>
+																	<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+																	<EditMode>EnterOnInput</EditMode>
+																	<ContextMenu name="ТаблицаОперДанные1ДоляФактаКоличествоКонтекстноеМеню" id="242"/>
+																	<ExtendedTooltip name="ТаблицаОперДанные1ДоляФактаКоличествоРасширеннаяПодсказка" id="243"/>
+																</InputField>
+																<InputField name="ТаблицаОперДанные1СуммаВнеплан" id="244">
+																	<DataPath>ТаблицаОперДанные1.СуммаВнеплан</DataPath>
+																	<TitleBackColor>web:LightPink</TitleBackColor>
+																	<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+																	<EditMode>EnterOnInput</EditMode>
+																	<ContextMenu name="ТаблицаОперДанные1СуммаВнепланКонтекстноеМеню" id="245"/>
+																	<ExtendedTooltip name="ТаблицаОперДанные1СуммаВнепланРасширеннаяПодсказка" id="246"/>
+																</InputField>
+																<InputField name="ТаблицаОперДанные1ДоляФактаСумма" id="247">
+																	<DataPath>ТаблицаОперДанные1.ДоляФактаСумма</DataPath>
+																	<TitleBackColor>web:LightPink</TitleBackColor>
+																	<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+																	<EditMode>EnterOnInput</EditMode>
+																	<ContextMenu name="ТаблицаОперДанные1ДоляФактаСуммаКонтекстноеМеню" id="248"/>
+																	<ExtendedTooltip name="ТаблицаОперДанные1ДоляФактаСуммаРасширеннаяПодсказка" id="249"/>
+																</InputField>
+															</ChildItems>
+														</ColumnGroup>
+													</ChildItems>
+												</ColumnGroup>
+												<ColumnGroup name="ТаблицаОперДанные1Группа5" id="224">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Не проведено</v8:content>
+														</v8:item>
+													</Title>
+													<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+													<Group>Horizontal</Group>
+													<ShowInHeader>true</ShowInHeader>
+													<HeaderHorizontalAlign>Center</HeaderHorizontalAlign>
+													<ExtendedTooltip name="ТаблицаОперДанные1Группа5РасширеннаяПодсказка" id="225"/>
+													<ChildItems>
+														<ColumnGroup name="ТаблицаОперДанные1Группа7" id="264">
+															<Group>Horizontal</Group>
+															<ShowInHeader>true</ShowInHeader>
+															<ExtendedTooltip name="ТаблицаОперДанные1Группа7РасширеннаяПодсказка" id="265"/>
+															<ChildItems>
+																<InputField name="ТаблицаОперДанные1КоличествоНеПроведено" id="250">
+																	<DataPath>ТаблицаОперДанные1.КоличествоНеПроведено</DataPath>
+																	<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+																	<EditMode>EnterOnInput</EditMode>
+																	<Width>3</Width>
+																	<ContextMenu name="ТаблицаОперДанные1КоличествоНеПроведеноКонтекстноеМеню" id="251"/>
+																	<ExtendedTooltip name="ТаблицаОперДанные1КоличествоНеПроведеноРасширеннаяПодсказка" id="252"/>
+																</InputField>
+																<InputField name="ТаблицаОперДанные1ДоляПланаКоличество" id="253">
+																	<DataPath>ТаблицаОперДанные1.ДоляПланаКоличество</DataPath>
+																	<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+																	<EditMode>EnterOnInput</EditMode>
+																	<ContextMenu name="ТаблицаОперДанные1ДоляПланаКоличествоКонтекстноеМеню" id="254"/>
+																	<ExtendedTooltip name="ТаблицаОперДанные1ДоляПланаКоличествоРасширеннаяПодсказка" id="255"/>
+																</InputField>
+																<InputField name="ТаблицаОперДанные1СуммаНеПроведено" id="256">
+																	<DataPath>ТаблицаОперДанные1.СуммаНеПроведено</DataPath>
+																	<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+																	<EditMode>EnterOnInput</EditMode>
+																	<ContextMenu name="ТаблицаОперДанные1СуммаНеПроведеноКонтекстноеМеню" id="257"/>
+																	<ExtendedTooltip name="ТаблицаОперДанные1СуммаНеПроведеноРасширеннаяПодсказка" id="258"/>
+																</InputField>
+																<InputField name="ТаблицаОперДанные1ДоляПланаСумма" id="259">
+																	<DataPath>ТаблицаОперДанные1.ДоляПланаСумма</DataPath>
+																	<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+																	<EditMode>EnterOnInput</EditMode>
+																	<ContextMenu name="ТаблицаОперДанные1ДоляПланаСуммаКонтекстноеМеню" id="260"/>
+																	<ExtendedTooltip name="ТаблицаОперДанные1ДоляПланаСуммаРасширеннаяПодсказка" id="261"/>
+																</InputField>
+															</ChildItems>
+														</ColumnGroup>
+													</ChildItems>
+												</ColumnGroup>
+											</ChildItems>
+										</Table>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="Затраты" id="141">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Затраты и отклонения</v8:content>
+										</v8:item>
+									</Title>
+									<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Затраты</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Height>10</Height>
+									<Group>Horizontal</Group>
+									<ChildItemsWidth>LeftWidest</ChildItemsWidth>
+									<ExtendedTooltip name="ЗатратыРасширеннаяПодсказка" id="142"/>
+									<ChildItems>
+										<Table name="ТаблицаОперДанные3" id="126">
+											<Representation>List</Representation>
+											<CommandBarLocation>None</CommandBarLocation>
+											<ReadOnly>true</ReadOnly>
+											<HeightInTableRows>3</HeightInTableRows>
+											<RowSelectionMode>Row</RowSelectionMode>
+											<VerticalScrollBar>DontUse</VerticalScrollBar>
+											<HorizontalLines>false</HorizontalLines>
+											<VerticalLines>false</VerticalLines>
+											<UseAlternationRowColor>true</UseAlternationRowColor>
+											<AutoInsertNewRow>true</AutoInsertNewRow>
+											<Output>Enable</Output>
+											<VerticalStretch>false</VerticalStretch>
+											<EnableStartDrag>true</EnableStartDrag>
+											<EnableDrag>true</EnableDrag>
+											<FileDragMode>AsFile</FileDragMode>
+											<DataPath>ТаблицаОперДанные3</DataPath>
+											<BackColor>style:FormBackColor</BackColor>
+											<BorderColor>style:FormBackColor</BorderColor>
+											<SearchStringLocation>None</SearchStringLocation>
+											<ViewStatusLocation>None</ViewStatusLocation>
+											<SearchControlLocation>None</SearchControlLocation>
+											<RowFilter xsi:nil="true"/>
+											<ContextMenu name="ТаблицаОперДанные3КонтекстноеМеню" id="127"/>
+											<AutoCommandBar name="ТаблицаОперДанные3КоманднаяПанель" id="128"/>
+											<ExtendedTooltip name="ТаблицаОперДанные3РасширеннаяПодсказка" id="129"/>
+											<SearchStringAddition name="ТаблицаОперДанные3СтрокаПоиска" id="308">
+												<AdditionSource>
+													<Item>ТаблицаОперДанные3</Item>
+													<Type>SearchStringRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="ТаблицаОперДанные3СтрокаПоискаКонтекстноеМеню" id="309"/>
+												<ExtendedTooltip name="ТаблицаОперДанные3СтрокаПоискаРасширеннаяПодсказка" id="310"/>
+											</SearchStringAddition>
+											<ViewStatusAddition name="ТаблицаОперДанные3СостояниеПросмотра" id="311">
+												<AdditionSource>
+													<Item>ТаблицаОперДанные3</Item>
+													<Type>ViewStatusRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="ТаблицаОперДанные3СостояниеПросмотраКонтекстноеМеню" id="312"/>
+												<ExtendedTooltip name="ТаблицаОперДанные3СостояниеПросмотраРасширеннаяПодсказка" id="313"/>
+											</ViewStatusAddition>
+											<SearchControlAddition name="ТаблицаОперДанные3УправлениеПоиском" id="314">
+												<AdditionSource>
+													<Item>ТаблицаОперДанные3</Item>
+													<Type>SearchControl</Type>
+												</AdditionSource>
+												<ContextMenu name="ТаблицаОперДанные3УправлениеПоискомКонтекстноеМеню" id="315"/>
+												<ExtendedTooltip name="ТаблицаОперДанные3УправлениеПоискомРасширеннаяПодсказка" id="316"/>
+											</SearchControlAddition>
+											<ChildItems>
+												<InputField name="ТаблицаОперДанные3Показатель" id="130">
+													<DataPath>ТаблицаОперДанные3.Показатель</DataPath>
+													<TitleBackColor>style:ButtonBackColor</TitleBackColor>
+													<TitleLocation>None</TitleLocation>
+													<EditMode>EnterOnInput</EditMode>
+													<Width>25</Width>
+													<BorderColor>style:FormBackColor</BorderColor>
+													<ContextMenu name="ТаблицаОперДанные3ПоказательКонтекстноеМеню" id="131"/>
+													<ExtendedTooltip name="ТаблицаОперДанные3ПоказательРасширеннаяПодсказка" id="132"/>
+												</InputField>
+												<ColumnGroup name="ТаблицаОперДанные3Группа1" id="269">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Запланировано</v8:content>
+														</v8:item>
+													</Title>
+													<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+													<Group>Horizontal</Group>
+													<TitleBackColor>web:Turquoise</TitleBackColor>
+													<ShowInHeader>true</ShowInHeader>
+													<HeaderHorizontalAlign>Center</HeaderHorizontalAlign>
+													<ExtendedTooltip name="ТаблицаОперДанные3Группа1РасширеннаяПодсказка" id="270"/>
+													<ChildItems>
+														<InputField name="ТаблицаОперДанные3ПроцентПланаСумма" id="136">
+															<DataPath>ТаблицаОперДанные3.БюджетСумма</DataPath>
+															<TitleBackColor>web:Turquoise</TitleBackColor>
+															<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ТаблицаОперДанные3ПроцентПланаСуммаКонтекстноеМеню" id="137"/>
+															<ExtendedTooltip name="ТаблицаОперДанные3ПроцентПланаСуммаРасширеннаяПодсказка" id="138"/>
+														</InputField>
+														<InputField name="ТаблицаОперДанные3Сумма" id="133">
+															<DataPath>ТаблицаОперДанные3.ПланСумма</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Оперативный план, руб.</v8:content>
+																</v8:item>
+															</Title>
+															<TitleBackColor>web:Turquoise</TitleBackColor>
+															<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+															<EditMode>EnterOnInput</EditMode>
+															<Width>10</Width>
+															<ContextMenu name="ТаблицаОперДанные3СуммаКонтекстноеМеню" id="134"/>
+															<ExtendedTooltip name="ТаблицаОперДанные3СуммаРасширеннаяПодсказка" id="135"/>
+														</InputField>
+													</ChildItems>
+												</ColumnGroup>
+												<ColumnGroup name="ТаблицаОперДанные3Группа2" id="271">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Проведено по факту</v8:content>
+														</v8:item>
+													</Title>
+													<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+													<Group>Horizontal</Group>
+													<TitleBackColor>web:Violet</TitleBackColor>
+													<ShowInHeader>true</ShowInHeader>
+													<HeaderHorizontalAlign>Center</HeaderHorizontalAlign>
+													<ExtendedTooltip name="ТаблицаОперДанные3Группа2РасширеннаяПодсказка" id="272"/>
+													<ChildItems>
+														<ColumnGroup name="ТаблицаОперДанные3Группа6" id="350">
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Всего</v8:content>
+																</v8:item>
+															</Title>
+															<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+															<TitleBackColor>web:Violet</TitleBackColor>
+															<ShowInHeader>true</ShowInHeader>
+															<HeaderHorizontalAlign>Center</HeaderHorizontalAlign>
+															<ExtendedTooltip name="ТаблицаОперДанные3Группа6РасширеннаяПодсказка" id="351"/>
+															<ChildItems>
+																<InputField name="ТаблицаОперДанные3ПроведеноСуммаВсего" id="352">
+																	<DataPath>ТаблицаОперДанные3.ПроведеноСуммаВсего</DataPath>
+																	<TitleBackColor>web:Violet</TitleBackColor>
+																	<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+																	<EditMode>EnterOnInput</EditMode>
+																	<ContextMenu name="ТаблицаОперДанные3ПроведеноСуммаВсегоКонтекстноеМеню" id="353"/>
+																	<ExtendedTooltip name="ТаблицаОперДанные3ПроведеноСуммаВсегоРасширеннаяПодсказка" id="354"/>
+																</InputField>
+															</ChildItems>
+														</ColumnGroup>
+														<ColumnGroup name="ТаблицаОперДанные3Группа3" id="273">
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>плановых</v8:content>
+																</v8:item>
+															</Title>
+															<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+															<Group>Horizontal</Group>
+															<TitleBackColor>web:LightGreen</TitleBackColor>
+															<ShowInHeader>true</ShowInHeader>
+															<HeaderHorizontalAlign>Center</HeaderHorizontalAlign>
+															<ExtendedTooltip name="ТаблицаОперДанные3Группа3РасширеннаяПодсказка" id="274"/>
+															<ChildItems>
+																<InputField name="ТаблицаОперДанные3ПроведеноСуммаПлан" id="279">
+																	<DataPath>ТаблицаОперДанные3.ПроведеноСуммаПлан</DataPath>
+																	<TitleBackColor>web:LightGreen</TitleBackColor>
+																	<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+																	<EditMode>EnterOnInput</EditMode>
+																	<ContextMenu name="ТаблицаОперДанные3ПроведеноСуммаПланКонтекстноеМеню" id="280"/>
+																	<ExtendedTooltip name="ТаблицаОперДанные3ПроведеноСуммаПланРасширеннаяПодсказка" id="281"/>
+																</InputField>
+																<InputField name="ТаблицаОперДанные3Отклонение" id="282">
+																	<DataPath>ТаблицаОперДанные3.Отклонение</DataPath>
+																	<TitleBackColor>web:LightGreen</TitleBackColor>
+																	<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+																	<EditMode>EnterOnInput</EditMode>
+																	<ContextMenu name="ТаблицаОперДанные3ОтклонениеКонтекстноеМеню" id="283"/>
+																	<ExtendedTooltip name="ТаблицаОперДанные3ОтклонениеРасширеннаяПодсказка" id="284"/>
+																</InputField>
+															</ChildItems>
+														</ColumnGroup>
+														<ColumnGroup name="ТаблицаОперДанные3Группа4" id="275">
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>вне плана</v8:content>
+																</v8:item>
+															</Title>
+															<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+															<Group>Horizontal</Group>
+															<TitleBackColor>web:LightPink</TitleBackColor>
+															<ShowInHeader>true</ShowInHeader>
+															<HeaderHorizontalAlign>Center</HeaderHorizontalAlign>
+															<ExtendedTooltip name="ТаблицаОперДанные3Группа4РасширеннаяПодсказка" id="276"/>
+															<ChildItems>
+																<InputField name="ТаблицаОперДанные3ПроведеноСуммаВнеплан" id="285">
+																	<DataPath>ТаблицаОперДанные3.ПроведеноСуммаВнеплан</DataPath>
+																	<TitleBackColor>web:LightPink</TitleBackColor>
+																	<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+																	<EditMode>EnterOnInput</EditMode>
+																	<ContextMenu name="ТаблицаОперДанные3ПроведеноСуммаВнепланКонтекстноеМеню" id="286"/>
+																	<ExtendedTooltip name="ТаблицаОперДанные3ПроведеноСуммаВнепланРасширеннаяПодсказка" id="287"/>
+																</InputField>
+																<InputField name="ТаблицаОперДанные3ДоляФакта" id="288">
+																	<DataPath>ТаблицаОперДанные3.ДоляФакта</DataPath>
+																	<TitleBackColor>web:LightPink</TitleBackColor>
+																	<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+																	<EditMode>EnterOnInput</EditMode>
+																	<ContextMenu name="ТаблицаОперДанные3ДоляФактаКонтекстноеМеню" id="289"/>
+																	<ExtendedTooltip name="ТаблицаОперДанные3ДоляФактаРасширеннаяПодсказка" id="290"/>
+																</InputField>
+															</ChildItems>
+														</ColumnGroup>
+													</ChildItems>
+												</ColumnGroup>
+												<ColumnGroup name="ТаблицаОперДанные3Группа5" id="277">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Не проведено</v8:content>
+														</v8:item>
+													</Title>
+													<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+													<Group>Horizontal</Group>
+													<ShowInHeader>true</ShowInHeader>
+													<HeaderHorizontalAlign>Center</HeaderHorizontalAlign>
+													<ExtendedTooltip name="ТаблицаОперДанные3Группа5РасширеннаяПодсказка" id="278"/>
+													<ChildItems>
+														<InputField name="ТаблицаОперДанные3НеПроведеноСумма" id="291">
+															<DataPath>ТаблицаОперДанные3.НеПроведеноСумма</DataPath>
+															<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ТаблицаОперДанные3НеПроведеноСуммаКонтекстноеМеню" id="292"/>
+															<ExtendedTooltip name="ТаблицаОперДанные3НеПроведеноСуммаРасширеннаяПодсказка" id="293"/>
+														</InputField>
+														<InputField name="ТаблицаОперДанные3ДоляПлана" id="294">
+															<DataPath>ТаблицаОперДанные3.ДоляПлана</DataPath>
+															<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ТаблицаОперДанные3ДоляПланаКонтекстноеМеню" id="295"/>
+															<ExtendedTooltip name="ТаблицаОперДанные3ДоляПланаРасширеннаяПодсказка" id="296"/>
+														</InputField>
+													</ChildItems>
+												</ColumnGroup>
+											</ChildItems>
+										</Table>
+										<Table name="ТаблицаОперДанные7" id="325">
+											<Representation>List</Representation>
+											<CommandBarLocation>None</CommandBarLocation>
+											<ReadOnly>true</ReadOnly>
+											<RowSelectionMode>Row</RowSelectionMode>
+											<HorizontalLines>false</HorizontalLines>
+											<VerticalLines>false</VerticalLines>
+											<UseAlternationRowColor>true</UseAlternationRowColor>
+											<AutoInsertNewRow>true</AutoInsertNewRow>
+											<VerticalStretch>false</VerticalStretch>
+											<EnableStartDrag>true</EnableStartDrag>
+											<EnableDrag>true</EnableDrag>
+											<FileDragMode>AsFile</FileDragMode>
+											<DataPath>ТаблицаОперДанные7</DataPath>
+											<BackColor>style:FormBackColor</BackColor>
+											<BorderColor>style:FormBackColor</BorderColor>
+											<RowFilter xsi:nil="true"/>
+											<ContextMenu name="ТаблицаОперДанные7КонтекстноеМеню" id="326"/>
+											<AutoCommandBar name="ТаблицаОперДанные7КоманднаяПанель" id="327"/>
+											<ExtendedTooltip name="ТаблицаОперДанные7РасширеннаяПодсказка" id="328"/>
+											<SearchStringAddition name="ТаблицаОперДанные7СтрокаПоиска" id="329">
+												<AdditionSource>
+													<Item>ТаблицаОперДанные7</Item>
+													<Type>SearchStringRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="ТаблицаОперДанные7СтрокаПоискаКонтекстноеМеню" id="332"/>
+												<ExtendedTooltip name="ТаблицаОперДанные7СтрокаПоискаРасширеннаяПодсказка" id="333"/>
+											</SearchStringAddition>
+											<ViewStatusAddition name="ТаблицаОперДанные7СостояниеПросмотра" id="334">
+												<AdditionSource>
+													<Item>ТаблицаОперДанные7</Item>
+													<Type>ViewStatusRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="ТаблицаОперДанные7СостояниеПросмотраКонтекстноеМеню" id="337"/>
+												<ExtendedTooltip name="ТаблицаОперДанные7СостояниеПросмотраРасширеннаяПодсказка" id="338"/>
+											</ViewStatusAddition>
+											<SearchControlAddition name="ТаблицаОперДанные7УправлениеПоиском" id="339">
+												<AdditionSource>
+													<Item>ТаблицаОперДанные7</Item>
+													<Type>SearchControl</Type>
+												</AdditionSource>
+												<ContextMenu name="ТаблицаОперДанные7УправлениеПоискомКонтекстноеМеню" id="342"/>
+												<ExtendedTooltip name="ТаблицаОперДанные7УправлениеПоискомРасширеннаяПодсказка" id="343"/>
+											</SearchControlAddition>
+											<ChildItems>
+												<InputField name="ТаблицаОперДанные7Показатель" id="344">
+													<DataPath>ТаблицаОперДанные7.Показатель</DataPath>
+													<TitleBackColor>style:ButtonBackColor</TitleBackColor>
+													<TitleLocation>None</TitleLocation>
+													<EditMode>EnterOnInput</EditMode>
+													<BorderColor>style:FormBackColor</BorderColor>
+													<ContextMenu name="ТаблицаОперДанные7ПоказательКонтекстноеМеню" id="345"/>
+													<ExtendedTooltip name="ТаблицаОперДанные7ПоказательРасширеннаяПодсказка" id="346"/>
+												</InputField>
+												<InputField name="ТаблицаОперДанные7Количество" id="347">
+													<DataPath>ТаблицаОперДанные7.Количество</DataPath>
+													<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+													<EditMode>EnterOnInput</EditMode>
+													<ContextMenu name="ТаблицаОперДанные7КоличествоКонтекстноеМеню" id="348"/>
+													<ExtendedTooltip name="ТаблицаОперДанные7КоличествоРасширеннаяПодсказка" id="349"/>
+												</InputField>
+											</ChildItems>
+										</Table>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="УдельныеПоказателиГруппа" id="360">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Удельные показатели</v8:content>
+										</v8:item>
+									</Title>
+									<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Удельные показатели группа</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Horizontal</Group>
+									<ExtendedTooltip name="УдельныеПоказателиГруппаРасширеннаяПодсказка" id="361"/>
+									<ChildItems>
+										<Table name="УдельныеПоказатели" id="362">
+											<Representation>List</Representation>
+											<CommandBarLocation>None</CommandBarLocation>
+											<ReadOnly>true</ReadOnly>
+											<Width>84</Width>
+											<RowSelectionMode>Row</RowSelectionMode>
+											<HorizontalLines>false</HorizontalLines>
+											<VerticalLines>false</VerticalLines>
+											<UseAlternationRowColor>true</UseAlternationRowColor>
+											<AutoInsertNewRow>true</AutoInsertNewRow>
+											<HorizontalStretch>false</HorizontalStretch>
+											<EnableStartDrag>true</EnableStartDrag>
+											<EnableDrag>true</EnableDrag>
+											<FileDragMode>AsFile</FileDragMode>
+											<DataPath>ТаблицаУдельныеПоказатели</DataPath>
+											<BackColor>style:FormBackColor</BackColor>
+											<BorderColor>style:FormBackColor</BorderColor>
+											<RowFilter xsi:nil="true"/>
+											<ContextMenu name="УдельныеПоказателиКонтекстноеМеню" id="363"/>
+											<AutoCommandBar name="УдельныеПоказателиКоманднаяПанель" id="364"/>
+											<ExtendedTooltip name="УдельныеПоказателиРасширеннаяПодсказка" id="365"/>
+											<SearchStringAddition name="УдельныеПоказателиСтрокаПоиска" id="366">
+												<AdditionSource>
+													<Item>УдельныеПоказатели</Item>
+													<Type>SearchStringRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="УдельныеПоказателиСтрокаПоискаКонтекстноеМеню" id="369"/>
+												<ExtendedTooltip name="УдельныеПоказателиСтрокаПоискаРасширеннаяПодсказка" id="370"/>
+											</SearchStringAddition>
+											<ViewStatusAddition name="УдельныеПоказателиСостояниеПросмотра" id="371">
+												<AdditionSource>
+													<Item>УдельныеПоказатели</Item>
+													<Type>ViewStatusRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="УдельныеПоказателиСостояниеПросмотраКонтекстноеМеню" id="374"/>
+												<ExtendedTooltip name="УдельныеПоказателиСостояниеПросмотраРасширеннаяПодсказка" id="375"/>
+											</ViewStatusAddition>
+											<SearchControlAddition name="УдельныеПоказателиУправлениеПоиском" id="376">
+												<AdditionSource>
+													<Item>УдельныеПоказатели</Item>
+													<Type>SearchControl</Type>
+												</AdditionSource>
+												<ContextMenu name="УдельныеПоказателиУправлениеПоискомКонтекстноеМеню" id="379"/>
+												<ExtendedTooltip name="УдельныеПоказателиУправлениеПоискомРасширеннаяПодсказка" id="380"/>
+											</SearchControlAddition>
+											<ChildItems>
+												<InputField name="УдельныеПоказателиПоказатель" id="381">
+													<DataPath>ТаблицаУдельныеПоказатели.Показатель</DataPath>
+													<TitleBackColor>style:ButtonBackColor</TitleBackColor>
+													<TitleLocation>None</TitleLocation>
+													<EditMode>EnterOnInput</EditMode>
+													<Width>35</Width>
+													<HorizontalStretch>false</HorizontalStretch>
+													<BorderColor>style:FormBackColor</BorderColor>
+													<ContextMenu name="УдельныеПоказателиПоказательКонтекстноеМеню" id="382"/>
+													<ExtendedTooltip name="УдельныеПоказателиПоказательРасширеннаяПодсказка" id="383"/>
+												</InputField>
+												<ColumnGroup name="УдельныеПоказателиГруппа1" id="393">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Запланировано</v8:content>
+														</v8:item>
+													</Title>
+													<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+													<HorizontalStretch>false</HorizontalStretch>
+													<Group>Horizontal</Group>
+													<TitleBackColor>web:Turquoise</TitleBackColor>
+													<ShowInHeader>true</ShowInHeader>
+													<HeaderHorizontalAlign>Center</HeaderHorizontalAlign>
+													<ExtendedTooltip name="УдельныеПоказателиГруппа1РасширеннаяПодсказка" id="394"/>
+													<ChildItems>
+														<InputField name="УдельныеПоказателиБюджет" id="384">
+															<DataPath>ТаблицаУдельныеПоказатели.Бюджет</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Бюджет, руб./т.</v8:content>
+																</v8:item>
+															</Title>
+															<TitleBackColor>web:Turquoise</TitleBackColor>
+															<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+															<EditMode>EnterOnInput</EditMode>
+															<Width>13</Width>
+															<HorizontalStretch>false</HorizontalStretch>
+															<ContextMenu name="УдельныеПоказателиБюджетКонтекстноеМеню" id="385"/>
+															<ExtendedTooltip name="УдельныеПоказателиБюджетРасширеннаяПодсказка" id="386"/>
+														</InputField>
+														<InputField name="УдельныеПоказателиОперативный" id="387">
+															<DataPath>ТаблицаУдельныеПоказатели.Оперативный</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Оперативный план, руб./т.</v8:content>
+																</v8:item>
+															</Title>
+															<TitleBackColor>web:Turquoise</TitleBackColor>
+															<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+															<EditMode>EnterOnInput</EditMode>
+															<Width>10</Width>
+															<HorizontalStretch>false</HorizontalStretch>
+															<ContextMenu name="УдельныеПоказателиОперативныйКонтекстноеМеню" id="388"/>
+															<ExtendedTooltip name="УдельныеПоказателиОперативныйРасширеннаяПодсказка" id="389"/>
+														</InputField>
+													</ChildItems>
+												</ColumnGroup>
+												<InputField name="УдельныеПоказателиФакт" id="390">
+													<DataPath>ТаблицаУдельныеПоказатели.Факт</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Факт, руб./т.</v8:content>
+														</v8:item>
+													</Title>
+													<TitleBackColor>web:Violet</TitleBackColor>
+													<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+													<EditMode>EnterOnInput</EditMode>
+													<HeaderHorizontalAlign>Center</HeaderHorizontalAlign>
+													<Width>8</Width>
+													<HorizontalStretch>false</HorizontalStretch>
+													<ContextMenu name="УдельныеПоказателиФактКонтекстноеМеню" id="391"/>
+													<ExtendedTooltip name="УдельныеПоказателиФактРасширеннаяПодсказка" id="392"/>
+												</InputField>
+											</ChildItems>
+										</Table>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.ит_РабочееМестоРуководителя</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="ДатаРабочегоСтола" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата рабочего стола</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:dateTime</v8:Type>
+				<v8:DateQualifiers>
+					<v8:DateFractions>DateTime</v8:DateFractions>
+				</v8:DateQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="Организация" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Организация</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.Организации</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ТаблицаОперДанные1" id="4">
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Показатель" id="1">
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>50</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Количество" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>шт.</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="Сумма" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сумма, руб.</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="КоличествоПроведноПоПлану" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>шт.</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="СуммаПроведеноПоПлану" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сумма, руб.</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ОтклонениеКоличество" id="8">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Отклонение, %</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ОтклонениеСумма" id="9">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Отклонение, %</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="КоличествоВнеплан" id="10">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>шт.</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="СуммаВнеплан" id="11">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сумма, руб.</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ДоляФактаКоличество" id="12">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Доля в факте, %</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ДоляФактаСумма" id="13">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Доля в факте, %</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="КоличествоНеПроведено" id="14">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>шт.</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="СуммаНеПроведено" id="15">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сумма, руб.</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ДоляПланаКоличество" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Доля в плане, %</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ДоляПланаСумма" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Доля в плане, %</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="Отклонения" id="16">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Отклонения</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="КоличествоПроведеноВсего" id="17">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>шт.</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="СуммаПроведеноВсего" id="18">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сумма, руб.</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ТаблицаОперДанные3" id="6">
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Показатель" id="1">
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>50</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ПланСумма" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Запланировано, руб.</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="БюджетСумма" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Бюджет, руб.</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ПроведеноСуммаПлан" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сумма, руб.</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="Отклонение" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Отклонение, %</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ПроведеноСуммаВнеплан" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сумма, руб.</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ДоляФакта" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Доля в факте, %</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="НеПроведеноСумма" id="8">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сумма, руб.</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ДоляПлана" id="9">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Доля в плане, %</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ПроведеноСуммаВсего" id="10">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сумма, руб.</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ПериодАнализаОД" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Период анализа</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:StandardPeriod</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ТаблицаОперДанные7" id="5">
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Показатель" id="1">
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>50</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Количество" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Количество</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="Реквизит1" id="7">
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ТаблицаУдельныеПоказатели" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Таблица удельные показатели</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Показатель" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Показатель</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>50</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Бюджет" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Бюджет</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>2</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="Оперативный" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Оперативный</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>2</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="Факт" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Факт</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>2</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>УдельныеПоказателиПоказатель</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">ТаблицаУдельныеПоказатели.Показатель</dcsset:left>
+						<dcsset:comparisonType>Contains</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:string">За период</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Шрифт</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Font" ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>УдельныеПоказателиПоказатель</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">ТаблицаУдельныеПоказатели.Показатель</dcsset:left>
+						<dcsset:comparisonType>Contains</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:string">С начала года</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Шрифт</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Font" ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+	<Commands>
+		<Command name="ОбновитьОперативныеДанные" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить оперативные данные</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОбновитьОперативныеДанные</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="Печать" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Печать</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Печать</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Печать</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ОткрытьБюджетыКсогласованию" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть бюджеты ксогласованию</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть бюджеты ксогласованию</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОткрытьБюджетыКсогласованию</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="Сохранить" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Сохранить</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ОткрытьАктыКСогласованию" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть акты к согласованию</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть акты расследования аварий к согласованию</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОткрытьАктыКСогласованию</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

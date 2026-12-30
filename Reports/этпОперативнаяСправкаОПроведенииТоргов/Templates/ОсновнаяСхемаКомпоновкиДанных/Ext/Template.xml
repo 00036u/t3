@@ -1,0 +1,926 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Заявка</dataPath>
+			<field>Заявка</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Лот</dataPath>
+			<field>Лот</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Номенклатура</dataPath>
+			<field>Номенклатура</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПериодПланирования</dataPath>
+			<field>ПериодПланирования</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Поставщик</dataPath>
+			<field>Поставщик</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СтавкаНДС</dataPath>
+			<field>СтавкаНДС</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>РезультатТоргов</dataPath>
+			<field>РезультатТоргов</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НеплановыеЗакупкиСумма</dataPath>
+			<field>НеплановыеЗакупкиСумма</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сумма, тыс. руб</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПлановыеЗакупкиСумма</dataPath>
+			<field>ПлановыеЗакупкиСумма</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сумма, тыс. руб</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОбъявленоСумма</dataPath>
+			<field>ОбъявленоСумма</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сумма, тыс. руб</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВОформленииСумма</dataPath>
+			<field>ВОформленииСумма</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сумма, тыс. руб</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОформленоСумма</dataPath>
+			<field>ОформленоСумма</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сумма, тыс. руб</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидЗакупки</dataPath>
+			<field>ВидЗакупки</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вид закупки</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидДеятельности</dataPath>
+			<field>ВидДеятельности</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ИсточникФинансирования</dataPath>
+			<field>ИсточникФинансирования</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Организатор</dataPath>
+			<field>Организатор</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Программа</dataPath>
+			<field>Программа</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВОформлении</dataPath>
+			<field>ВОформлении</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>В оформлении</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НеплановыеЗакупки</dataPath>
+			<field>НеплановыеЗакупки</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Неплановые закупки</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Объявлено</dataPath>
+			<field>Объявлено</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Объявлено</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Оформлено</dataPath>
+			<field>Оформлено</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Оформлено</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПлановыеЗакупки</dataPath>
+			<field>ПлановыеЗакупки</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Плановые закупки</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВОформленииСуммаСНДС</dataPath>
+			<field>ВОформленииСуммаСНДС</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>В оформлении сумма c НДС</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НеплановыеЗакупкиСуммаСНДС</dataPath>
+			<field>НеплановыеЗакупкиСуммаСНДС</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Неплановые закупки сумма c НДС</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОбъявленоСуммаСНДС</dataPath>
+			<field>ОбъявленоСуммаСНДС</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Объявлено сумма c НДС</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОформленоСуммаСНДС</dataPath>
+			<field>ОформленоСуммаСНДС</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Оформлено сумма c НДС</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПлановыеЗакупкиСуммаСНДС</dataPath>
+			<field>ПлановыеЗакупкиСуммаСНДС</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Плановые закупки сумма c НДС</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЦентрФинансовойОтветственности</dataPath>
+			<field>ЦентрФинансовойОтветственности</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НоменклатураПоставщика</dataPath>
+			<field>НоменклатураПоставщика</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ХарактеристикаНоменклатуры</dataPath>
+			<field>ХарактеристикаНоменклатуры</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СпособЗакупки</dataPath>
+			<field>СпособЗакупки</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЕдиницаИзмерения</dataPath>
+			<field>ЕдиницаИзмерения</field>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ
+	этпЛотыПланОбороты.Лот.СпособЗакупки КАК ВидЗакупки,
+	ВЫБОР
+		КОГДА этпЛотыПланОбороты.Лот.ПланЗакупки &lt;&gt; ЗНАЧЕНИЕ(Справочник.этпПланыЗакупок.ВнеплановаяЗакупка)
+			ТОГДА этпЛотыПланОбороты.Лот
+		ИНАЧЕ ЗНАЧЕНИЕ(Документ.этпЛот.Пустаяссылка)
+	КОНЕЦ КАК ПлановыеЗакупки,
+	ВЫБОР
+		КОГДА этпЛотыПланОбороты.Лот.ПланЗакупки &lt;&gt; ЗНАЧЕНИЕ(Справочник.этпПланыЗакупок.ВнеплановаяЗакупка)
+			ТОГДА этпЛотыПланОбороты.СуммаОборот - этпЛотыПланОбороты.СуммаНДСОборот
+		ИНАЧЕ 0
+	КОНЕЦ КАК ПлановыеЗакупкиСумма,
+	ВЫБОР
+		КОГДА этпЛотыПланОбороты.Лот.ПланЗакупки &lt;&gt; ЗНАЧЕНИЕ(Справочник.этпПланыЗакупок.ВнеплановаяЗакупка)
+			ТОГДА этпЛотыПланОбороты.СуммаОборот
+		ИНАЧЕ 0
+	КОНЕЦ КАК ПлановыеЗакупкиСуммаСНДС,
+	ВЫБОР
+		КОГДА этпЛотыПланОбороты.Лот.ПланЗакупки = ЗНАЧЕНИЕ(Справочник.этпПланыЗакупок.ВнеплановаяЗакупка)
+			ТОГДА этпЛотыПланОбороты.Лот
+		ИНАЧЕ ЗНАЧЕНИЕ(Документ.этпЛот.Пустаяссылка)
+	КОНЕЦ КАК НеплановыеЗакупки,
+	ВЫБОР
+		КОГДА этпЛотыПланОбороты.Лот.ПланЗакупки = ЗНАЧЕНИЕ(Справочник.этпПланыЗакупок.ВнеплановаяЗакупка)
+			ТОГДА этпЛотыПланОбороты.СуммаОборот - этпЛотыПланОбороты.СуммаНДСОборот
+		ИНАЧЕ 0
+	КОНЕЦ КАК НеплановыеЗакупкиСумма,
+	ВЫБОР
+		КОГДА этпЛотыПланОбороты.Лот.ПланЗакупки = ЗНАЧЕНИЕ(Справочник.этпПланыЗакупок.ВнеплановаяЗакупка)
+			ТОГДА этпЛотыПланОбороты.СуммаОборот
+		ИНАЧЕ 0
+	КОНЕЦ КАК НеплановыеЗакупкиСуммаСНДС,
+	ВЫБОР
+		КОГДА этпЛотыФактОбороты.РезультатТоргов.Статус = ЗНАЧЕНИЕ(Перечисление.этпСтатусыРезультатаТоргов.ОбъявленныеТорги)
+			ТОГДА этпЛотыФактОбороты.Лот
+		ИНАЧЕ ЗНАЧЕНИЕ(Документ.этпЛот.Пустаяссылка)
+	КОНЕЦ КАК Объявлено,
+	ВЫБОР
+		КОГДА этпЛотыФактОбороты.РезультатТоргов.Статус = ЗНАЧЕНИЕ(Перечисление.этпСтатусыРезультатаТоргов.ОбъявленныеТорги)
+			ТОГДА этпЛотыФактОбороты.СуммаОборот - этпЛотыФактОбороты.СуммаНДСОборот
+		ИНАЧЕ 0
+	КОНЕЦ КАК ОбъявленоСумма,
+	ВЫБОР
+		КОГДА этпЛотыФактОбороты.РезультатТоргов.Статус = ЗНАЧЕНИЕ(Перечисление.этпСтатусыРезультатаТоргов.ОбъявленныеТорги)
+			ТОГДА этпЛотыФактОбороты.СуммаОборот
+		ИНАЧЕ 0
+	КОНЕЦ КАК ОбъявленоСуммаСНДС,
+	ВЫБОР
+		КОГДА (этпЛотыФактОбороты.РезультатТоргов.Статус = ЗНАЧЕНИЕ(Перечисление.этпСтатусыРезультатаТоргов.СостоявшиесяТорги)
+				ИЛИ этпЛотыФактОбороты.РезультатТоргов.Статус = ЗНАЧЕНИЕ(Перечисление.этпСтатусыРезультатаТоргов.Акцептован))
+			ТОГДА этпЛотыФактОбороты.Лот
+		ИНАЧЕ ЗНАЧЕНИЕ(Документ.этпЛот.Пустаяссылка)
+	КОНЕЦ КАК Оформлено,
+	ВЫБОР
+		КОГДА (этпЛотыФактОбороты.РезультатТоргов.Статус = ЗНАЧЕНИЕ(Перечисление.этпСтатусыРезультатаТоргов.СостоявшиесяТорги)
+				ИЛИ этпЛотыФактОбороты.РезультатТоргов.Статус = ЗНАЧЕНИЕ(Перечисление.этпСтатусыРезультатаТоргов.Акцептован))
+			ТОГДА этпЛотыФактОбороты.СуммаОборот - этпЛотыФактОбороты.СуммаНДСОборот
+		ИНАЧЕ 0
+	КОНЕЦ КАК ОформленоСумма,
+	ВЫБОР
+		КОГДА (этпЛотыФактОбороты.РезультатТоргов.Статус = ЗНАЧЕНИЕ(Перечисление.этпСтатусыРезультатаТоргов.СостоявшиесяТорги)
+				ИЛИ этпЛотыФактОбороты.РезультатТоргов.Статус = ЗНАЧЕНИЕ(Перечисление.этпСтатусыРезультатаТоргов.Акцептован))
+			ТОГДА этпЛотыФактОбороты.СуммаОборот
+		ИНАЧЕ 0
+	КОНЕЦ КАК ОформленоСуммаСНДС,
+	ВЫБОР
+		КОГДА этпЛотыФактОбороты.РезультатТоргов.Статус = ЗНАЧЕНИЕ(Перечисление.этпСтатусыРезультатаТоргов.СостоявшиесяТорги)
+			ТОГДА этпЛотыФактОбороты.Лот
+		ИНАЧЕ ЗНАЧЕНИЕ(Документ.этпЛот.Пустаяссылка)
+	КОНЕЦ КАК ВОформлении,
+	ВЫБОР
+		КОГДА этпЛотыФактОбороты.РезультатТоргов.Статус = ЗНАЧЕНИЕ(Перечисление.этпСтатусыРезультатаТоргов.СостоявшиесяТорги)
+			ТОГДА этпЛотыФактОбороты.СуммаОборот - этпЛотыФактОбороты.СуммаНДСОборот
+		ИНАЧЕ 0
+	КОНЕЦ КАК ВОформленииСумма,
+	ВЫБОР
+		КОГДА этпЛотыФактОбороты.РезультатТоргов.Статус = ЗНАЧЕНИЕ(Перечисление.этпСтатусыРезультатаТоргов.СостоявшиесяТорги)
+			ТОГДА этпЛотыФактОбороты.СуммаОборот
+		ИНАЧЕ 0
+	КОНЕЦ КАК ВОформленииСуммаСНДС
+ПОМЕСТИТЬ ВТ
+ИЗ
+	РегистрНакопления.этпЛотыПлан.Обороты({(&amp;ПустаяДата)}, {(&amp;ДатаАктуальности)}, , ПериодПланирования МЕЖДУ &amp;ДатаНачала И &amp;ДатаКонца) КАК этпЛотыПланОбороты
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрНакопления.этпЛотыФакт.Обороты({(&amp;ПустаяДата)}, {(&amp;ДатаАктуальности)}, , ПериодПланирования МЕЖДУ &amp;ДатаНачала И &amp;ДатаКонца) КАК этпЛотыФактОбороты
+		ПО этпЛотыПланОбороты.Лот = этпЛотыФактОбороты.Лот
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ВТ.ВидЗакупки,
+	СУММА(ВЫБОР
+			КОГДА ВТ.ПлановыеЗакупки = ЗНАЧЕНИЕ(Документ.этпЛот.Пустаяссылка)
+				ТОГДА 0
+			ИНАЧЕ 1
+		КОНЕЦ) КАК ПлановыеЗакупки,
+	СУММА(ВТ.ПлановыеЗакупкиСумма / 1000) КАК ПлановыеЗакупкиСумма,
+	ВТ.ПлановыеЗакупкиСуммаСНДС / 1000 КАК ПлановыеЗакупкиСуммаСНДС,
+	СУММА(ВЫБОР
+			КОГДА ВТ.НеплановыеЗакупки = ЗНАЧЕНИЕ(Документ.этпЛот.Пустаяссылка)
+				ТОГДА 0
+			ИНАЧЕ 1
+		КОНЕЦ) КАК НеплановыеЗакупки,
+	СУММА(ВТ.НеплановыеЗакупкиСумма / 1000) КАК НеплановыеЗакупкиСумма,
+	ВТ.НеплановыеЗакупкиСуммаСНДС / 1000 КАК НеплановыеЗакупкиСуммаСНДС,
+	СУММА(ВЫБОР
+			КОГДА ВТ.Объявлено = ЗНАЧЕНИЕ(Документ.этпЛот.Пустаяссылка)
+				ТОГДА 0
+			ИНАЧЕ 1
+		КОНЕЦ) КАК Объявлено,
+	СУММА(ВТ.ОбъявленоСумма / 1000) КАК ОбъявленоСумма,
+	ВТ.ОбъявленоСуммаСНДС / 1000 КАК ОбъявленоСуммаСНДС,
+	СУММА(ВЫБОР
+			КОГДА ВТ.Оформлено = ЗНАЧЕНИЕ(Документ.этпЛот.Пустаяссылка)
+				ТОГДА 0
+			ИНАЧЕ 1
+		КОНЕЦ) КАК Оформлено,
+	СУММА(ВТ.ОформленоСумма / 1000) КАК ОформленоСумма,
+	ВТ.ОформленоСуммаСНДС / 1000 КАК ОформленоСуммаСНДС,
+	СУММА(ВЫБОР
+			КОГДА ВТ.ВОформлении = ЗНАЧЕНИЕ(Документ.этпЛот.Пустаяссылка)
+				ТОГДА 0
+			ИНАЧЕ 1
+		КОНЕЦ) КАК ВОформлении,
+	СУММА(ВТ.ВОформленииСумма / 1000) КАК ВОформленииСумма,
+	ВТ.ВОформленииСуммаСНДС / 1000 КАК ВОформленииСуммаСНДС
+ИЗ
+	ВТ КАК ВТ
+
+СГРУППИРОВАТЬ ПО
+	ВТ.ВидЗакупки,
+	ВТ.ПлановыеЗакупкиСуммаСНДС / 1000,
+	ВТ.НеплановыеЗакупкиСуммаСНДС / 1000,
+	ВТ.ОбъявленоСуммаСНДС / 1000,
+	ВТ.ОформленоСуммаСНДС / 1000,
+	ВТ.ВОформленииСуммаСНДС / 1000</query>
+	</dataSet>
+	<calculatedField>
+		<dataPath>Всего</dataPath>
+		<expression>Оформлено + ВОформлении</expression>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Всего</v8:content>
+			</v8:item>
+		</title>
+	</calculatedField>
+	<calculatedField>
+		<dataPath>ВсегоСумма</dataPath>
+		<expression>ОформленоСумма + ВОформленииСумма</expression>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Всего сумма</v8:content>
+			</v8:item>
+		</title>
+	</calculatedField>
+	<calculatedField>
+		<dataPath>ВсегоСуммаСНДС</dataPath>
+		<expression>ОформленоСуммаСНДС + ВОформленииСуммаСНДС</expression>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Всего сумма СНДС</v8:content>
+			</v8:item>
+		</title>
+	</calculatedField>
+	<totalField>
+		<dataPath>ВОформлении</dataPath>
+		<expression>Сумма(ВОформлении)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ВОформленииСумма</dataPath>
+		<expression>Сумма(ВОформленииСумма)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ВОформленииСуммаСНДС</dataPath>
+		<expression>Сумма(ВОформленииСуммаСНДС)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>Всего</dataPath>
+		<expression>Сумма(Всего)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ВсегоСумма</dataPath>
+		<expression>Сумма(ВсегоСумма)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ВсегоСуммаСНДС</dataPath>
+		<expression>Сумма(ВсегоСуммаСНДС)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>НеплановыеЗакупки</dataPath>
+		<expression>Сумма(НеплановыеЗакупки)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>НеплановыеЗакупкиСумма</dataPath>
+		<expression>Сумма(НеплановыеЗакупкиСумма)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>НеплановыеЗакупкиСуммаСНДС</dataPath>
+		<expression>Сумма(НеплановыеЗакупкиСуммаСНДС)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>Объявлено</dataPath>
+		<expression>Сумма(Объявлено)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ОбъявленоСумма</dataPath>
+		<expression>Сумма(ОбъявленоСумма)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ОбъявленоСуммаСНДС</dataPath>
+		<expression>Сумма(ОбъявленоСуммаСНДС)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>Оформлено</dataPath>
+		<expression>Сумма(Оформлено)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ОформленоСумма</dataPath>
+		<expression>Сумма(ОформленоСумма)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ОформленоСуммаСНДС</dataPath>
+		<expression>Сумма(ОформленоСуммаСНДС)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ПлановыеЗакупки</dataPath>
+		<expression>Сумма(ПлановыеЗакупки)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ПлановыеЗакупкиСумма</dataPath>
+		<expression>Сумма(ПлановыеЗакупкиСумма)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ПлановыеЗакупкиСуммаСНДС</dataPath>
+		<expression>Сумма(ПлановыеЗакупкиСуммаСНДС)</expression>
+	</totalField>
+	<parameter>
+		<name>ДатаКонца</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Дата конца</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>Date</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ДатаНачала</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Дата начала</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>Date</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ДатаАктуальности</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Дата актуальности</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ПустаяДата</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Пустая дата</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Вывод сумм без НДС</v8:content>
+			</v8:item>
+		</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:filter>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ВидЗакупки</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>1507b9e3-61d0-4002-9f1b-d7e696a6a890</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Программа</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>2ebac5c0-818e-4fba-8fe6-a4ec5fd2af39</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ВидДеятельности</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>c6c7149a-1b04-419c-97bb-4c6c01192a8e</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ИсточникФинансирования</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>efe1fcd9-e3f0-4b09-a6c0-3ac7495dcca1</dcsset:userSettingID>
+				</dcsset:item>
+			</dcsset:filter>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьЗаголовок</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">Output</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Заголовок</dcscor:parameter>
+					<dcscor:value xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Оперативная справка о проведении торгов</v8:content>
+						</v8:item>
+					</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьПараметрыДанных</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьОтбор</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">Output</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ВидЗакупки</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+						<dcsset:lwsTitle>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Запланированные торги за период</v8:content>
+							</v8:item>
+						</dcsset:lwsTitle>
+						<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+							<dcsset:lwsTitle>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Плановые закупки</v8:content>
+								</v8:item>
+							</dcsset:lwsTitle>
+							<dcsset:item xsi:type="dcsset:SelectedItemField">
+								<dcsset:field>ПлановыеЗакупки</dcsset:field>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:SelectedItemField">
+								<dcsset:field>ПлановыеЗакупкиСумма</dcsset:field>
+							</dcsset:item>
+							<dcsset:placement>Auto</dcsset:placement>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+							<dcsset:lwsTitle>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Неплановые закупки</v8:content>
+								</v8:item>
+							</dcsset:lwsTitle>
+							<dcsset:item xsi:type="dcsset:SelectedItemField">
+								<dcsset:field>НеплановыеЗакупки</dcsset:field>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:SelectedItemField">
+								<dcsset:field>НеплановыеЗакупкиСумма</dcsset:field>
+							</dcsset:item>
+							<dcsset:placement>Auto</dcsset:placement>
+						</dcsset:item>
+						<dcsset:placement>Auto</dcsset:placement>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+						<dcsset:lwsTitle>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Фактические закупки</v8:content>
+							</v8:item>
+						</dcsset:lwsTitle>
+						<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+							<dcsset:lwsTitle>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Объявлено</v8:content>
+								</v8:item>
+							</dcsset:lwsTitle>
+							<dcsset:item xsi:type="dcsset:SelectedItemField">
+								<dcsset:field>Объявлено</dcsset:field>
+							</dcsset:item>
+							<dcsset:placement>Auto</dcsset:placement>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+							<dcsset:lwsTitle>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Проведено</v8:content>
+								</v8:item>
+							</dcsset:lwsTitle>
+							<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+								<dcsset:lwsTitle>
+									<v8:item>
+										<v8:lang>ru</v8:lang>
+										<v8:content>Всего</v8:content>
+									</v8:item>
+								</dcsset:lwsTitle>
+								<dcsset:item xsi:type="dcsset:SelectedItemField">
+									<dcsset:field>Всего</dcsset:field>
+								</dcsset:item>
+								<dcsset:item xsi:type="dcsset:SelectedItemField">
+									<dcsset:field>ВсегоСумма</dcsset:field>
+								</dcsset:item>
+								<dcsset:placement>Auto</dcsset:placement>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+								<dcsset:lwsTitle>
+									<v8:item>
+										<v8:lang>ru</v8:lang>
+										<v8:content>в т.ч.</v8:content>
+									</v8:item>
+								</dcsset:lwsTitle>
+								<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+									<dcsset:lwsTitle>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Оформлено протоколов</v8:content>
+										</v8:item>
+									</dcsset:lwsTitle>
+									<dcsset:item xsi:type="dcsset:SelectedItemField">
+										<dcsset:field>Оформлено</dcsset:field>
+									</dcsset:item>
+									<dcsset:item xsi:type="dcsset:SelectedItemField">
+										<dcsset:field>ОформленоСумма</dcsset:field>
+									</dcsset:item>
+									<dcsset:placement>Auto</dcsset:placement>
+								</dcsset:item>
+								<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+									<dcsset:lwsTitle>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>В оформлении протоколов</v8:content>
+										</v8:item>
+									</dcsset:lwsTitle>
+									<dcsset:item xsi:type="dcsset:SelectedItemField">
+										<dcsset:field>ВОформлении</dcsset:field>
+									</dcsset:item>
+									<dcsset:item xsi:type="dcsset:SelectedItemField">
+										<dcsset:field>ВОформленииСумма</dcsset:field>
+									</dcsset:item>
+									<dcsset:placement>Auto</dcsset:placement>
+								</dcsset:item>
+								<dcsset:placement>Auto</dcsset:placement>
+							</dcsset:item>
+							<dcsset:placement>Auto</dcsset:placement>
+						</dcsset:item>
+						<dcsset:placement>Auto</dcsset:placement>
+					</dcsset:item>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+	<settingsVariant>
+		<dcsset:name>Основной1</dcsset:name>
+		<dcsset:presentation xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Вывод сумм с НДС</v8:content>
+			</v8:item>
+		</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:filter>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ВидЗакупки</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>a6221009-541a-4222-b677-90f56c8571d7</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Программа</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>35e5cbc2-fb14-4226-a8a2-9df1718dbab0</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ВидДеятельности</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>1f9a4049-d814-4512-aec5-568f394caa81</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ИсточникФинансирования</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>6369b1cd-7d8a-4f77-b6bd-c9c44e1f6a1c</dcsset:userSettingID>
+				</dcsset:item>
+			</dcsset:filter>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьЗаголовок</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">Output</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Заголовок</dcscor:parameter>
+					<dcscor:value xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Оперативная справка о проведении торгов</v8:content>
+						</v8:item>
+					</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьПараметрыДанных</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьОтбор</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">Output</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ВидЗакупки</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+						<dcsset:lwsTitle>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Запланированные торги за период</v8:content>
+							</v8:item>
+						</dcsset:lwsTitle>
+						<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+							<dcsset:lwsTitle>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Плановые закупки</v8:content>
+								</v8:item>
+							</dcsset:lwsTitle>
+							<dcsset:item xsi:type="dcsset:SelectedItemField">
+								<dcsset:field>ПлановыеЗакупки</dcsset:field>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:SelectedItemField">
+								<dcsset:field>ПлановыеЗакупкиСуммаСНДС</dcsset:field>
+							</dcsset:item>
+							<dcsset:placement>Auto</dcsset:placement>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+							<dcsset:lwsTitle>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Неплановые закупки</v8:content>
+								</v8:item>
+							</dcsset:lwsTitle>
+							<dcsset:item xsi:type="dcsset:SelectedItemField">
+								<dcsset:field>НеплановыеЗакупки</dcsset:field>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:SelectedItemField">
+								<dcsset:field>НеплановыеЗакупкиСуммаСНДС</dcsset:field>
+							</dcsset:item>
+							<dcsset:placement>Auto</dcsset:placement>
+						</dcsset:item>
+						<dcsset:placement>Auto</dcsset:placement>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+						<dcsset:lwsTitle>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Фактические закупки</v8:content>
+							</v8:item>
+						</dcsset:lwsTitle>
+						<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+							<dcsset:lwsTitle>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Объявлено</v8:content>
+								</v8:item>
+							</dcsset:lwsTitle>
+							<dcsset:item xsi:type="dcsset:SelectedItemField">
+								<dcsset:field>Объявлено</dcsset:field>
+							</dcsset:item>
+							<dcsset:placement>Auto</dcsset:placement>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+							<dcsset:lwsTitle>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Проведено</v8:content>
+								</v8:item>
+							</dcsset:lwsTitle>
+							<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+								<dcsset:lwsTitle>
+									<v8:item>
+										<v8:lang>ru</v8:lang>
+										<v8:content>Всего</v8:content>
+									</v8:item>
+								</dcsset:lwsTitle>
+								<dcsset:item xsi:type="dcsset:SelectedItemField">
+									<dcsset:field>Всего</dcsset:field>
+								</dcsset:item>
+								<dcsset:item xsi:type="dcsset:SelectedItemField">
+									<dcsset:field>ВсегоСуммаСНДС</dcsset:field>
+								</dcsset:item>
+								<dcsset:placement>Auto</dcsset:placement>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+								<dcsset:lwsTitle>
+									<v8:item>
+										<v8:lang>ru</v8:lang>
+										<v8:content>в т.ч.</v8:content>
+									</v8:item>
+								</dcsset:lwsTitle>
+								<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+									<dcsset:lwsTitle>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Оформлено протоколов</v8:content>
+										</v8:item>
+									</dcsset:lwsTitle>
+									<dcsset:item xsi:type="dcsset:SelectedItemField">
+										<dcsset:field>Оформлено</dcsset:field>
+									</dcsset:item>
+									<dcsset:item xsi:type="dcsset:SelectedItemField">
+										<dcsset:field>ОформленоСуммаСНДС</dcsset:field>
+									</dcsset:item>
+									<dcsset:placement>Auto</dcsset:placement>
+								</dcsset:item>
+								<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+									<dcsset:lwsTitle>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>В оформлении протоколов</v8:content>
+										</v8:item>
+									</dcsset:lwsTitle>
+									<dcsset:item xsi:type="dcsset:SelectedItemField">
+										<dcsset:field>ВОформлении</dcsset:field>
+									</dcsset:item>
+									<dcsset:item xsi:type="dcsset:SelectedItemField">
+										<dcsset:field>ВОформленииСуммаСНДС</dcsset:field>
+									</dcsset:item>
+									<dcsset:placement>Auto</dcsset:placement>
+								</dcsset:item>
+								<dcsset:placement>Auto</dcsset:placement>
+							</dcsset:item>
+							<dcsset:placement>Auto</dcsset:placement>
+						</dcsset:item>
+						<dcsset:placement>Auto</dcsset:placement>
+					</dcsset:item>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

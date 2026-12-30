@@ -1,0 +1,1213 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetUnion">
+		<name>НаборДанных2</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидРемонта</dataPath>
+			<field>ВидРемонта</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СуммаФакт</dataPath>
+			<field>СуммаФакт</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сумма</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КоличествоФакт</dataPath>
+			<field>КоличествоФакт</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЦенаПлан</dataPath>
+			<field>ЦенаПлан</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Цена</v8:content>
+				</v8:item>
+			</title>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">ЧЦ=15; ЧДЦ=2</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Затрата</dataPath>
+			<field>Затрата</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОбъектРемонта</dataPath>
+			<field>ОбъектРемонта</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ТипДанных</dataPath>
+			<field>ТипДанных</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Регистратор</dataPath>
+			<field>Регистратор</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидЗатрат</dataPath>
+			<field>ВидЗатрат</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СуммаПлан</dataPath>
+			<field>СуммаПлан</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сумма</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЦенаФакт</dataPath>
+			<field>ЦенаФакт</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Цена</v8:content>
+				</v8:item>
+			</title>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">ЧЦ=15; ЧДЦ=2</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КоличествоПлан</dataPath>
+			<field>КоличествоПлан</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>РемонтнаяРабота</dataPath>
+			<field>РемонтнаяРабота</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Организация</dataPath>
+			<field>Организация</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Организация</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Период</dataPath>
+			<field>Период</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>РемонтыОборудования_ID</dataPath>
+			<field>РемонтыОборудования_ID</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ТиповойОбъектРемонта</dataPath>
+			<field>ТиповойОбъектРемонта</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Типовой объект ремонта</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПериодГруппировки</dataPath>
+			<field>ПериодГруппировки</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Период группировки</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КоличествоПланГод</dataPath>
+			<field>КоличествоПланГод</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЦенаПланГод</dataPath>
+			<field>ЦенаПланГод</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Цена</v8:content>
+				</v8:item>
+			</title>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">ЧЦ=15; ЧДЦ=2</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СуммаПланГод</dataPath>
+			<field>СуммаПланГод</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сумма</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Внеплановый_</dataPath>
+			<field>Внеплановый_</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Внеплановый</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ИнвестиционнаяДеятельность</dataPath>
+			<field>ИнвестиционнаяДеятельность</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Инвестиционная деятельность</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<item xsi:type="DataSetQuery">
+			<name>ОжидаемыйФакт</name>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>ВидРемонта</dataPath>
+				<field>ВидРемонта</field>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>СуммаФакт</dataPath>
+				<field>СуммаФакт</field>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Сумма</v8:content>
+					</v8:item>
+				</title>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>КоличествоФакт</dataPath>
+				<field>КоличествоФакт</field>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Количество</v8:content>
+					</v8:item>
+				</title>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>ЦенаПлан</dataPath>
+				<field>ЦенаПлан</field>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Цена</v8:content>
+					</v8:item>
+				</title>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>Затрата</dataPath>
+				<field>Затрата</field>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>ОбъектРемонта</dataPath>
+				<field>ОбъектРемонта</field>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>ТипДанных</dataPath>
+				<field>ТипДанных</field>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>Регистратор</dataPath>
+				<field>Регистратор</field>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>ВидЗатрат</dataPath>
+				<field>ВидЗатрат</field>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>СуммаПлан</dataPath>
+				<field>СуммаПлан</field>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Сумма</v8:content>
+					</v8:item>
+				</title>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>ЦенаФакт</dataPath>
+				<field>ЦенаФакт</field>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Цена</v8:content>
+					</v8:item>
+				</title>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>КоличествоПлан</dataPath>
+				<field>КоличествоПлан</field>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Количество</v8:content>
+					</v8:item>
+				</title>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>РемонтнаяРабота</dataPath>
+				<field>РемонтнаяРабота</field>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>Организация</dataPath>
+				<field>Организация</field>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Организация</v8:content>
+					</v8:item>
+				</title>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>Период</dataPath>
+				<field>Период</field>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>РемонтыОборудования_ID</dataPath>
+				<field>РемонтыОборудования_ID</field>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>ТиповойОбъектРемонта</dataPath>
+				<field>ТиповойОбъектРемонта</field>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Типовой объект ремонта</v8:content>
+					</v8:item>
+				</title>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>Внеплановый_</dataPath>
+				<field>Внеплановый_</field>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Внеплановый</v8:content>
+					</v8:item>
+				</title>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>ИнвестиционнаяДеятельность</dataPath>
+				<field>ИнвестиционнаяДеятельность</field>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Инвестиционная деятельность</v8:content>
+					</v8:item>
+				</title>
+			</field>
+			<dataSource>ИсточникДанных1</dataSource>
+			<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ит_ЗатратыРемонтныхРаботПланирование.Период КАК Период,
+	ит_ЗатратыРемонтныхРаботПланирование.Регистратор КАК Регистратор,
+	ит_ЗатратыРемонтныхРаботПланирование.РемонтнаяРабота,
+	ит_ЗатратыРемонтныхРаботПланирование.Затрата,
+	ит_ЗатратыРемонтныхРаботПланирование.ВидЗатрат,
+	ит_ЗатратыРемонтныхРаботПланирование.ОбъектРемонта КАК ОбъектРемонта,
+	ит_ЗатратыРемонтныхРаботПланирование.ТипДанных,
+	ит_ЗатратыРемонтныхРаботПланирование.Количество КАК КоличествоПлан,
+	ит_ЗатратыРемонтныхРаботПланирование.Сумма КАК СуммаПлан,
+	ит_ЗатратыРемонтныхРаботПланирование.Цена КАК ЦенаПлан,
+	0 КАК КоличествоФакт,
+	0 КАК СуммаФакт,
+	0 КАК ЦенаФакт,
+	ит_ЗатратыРемонтныхРаботПланирование.РемонтыОборудования_ID КАК РемонтыОборудования_ID,
+	ит_ЗатратыРемонтныхРаботПланирование.ит_ИнвестиционнаяДеятельность
+ПОМЕСТИТЬ втГодовойПлан
+ИЗ
+	РегистрНакопления.ит_ЗатратыРемонтныхРаботПланирование КАК ит_ЗатратыРемонтныхРаботПланирование
+ГДЕ
+	ит_ЗатратыРемонтныхРаботПланирование.ТипДанных = ЗНАЧЕНИЕ(Перечисление.ит_ТипДанных.План)
+	И ит_ЗатратыРемонтныхРаботПланирование.Период МЕЖДУ &amp;НачалоПериодаБюджет И &amp;КонецПериодаБюджет
+	И НЕ ит_ЗатратыРемонтныхРаботПланирование.Регистратор ССЫЛКА Документ.торо_ПланГрафикРемонта
+
+ИНДЕКСИРОВАТЬ ПО
+	РемонтыОборудования_ID,
+	Регистратор
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ит_Ремонты.Регистратор КАК Регистратор,
+	ит_Ремонты.Регистратор.Организация КАК Организация,
+	ит_Ремонты.ID КАК ID,
+	ит_Ремонты.ОбъектРемонта КАК ОбъектРемонта,
+	ит_Ремонты.ВидРемонта
+ПОМЕСТИТЬ втПланДопДанныеГод
+ИЗ
+	РегистрСведений.ит_Ремонты КАК ит_Ремонты
+ГДЕ
+	ит_Ремонты.ID В
+			(ВЫБРАТЬ
+				втГодовойПлан.РемонтыОборудования_ID
+			ИЗ
+				втГодовойПлан КАК втГодовойПлан)
+	И ит_Ремонты.Регистратор ССЫЛКА Документ.торо_ЗаявкаНаРемонт
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ит_ЗатратыРемонтныхРабот.Период,
+	ит_ЗатратыРемонтныхРабот.Регистратор КАК Регистратор,
+	ит_ЗатратыРемонтныхРабот.РемонтнаяРабота,
+	ит_ЗатратыРемонтныхРабот.Затрата,
+	ит_ЗатратыРемонтныхРабот.ВидЗатрат,
+	ит_ЗатратыРемонтныхРабот.ОбъектРемонта,
+	ит_ЗатратыРемонтныхРабот.ТипДанных,
+	ит_ЗатратыРемонтныхРабот.Количество КАК КоличествоПлан,
+	ит_ЗатратыРемонтныхРабот.Сумма КАК СуммаПлан,
+	ит_ЗатратыРемонтныхРабот.Цена КАК ЦенаПлан,
+	0 КАК КоличествоФакт,
+	0 КАК СуммаФакт,
+	0 КАК ЦенаФакт,
+	ит_ЗатратыРемонтныхРабот.РемонтыОборудования_ID КАК РемонтыОборудования_ID,
+	ит_ЗатратыРемонтныхРабот.ит_ИнвестиционнаяДеятельность
+ПОМЕСТИТЬ втПлан
+ИЗ
+	РегистрНакопления.ит_ЗатратыРемонтныхРабот КАК ит_ЗатратыРемонтныхРабот
+ГДЕ
+	ит_ЗатратыРемонтныхРабот.ТипДанных = ЗНАЧЕНИЕ(Перечисление.ит_ТипДанных.План)
+	И ит_ЗатратыРемонтныхРабот.Период МЕЖДУ &amp;НачалоПериодаПлан И &amp;КонецПериодаПлан
+	И НЕ ит_ЗатратыРемонтныхРабот.Регистратор ССЫЛКА Документ.торо_ПланГрафикРемонта
+{ГДЕ
+	ит_ЗатратыРемонтныхРабот.Внеплановый КАК Внеплановый_}
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	торо_Ремонты.Регистратор,
+	торо_Ремонты.Регистратор.Организация КАК Организация,
+	торо_Ремонты.ОбъектРемонта,
+	торо_Ремонты.ВидРемонта,
+	торо_Ремонты.ID
+ПОМЕСТИТЬ втДопДанныеПлан
+ИЗ
+	РегистрСведений.торо_Ремонты КАК торо_Ремонты
+ГДЕ
+	торо_Ремонты.ID В
+			(ВЫБРАТЬ
+				втПлан.РемонтыОборудования_ID
+			ИЗ
+				втПлан КАК втПлан)
+	И торо_Ремонты.Регистратор ССЫЛКА Документ.торо_ЗаявкаНаРемонт
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ит_ЗатратыРемонтныхРабот.ДатаОкончанияРемРаботы КАК Период,
+	ит_ЗатратыРемонтныхРабот.Регистратор КАК Регистратор,
+	ит_ЗатратыРемонтныхРабот.РемонтнаяРабота,
+	ит_ЗатратыРемонтныхРабот.Затрата,
+	ит_ЗатратыРемонтныхРабот.ВидЗатрат,
+	ит_ЗатратыРемонтныхРабот.ОбъектРемонта,
+	ит_ЗатратыРемонтныхРабот.ТипДанных,
+	ит_ЗатратыРемонтныхРабот.Количество КАК КоличествоПлан,
+	ит_ЗатратыРемонтныхРабот.Сумма КАК СуммаПлан,
+	ит_ЗатратыРемонтныхРабот.Цена КАК ЦенаПлан,
+	0 КАК КоличествоФакт,
+	0 КАК СуммаФакт,
+	0 КАК ЦенаФакт,
+	ит_ЗатратыРемонтныхРабот.РемонтыОборудования_ID КАК РемонтыОборудования_ID,
+	ит_ЗатратыРемонтныхРабот.ит_ИнвестиционнаяДеятельность
+ПОМЕСТИТЬ втФакт
+ИЗ
+	РегистрНакопления.ит_ЗатратыРемонтныхРабот КАК ит_ЗатратыРемонтныхРабот
+ГДЕ
+	ит_ЗатратыРемонтныхРабот.ТипДанных = ЗНАЧЕНИЕ(Перечисление.ит_ТипДанных.Факт)
+	И ит_ЗатратыРемонтныхРабот.ДатаОкончанияРемРаботы МЕЖДУ &amp;НачалоПериодаФакт И &amp;КонецПериодаФакт
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	торо_Ремонты.Регистратор,
+	торо_Ремонты.Регистратор.Организация КАК Организация,
+	торо_Ремонты.ОбъектРемонта,
+	торо_Ремонты.ВидРемонта,
+	торо_Ремонты.ID
+ПОМЕСТИТЬ втДопДанныеФакт
+ИЗ
+	РегистрСведений.торо_Ремонты КАК торо_Ремонты
+ГДЕ
+	торо_Ремонты.ID В
+			(ВЫБРАТЬ
+				втФакт.РемонтыОборудования_ID
+			ИЗ
+				втФакт КАК втФакт)
+	И торо_Ремонты.Регистратор ССЫЛКА Документ.торо_АктОВыполненииЭтапаРабот
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	втПлан.Период,
+	втПлан.Регистратор,
+	втПлан.РемонтнаяРабота,
+	втПлан.Затрата,
+	втПлан.ВидЗатрат,
+	втПлан.ТипДанных,
+	втПлан.КоличествоПлан,
+	втПлан.СуммаПлан,
+	втПлан.ЦенаПлан,
+	втПлан.КоличествоФакт,
+	втПлан.СуммаФакт,
+	втПлан.ЦенаФакт,
+	втПлан.РемонтыОборудования_ID,
+	втДопДанныеПлан.ОбъектРемонта,
+	втДопДанныеПлан.ВидРемонта,
+	втДопДанныеПлан.ОбъектРемонта.РемонтнаяГруппа КАК РемонтнаяГруппа,
+	втДопДанныеПлан.Организация КАК Организация,
+	втПлан.ит_ИнвестиционнаяДеятельность
+ПОМЕСТИТЬ втОбщий
+ИЗ
+	втПлан КАК втПлан
+		ЛЕВОЕ СОЕДИНЕНИЕ втДопДанныеПлан КАК втДопДанныеПлан
+		ПО втПлан.Регистратор = втДопДанныеПлан.Регистратор
+			И втПлан.РемонтыОборудования_ID = втДопДанныеПлан.ID
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	втФакт.Период,
+	втФакт.Регистратор,
+	втФакт.РемонтнаяРабота,
+	втФакт.Затрата,
+	втФакт.ВидЗатрат,
+	втФакт.ТипДанных,
+	втФакт.КоличествоПлан,
+	втФакт.СуммаПлан,
+	втФакт.ЦенаПлан,
+	втФакт.КоличествоФакт,
+	втФакт.СуммаФакт,
+	втФакт.ЦенаФакт,
+	втФакт.РемонтыОборудования_ID,
+	втДопДанныеФакт.ОбъектРемонта,
+	втДопДанныеФакт.ВидРемонта,
+	втДопДанныеФакт.ОбъектРемонта.РемонтнаяГруппа,
+	втДопДанныеФакт.Организация,
+	втФакт.ит_ИнвестиционнаяДеятельность
+ИЗ
+	втФакт КАК втФакт
+		ЛЕВОЕ СОЕДИНЕНИЕ втДопДанныеФакт КАК втДопДанныеФакт
+		ПО втФакт.Регистратор = втДопДанныеФакт.Регистратор
+			И втФакт.РемонтыОборудования_ID = втДопДанныеФакт.ID
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	втГодовойПлан.Период,
+	втГодовойПлан.Регистратор,
+	втГодовойПлан.РемонтнаяРабота,
+	втГодовойПлан.Затрата,
+	втГодовойПлан.ВидЗатрат,
+	втГодовойПлан.ТипДанных,
+	втГодовойПлан.КоличествоПлан,
+	втГодовойПлан.СуммаПлан,
+	втГодовойПлан.ЦенаПлан,
+	втГодовойПлан.КоличествоФакт,
+	втГодовойПлан.СуммаФакт,
+	втГодовойПлан.ЦенаФакт,
+	втГодовойПлан.РемонтыОборудования_ID,
+	втПланДопДанныеГод.ОбъектРемонта,
+	втПланДопДанныеГод.ВидРемонта,
+	втПланДопДанныеГод.ОбъектРемонта.РемонтнаяГруппа,
+	втПланДопДанныеГод.Организация,
+	втГодовойПлан.ит_ИнвестиционнаяДеятельность
+ИЗ
+	втГодовойПлан КАК втГодовойПлан
+		ЛЕВОЕ СОЕДИНЕНИЕ втПланДопДанныеГод КАК втПланДопДанныеГод
+		ПО втГодовойПлан.Регистратор = втПланДопДанныеГод.Регистратор
+			И втГодовойПлан.РемонтыОборудования_ID = втПланДопДанныеГод.ID
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	втОбщий.Период,
+	втОбщий.Регистратор,
+	втОбщий.РемонтнаяРабота,
+	втОбщий.Затрата,
+	втОбщий.ВидЗатрат,
+	втОбщий.ТипДанных,
+	втОбщий.КоличествоПлан,
+	втОбщий.СуммаПлан,
+	втОбщий.ЦенаПлан,
+	втОбщий.КоличествоФакт,
+	втОбщий.СуммаФакт,
+	втОбщий.ЦенаФакт,
+	втОбщий.РемонтыОборудования_ID,
+	втОбщий.ОбъектРемонта,
+	втОбщий.ВидРемонта,
+	втОбщий.РемонтнаяГруппа КАК ТиповойОбъектРемонта,
+	втОбщий.Организация,
+	втОбщий.ит_ИнвестиционнаяДеятельность КАК ИнвестиционнаяДеятельность
+ИЗ
+	втОбщий КАК втОбщий</query>
+		</item>
+		<item xsi:type="DataSetQuery">
+			<name>ГодовойБюджет</name>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>ВидРемонта</dataPath>
+				<field>ВидРемонта</field>
+				<role>
+					<dcscom:dimension>true</dcscom:dimension>
+				</role>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>СуммаФакт</dataPath>
+				<field>СуммаФакт</field>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Сумма факт</v8:content>
+					</v8:item>
+				</title>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>КоличествоФакт</dataPath>
+				<field>КоличествоФакт</field>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Количество факт</v8:content>
+					</v8:item>
+				</title>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>Организация</dataPath>
+				<field>Организация</field>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Организация</v8:content>
+					</v8:item>
+				</title>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>Затрата</dataPath>
+				<field>Затрата</field>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>ОбъектРемонта</dataPath>
+				<field>ОбъектРемонта</field>
+				<role>
+					<dcscom:dimension>true</dcscom:dimension>
+				</role>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>ТипДанных</dataPath>
+				<field>ТипДанных</field>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>Регистратор</dataPath>
+				<field>Регистратор</field>
+				<role>
+					<dcscom:periodNumber>1</dcscom:periodNumber>
+					<dcscom:periodType>Main</dcscom:periodType>
+				</role>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>ВидЗатрат</dataPath>
+				<field>ВидЗатрат</field>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>ЦенаФакт</dataPath>
+				<field>ЦенаФакт</field>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Цена факт</v8:content>
+					</v8:item>
+				</title>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>РемонтнаяРабота</dataPath>
+				<field>РемонтнаяРабота</field>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>ПериодГруппировки</dataPath>
+				<field>ПериодГруппировки</field>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Период группировки</v8:content>
+					</v8:item>
+				</title>
+				<role>
+					<dcscom:periodNumber>2</dcscom:periodNumber>
+					<dcscom:periodType>Main</dcscom:periodType>
+				</role>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>КоличествоПланГод</dataPath>
+				<field>КоличествоПланГод</field>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Количество план год</v8:content>
+					</v8:item>
+				</title>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>ЦенаПланГод</dataPath>
+				<field>ЦенаПланГод</field>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Цена план год</v8:content>
+					</v8:item>
+				</title>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>СуммаПланГод</dataPath>
+				<field>СуммаПланГод</field>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Сумма план год</v8:content>
+					</v8:item>
+				</title>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>ТиповойОбъектРемонта</dataPath>
+				<field>ТиповойОбъектРемонта</field>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Типовой объект ремонта</v8:content>
+					</v8:item>
+				</title>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>ИнвестиционнаяДеятельность</dataPath>
+				<field>ИнвестиционнаяДеятельность</field>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Инвестиционная деятельность</v8:content>
+					</v8:item>
+				</title>
+			</field>
+			<dataSource>ИсточникДанных1</dataSource>
+			<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ит_ЗатратыРемонтныхРаботПланирование.Период КАК ПериодГруппировки,
+	ит_ЗатратыРемонтныхРаботПланирование.Регистратор КАК Регистратор,
+	ит_ЗатратыРемонтныхРаботПланирование.РемонтнаяРабота,
+	ит_ЗатратыРемонтныхРаботПланирование.Затрата,
+	ит_ЗатратыРемонтныхРаботПланирование.ВидЗатрат,
+	ит_ЗатратыРемонтныхРаботПланирование.ОбъектРемонта КАК ОбъектРемонта,
+	ит_ЗатратыРемонтныхРаботПланирование.ТипДанных,
+	ит_ЗатратыРемонтныхРаботПланирование.Количество КАК КоличествоПлан,
+	ит_ЗатратыРемонтныхРаботПланирование.Сумма КАК СуммаПлан,
+	ит_ЗатратыРемонтныхРаботПланирование.Цена КАК ЦенаПлан,
+	0 КАК КоличествоФакт,
+	0 КАК СуммаФакт,
+	0 КАК ЦенаФакт,
+	ит_ЗатратыРемонтныхРаботПланирование.РемонтыОборудования_ID КАК РемонтыОборудования_ID,
+	ит_ЗатратыРемонтныхРаботПланирование.ит_ИнвестиционнаяДеятельность
+ПОМЕСТИТЬ втГодовойПлан
+ИЗ
+	РегистрНакопления.ит_ЗатратыРемонтныхРаботПланирование КАК ит_ЗатратыРемонтныхРаботПланирование
+ГДЕ
+	ит_ЗатратыРемонтныхРаботПланирование.ТипДанных = ЗНАЧЕНИЕ(Перечисление.ит_ТипДанных.План)
+	И ит_ЗатратыРемонтныхРаботПланирование.Период МЕЖДУ &amp;НачалоПериодаГод И &amp;КонецПериодаГод
+	И НЕ ит_ЗатратыРемонтныхРаботПланирование.Регистратор ССЫЛКА Документ.торо_ПланГрафикРемонта
+
+ИНДЕКСИРОВАТЬ ПО
+	РемонтыОборудования_ID,
+	Регистратор
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ит_Ремонты.Регистратор КАК Регистратор,
+	ит_Ремонты.Регистратор.Организация КАК Организация,
+	ит_Ремонты.ID КАК ID,
+	ит_Ремонты.ОбъектРемонта КАК ОбъектРемонта,
+	ит_Ремонты.ВидРемонта
+ПОМЕСТИТЬ втПланДопДанные
+ИЗ
+	РегистрСведений.ит_Ремонты КАК ит_Ремонты
+ГДЕ
+	ит_Ремонты.ID В
+			(ВЫБРАТЬ
+				втГодовойПлан.РемонтыОборудования_ID
+			ИЗ
+				втГодовойПлан КАК втГодовойПлан)
+	И ит_Ремонты.Регистратор ССЫЛКА Документ.торо_ЗаявкаНаРемонт
+
+ИНДЕКСИРОВАТЬ ПО
+	ID,
+	Регистратор
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	втГодовойПлан.ПериодГруппировки,
+	втГодовойПлан.Регистратор,
+	втГодовойПлан.РемонтнаяРабота,
+	втГодовойПлан.Затрата,
+	втГодовойПлан.ВидЗатрат,
+	втГодовойПлан.ТипДанных,
+	втГодовойПлан.КоличествоПлан КАК КоличествоПланГод,
+	втГодовойПлан.СуммаПлан КАК СуммаПланГод,
+	втГодовойПлан.ЦенаПлан КАК ЦенаПланГод,
+	втГодовойПлан.КоличествоФакт,
+	втГодовойПлан.СуммаФакт,
+	втГодовойПлан.ЦенаФакт,
+	втПланДопДанные.ОбъектРемонта КАК ОбъектРемонта,
+	втПланДопДанные.ВидРемонта,
+	втПланДопДанные.ОбъектРемонта.РемонтнаяГруппа КАК ТиповойОбъектРемонта,
+	втПланДопДанные.Организация КАК Организация,
+	втГодовойПлан.ит_ИнвестиционнаяДеятельность КАК ИнвестиционнаяДеятельность
+ИЗ
+	втГодовойПлан КАК втГодовойПлан
+		ЛЕВОЕ СОЕДИНЕНИЕ втПланДопДанные КАК втПланДопДанные
+		ПО втГодовойПлан.РемонтыОборудования_ID = втПланДопДанные.ID
+			И втГодовойПлан.Регистратор = втПланДопДанные.Регистратор</query>
+		</item>
+	</dataSet>
+	<calculatedField>
+		<dataPath>ИнвНомер</dataPath>
+		<expression>ОбъектРемонта.ИнвентарныйНомер</expression>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Инв. №</v8:content>
+			</v8:item>
+		</title>
+	</calculatedField>
+	<calculatedField>
+		<dataPath>ДатаВыпуска</dataPath>
+		<expression>ОбъектРемонта.ДатаВыпуска</expression>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Дата выпуска</v8:content>
+			</v8:item>
+		</title>
+	</calculatedField>
+	<calculatedField>
+		<dataPath>ЕдиницаИзмерения</dataPath>
+		<expression>Затрата.ЕдиницаХраненияОстатков</expression>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Единица измерения</v8:content>
+			</v8:item>
+		</title>
+	</calculatedField>
+	<totalField>
+		<dataPath>КоличествоПлан</dataPath>
+		<expression>Сумма(КоличествоПлан)</expression>
+		<group>Затрата</group>
+	</totalField>
+	<totalField>
+		<dataPath>КоличествоФакт</dataPath>
+		<expression>Сумма(КоличествоФакт)</expression>
+		<group>Затрата</group>
+	</totalField>
+	<totalField>
+		<dataPath>СуммаПлан</dataPath>
+		<expression>Сумма(СуммаПлан)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>СуммаФакт</dataPath>
+		<expression>Сумма(СуммаФакт)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ЦенаПлан</dataPath>
+		<expression>Выбор когда Сумма(КоличествоПлан) &lt;&gt; 0 тогда Сумма(СуммаПлан) / Сумма(КоличествоПлан) конец</expression>
+		<group>Затрата</group>
+	</totalField>
+	<totalField>
+		<dataPath>ЦенаФакт</dataPath>
+		<expression>выбор когда Сумма(КоличествоФакт) &lt;&gt; 0 тогда Сумма(СуммаФакт) / Сумма(КоличествоФакт) конец</expression>
+		<group>Затрата</group>
+	</totalField>
+	<totalField>
+		<dataPath>КоличествоПланГод</dataPath>
+		<expression>Сумма(КоличествоПланГод)</expression>
+		<group>Затрата</group>
+	</totalField>
+	<totalField>
+		<dataPath>ЦенаПланГод</dataPath>
+		<expression>выбор когда Сумма(КоличествоПланГод) &lt;&gt; 0 тогда Сумма(СуммаПланГод) / Сумма(КоличествоПланГод) конец</expression>
+		<group>Затрата</group>
+	</totalField>
+	<totalField>
+		<dataPath>СуммаПланГод</dataPath>
+		<expression>Сумма(СуммаПланГод)</expression>
+	</totalField>
+	<parameter>
+		<name>КонецПериодаГод</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Конец периода год</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>НачалоПериодаГод</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Начало периода год</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>КонецПериодаБюджет</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Конец периода бюджет</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>КонецПериодаПлан</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Конец периода план</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>КонецПериодаФакт</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Конец периода факт</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>Date</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>НачалоПериодаБюджет</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Начало периода бюджет</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>НачалоПериодаПлан</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Начало периода план</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>НачалоПериодаФакт</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Начало периода факт</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>Date</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Ожидаемый факт</v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>КоличествоПлан</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ЦенаПлан</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>СуммаПлан</dcsset:field>
+					</dcsset:item>
+					<dcsset:placement>Auto</dcsset:placement>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Годовой бюджет</v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>КоличествоПланГод</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ЦенаПланГод</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>СуммаПланГод</dcsset:field>
+					</dcsset:item>
+					<dcsset:placement>Auto</dcsset:placement>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:filter>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ОбъектРемонта</dcsset:left>
+					<dcsset:comparisonType>InHierarchy</dcsset:comparisonType>
+					<dcsset:viewMode>Normal</dcsset:viewMode>
+					<dcsset:userSettingID>86accf28-cf35-4f4b-8067-ce0c2d82ea62</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Организация</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.Организации.ПустаяСсылка</dcsset:right>
+					<dcsset:userSettingID>d9ecb55d-7dcc-40dd-851b-fd98800efbf2</dcsset:userSettingID>
+					<dcsset:userSettingPresentation xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Организация</v8:content>
+						</v8:item>
+					</dcsset:userSettingPresentation>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:left xsi:type="dcscor:Field">Внеплановый_</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+					<dcsset:viewMode>Inaccessible</dcsset:viewMode>
+				</dcsset:item>
+			</dcsset:filter>
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>Организация</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>ОбъектРемонта</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>РемонтнаяРабота</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>Затрата</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+			</dcsset:order>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>МакетОформления</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">Зеленый</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ГоризонтальноеРасположениеОбщихИтогов</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DataCompositionTotalPlacement">End</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВертикальноеРасположениеОбщихИтогов</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DataCompositionTotalPlacement">End</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:groupItems>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>Организация</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+				</dcsset:groupItems>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+				<dcsset:item xsi:type="dcsset:StructureItemGroup">
+					<dcsset:groupItems>
+						<dcsset:item xsi:type="dcsset:GroupItemField">
+							<dcsset:field>ТиповойОбъектРемонта</dcsset:field>
+							<dcsset:groupType>Items</dcsset:groupType>
+							<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+							<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+							<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+						</dcsset:item>
+					</dcsset:groupItems>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+					</dcsset:selection>
+					<dcsset:item xsi:type="dcsset:StructureItemGroup">
+						<dcsset:groupItems>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>ОбъектРемонта</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+						</dcsset:groupItems>
+						<dcsset:order>
+							<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+						</dcsset:order>
+						<dcsset:selection>
+							<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+						</dcsset:selection>
+						<dcsset:item xsi:type="dcsset:StructureItemGroup">
+							<dcsset:groupItems>
+								<dcsset:item xsi:type="dcsset:GroupItemField">
+									<dcsset:field>ВидЗатрат</dcsset:field>
+									<dcsset:groupType>Items</dcsset:groupType>
+									<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+									<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+									<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+								</dcsset:item>
+							</dcsset:groupItems>
+							<dcsset:order>
+								<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+							</dcsset:order>
+							<dcsset:selection>
+								<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+							</dcsset:selection>
+							<dcsset:item xsi:type="dcsset:StructureItemGroup">
+								<dcsset:groupItems>
+									<dcsset:item xsi:type="dcsset:GroupItemField">
+										<dcsset:field>Затрата</dcsset:field>
+										<dcsset:groupType>Items</dcsset:groupType>
+										<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+										<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+										<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+									</dcsset:item>
+									<dcsset:item xsi:type="dcsset:GroupItemField">
+										<dcsset:field>ЕдиницаИзмерения</dcsset:field>
+										<dcsset:groupType>Items</dcsset:groupType>
+										<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+										<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+										<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+									</dcsset:item>
+								</dcsset:groupItems>
+								<dcsset:order>
+									<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+								</dcsset:order>
+								<dcsset:selection>
+									<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+								</dcsset:selection>
+							</dcsset:item>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:item>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

@@ -1,0 +1,553 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+		<ChildItems>
+			<Button name="ФормаСоздать" id="38">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Create</CommandName>
+				<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаСоздатьРасширеннаяПодсказка" id="39"/>
+			</Button>
+			<Button name="ФормаСкопировать" id="40">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Copy</CommandName>
+				<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаСкопироватьРасширеннаяПодсказка" id="41"/>
+			</Button>
+			<Button name="ФормаИзменить" id="42">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Change</CommandName>
+				<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаИзменитьРасширеннаяПодсказка" id="43"/>
+			</Button>
+			<Button name="ФормаУстановитьИнтервал" id="44">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.SetDateInterval</CommandName>
+				<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаУстановитьИнтервалРасширеннаяПодсказка" id="45"/>
+			</Button>
+			<Button name="ФормаОбновить" id="46">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Refresh</CommandName>
+				<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаОбновитьРасширеннаяПодсказка" id="47"/>
+			</Button>
+			<Button name="ФормаНайти" id="50">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Find</CommandName>
+				<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаНайтиРасширеннаяПодсказка" id="51"/>
+			</Button>
+			<Button name="ФормаОтменитьПоиск" id="52">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.CancelSearch</CommandName>
+				<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаОтменитьПоискРасширеннаяПодсказка" id="53"/>
+			</Button>
+			<Button name="ФормаВывестиСписок" id="48">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.OutputList</CommandName>
+				<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаВывестиСписокРасширеннаяПодсказка" id="49"/>
+			</Button>
+			<Button name="ФормаНастройкаСписка" id="81">
+				<Type>CommandBarButton</Type>
+				<Representation>Picture</Representation>
+				<CommandName>Form.StandardCommand.ListSettings</CommandName>
+				<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаНастройкаСпискаРасширеннаяПодсказка" id="82"/>
+			</Button>
+			<Button name="ФормаОтключитьНастройкуСписка" id="83">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ОтключитьНастройкуСписка</CommandName>
+				<Picture>
+					<xr:Ref>StdPicture.ClearFilter</xr:Ref>
+					<xr:LoadTransparent>true</xr:LoadTransparent>
+				</Picture>
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Отключить настройку</v8:content>
+					</v8:item>
+				</Title>
+				<ExtendedTooltip name="ФормаОтключитьНастройкуСпискаРасширеннаяПодсказка" id="84"/>
+			</Button>
+			<Button name="ФормаКомандаСоздатьЧерновикиНКУ" id="79">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.КомандаСоздатьЧерновикиНКУ</CommandName>
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Отправить в УПП</v8:content>
+					</v8:item>
+				</Title>
+				<ExtendedTooltip name="ФормаКомандаСоздатьЧерновикиНКУРасширеннаяПодсказка" id="80"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<Table name="Список" id="1">
+			<Representation>List</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
+			<DefaultItem>true</DefaultItem>
+			<InitialTreeView>ExpandTopLevel</InitialTreeView>
+			<EnableStartDrag>true</EnableStartDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Список</DataPath>
+			<RowPictureDataPath>Список.DefaultPicture</RowPictureDataPath>
+			<AutoRefresh>false</AutoRefresh>
+			<AutoRefreshPeriod>60</AutoRefreshPeriod>
+			<Period>
+				<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+				<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+				<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+			</Period>
+			<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+			<RestoreCurrentRow>false</RestoreCurrentRow>
+			<TopLevelParent xsi:nil="true"/>
+			<ShowRoot>true</ShowRoot>
+			<AllowRootChoice>false</AllowRootChoice>
+			<UpdateOnDataChange>Auto</UpdateOnDataChange>
+			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+			<ContextMenu name="СписокКонтекстноеМеню" id="2">
+				<Autofill>false</Autofill>
+			</ContextMenu>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="3">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
+			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="4"/>
+			<SearchStringAddition name="СписокСтрокаПоиска" id="5">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСтрокаПоискаКонтекстноеМеню" id="6"/>
+				<ExtendedTooltip name="СписокСтрокаПоискаРасширеннаяПодсказка" id="7"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СписокСостояниеПросмотра" id="8">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСостояниеПросмотраКонтекстноеМеню" id="9"/>
+				<ExtendedTooltip name="СписокСостояниеПросмотраРасширеннаяПодсказка" id="10"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СписокУправлениеПоиском" id="11">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокУправлениеПоискомКонтекстноеМеню" id="12"/>
+				<ExtendedTooltip name="СписокУправлениеПоискомРасширеннаяПодсказка" id="13"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="Selection">СписокВыбор</Event>
+			</Events>
+			<ChildItems>
+				<LabelField name="Дата" id="14">
+					<DataPath>Список.Date</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="15"/>
+					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="16"/>
+				</LabelField>
+				<LabelField name="Номер" id="17">
+					<DataPath>Список.Number</DataPath>
+					<ContextMenu name="НомерКонтекстноеМеню" id="18"/>
+					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="19"/>
+				</LabelField>
+				<LabelField name="ЗаводОтправитель" id="20">
+					<DataPath>Список.ЗаводОтправитель</DataPath>
+					<ContextMenu name="ЗаводОтправительКонтекстноеМеню" id="21"/>
+					<ExtendedTooltip name="ЗаводОтправительРасширеннаяПодсказка" id="22"/>
+				</LabelField>
+				<LabelField name="ЗаводПолучатель" id="23">
+					<DataPath>Список.ЗаводПолучатель</DataPath>
+					<ContextMenu name="ЗаводПолучательКонтекстноеМеню" id="24"/>
+					<ExtendedTooltip name="ЗаводПолучательРасширеннаяПодсказка" id="25"/>
+				</LabelField>
+				<LabelField name="Исполнитель" id="26">
+					<DataPath>Список.Исполнитель</DataPath>
+					<Visible>false</Visible>
+					<ContextMenu name="ИсполнительКонтекстноеМеню" id="27"/>
+					<ExtendedTooltip name="ИсполнительРасширеннаяПодсказка" id="28"/>
+				</LabelField>
+				<LabelField name="Ответственный" id="32">
+					<DataPath>Список.Ответственный</DataPath>
+					<ContextMenu name="ОтветственныйКонтекстноеМеню" id="33"/>
+					<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="34"/>
+				</LabelField>
+				<LabelField name="Месяц" id="29">
+					<DataPath>Список.Месяц</DataPath>
+					<Format>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ДФ='ММММ гггг'</v8:content>
+						</v8:item>
+					</Format>
+					<ContextMenu name="МесяцКонтекстноеМеню" id="30"/>
+					<ExtendedTooltip name="МесяцРасширеннаяПодсказка" id="31"/>
+				</LabelField>
+				<ColumnGroup name="ГруппаПеремещение" id="74">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Перемещено</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа перемещение</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>InCell</Group>
+					<ExtendedTooltip name="ГруппаПеремещениеРасширеннаяПодсказка" id="75"/>
+					<ChildItems>
+						<PictureField name="Вкл" id="76">
+							<DataPath>Список.Вкл</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<EditMode>Directly</EditMode>
+							<Hyperlink>true</Hyperlink>
+							<ValuesPicture>
+								<xr:Abs>ValuesPicture.png</xr:Abs>
+								<xr:LoadTransparent>false</xr:LoadTransparent>
+							</ValuesPicture>
+							<ContextMenu name="ВклКонтекстноеМеню" id="77"/>
+							<ExtendedTooltip name="ВклРасширеннаяПодсказка" id="78"/>
+						</PictureField>
+						<LabelField name="Перемещение" id="71">
+							<DataPath>Список.Перемещение</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Перемещено</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ПеремещениеКонтекстноеМеню" id="72"/>
+							<ExtendedTooltip name="ПеремещениеРасширеннаяПодсказка" id="73"/>
+						</LabelField>
+					</ChildItems>
+				</ColumnGroup>
+				<LabelField name="Комментарий" id="35">
+					<DataPath>Список.Комментарий</DataPath>
+					<ContextMenu name="КомментарийКонтекстноеМеню" id="36"/>
+					<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="37"/>
+				</LabelField>
+			</ChildItems>
+		</Table>
+		<UsualGroup name="Легенда" id="54">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Легенда</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Легенда</v8:content>
+				</v8:item>
+			</ToolTip>
+			<HorizontalStretch>true</HorizontalStretch>
+			<Group>Horizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ЛегендаРасширеннаяПодсказка" id="55"/>
+			<ChildItems>
+				<LabelDecoration name="ЛегендаЧерновик" id="56">
+					<HorizontalStretch>true</HorizontalStretch>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Черновик</v8:content>
+						</v8:item>
+					</Title>
+					<HorizontalAlign>Center</HorizontalAlign>
+					<BackColor>#FFFFFF</BackColor>
+					<Border width="1">
+						<v8ui:style xsi:type="v8ui:ControlBorderType">Single</v8ui:style>
+					</Border>
+					<ContextMenu name="ЛегендаЧерновикКонтекстноеМеню" id="57"/>
+					<ExtendedTooltip name="ЛегендаЧерновикРасширеннаяПодсказка" id="58"/>
+				</LabelDecoration>
+				<LabelDecoration name="ЛегендаНаСогласовании" id="59">
+					<HorizontalStretch>true</HorizontalStretch>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>На согласовании</v8:content>
+						</v8:item>
+					</Title>
+					<HorizontalAlign>Center</HorizontalAlign>
+					<BackColor>#E1E1E1</BackColor>
+					<Border width="1">
+						<v8ui:style xsi:type="v8ui:ControlBorderType">Single</v8ui:style>
+					</Border>
+					<ContextMenu name="ЛегендаНаСогласованииКонтекстноеМеню" id="60"/>
+					<ExtendedTooltip name="ЛегендаНаСогласованииРасширеннаяПодсказка" id="61"/>
+				</LabelDecoration>
+				<LabelDecoration name="ЛегендаЧастичноУтвержден" id="68">
+					<Visible>false</Visible>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Частично утвержден</v8:content>
+						</v8:item>
+					</Title>
+					<BackColor>style:ImportantColor</BackColor>
+					<Border width="1">
+						<v8ui:style xsi:type="v8ui:ControlBorderType">Single</v8ui:style>
+					</Border>
+					<ContextMenu name="ЛегендаЧастичноУтвержденКонтекстноеМеню" id="69"/>
+					<ExtendedTooltip name="ЛегендаЧастичноУтвержденРасширеннаяПодсказка" id="70"/>
+				</LabelDecoration>
+				<LabelDecoration name="ЛегендаУтвержден" id="62">
+					<HorizontalStretch>true</HorizontalStretch>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Утвержден</v8:content>
+						</v8:item>
+					</Title>
+					<HorizontalAlign>Center</HorizontalAlign>
+					<BackColor>#C5FFB9</BackColor>
+					<Border width="1">
+						<v8ui:style xsi:type="v8ui:ControlBorderType">Single</v8ui:style>
+					</Border>
+					<ContextMenu name="ЛегендаУтвержденКонтекстноеМеню" id="63"/>
+					<ExtendedTooltip name="ЛегендаУтвержденРасширеннаяПодсказка" id="64"/>
+				</LabelDecoration>
+				<LabelDecoration name="ЛегендаОтклонен" id="65">
+					<HorizontalStretch>true</HorizontalStretch>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Отклонен</v8:content>
+						</v8:item>
+					</Title>
+					<HorizontalAlign>Center</HorizontalAlign>
+					<BackColor>#FFCBCB</BackColor>
+					<Border width="1">
+						<v8ui:style xsi:type="v8ui:ControlBorderType">Single</v8ui:style>
+					</Border>
+					<ContextMenu name="ЛегендаОтклоненКонтекстноеМеню" id="66"/>
+					<ExtendedTooltip name="ЛегендаОтклоненРасширеннаяПодсказка" id="67"/>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Список" id="1">
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>false</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ РАЗЛИЧНЫЕ
+	ДокументитВнутригрупповоеПеремещение.Ссылка,
+	ДокументитВнутригрупповоеПеремещение.ПометкаУдаления,
+	ДокументитВнутригрупповоеПеремещение.Номер,
+	ДокументитВнутригрупповоеПеремещение.Дата,
+	ДокументитВнутригрупповоеПеремещение.Проведен,
+	ДокументитВнутригрупповоеПеремещение.ЗаводОтправитель,
+	ДокументитВнутригрупповоеПеремещение.ЗаводПолучатель,
+	ДокументитВнутригрупповоеПеремещение.Месяц,
+	ДокументитВнутригрупповоеПеремещение.Исполнитель,
+	ДокументитВнутригрупповоеПеремещение.Ответственный,
+	ДокументитВнутригрупповоеПеремещение.Комментарий,
+	ЕСТЬNULL(ЗначенияСтатусовДокументов.Статус, ЗНАЧЕНИЕ(Справочник.СтатусыДокументов.Черновик)) КАК СостояниеСогласования,
+	ДокументитВнутригрупповоеПеремещение.Организация,
+	ДокументитВнутригрупповоеПеремещение.Склад,
+	ДокументитВнутригрупповоеПеремещение.ОрганизацияОтправитель,
+	ДокументитВнутригрупповоеПеремещение.ВидОперации,
+	ДокументитВнутригрупповоеПеремещение.МоментВремени,
+	ВЫБОР
+		КОГДА ТЧ.Количество = ТЧ.КоличествоПлан
+			ТОГДА ИСТИНА
+		ИНАЧЕ ЛОЖЬ
+	КОНЕЦ КАК ВсеПеремещают,
+	ВЫБОР
+		КОГДА ТЧ.Количество = 0
+			ТОГДА ИСТИНА
+		ИНАЧЕ ЛОЖЬ
+	КОНЕЦ КАК Отказано,
+	Перем.Перемещение КАК Перемещение,
+	ВЫБОР
+		КОГДА ДокументитВнутригрупповоеПеремещение.Ссылка В (&amp;ПарамВыбранныеСсылки)
+			ТОГДА ИСТИНА
+		ИНАЧЕ ЛОЖЬ
+	КОНЕЦ КАК Вкл
+ИЗ
+	Документ.итВнутригрупповоеПеремещение КАК ДокументитВнутригрупповоеПеремещение
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ЗначенияСтатусовДокументов КАК ЗначенияСтатусовДокументов
+		ПО ДокументитВнутригрупповоеПеремещение.Ссылка = ЗначенияСтатусовДокументов.Документ
+		ЛЕВОЕ СОЕДИНЕНИЕ (ВЫБРАТЬ
+			итВнутригрупповоеПеремещениеНоменклатура.Ссылка КАК Ссылка,
+			СУММА(итВнутригрупповоеПеремещениеНоменклатура.Количество) КАК Количество,
+			СУММА(итВнутригрупповоеПеремещениеНоменклатура.КоличествоПлан) КАК КоличествоПлан
+		ИЗ
+			Документ.итВнутригрупповоеПеремещение.Номенклатура КАК итВнутригрупповоеПеремещениеНоменклатура
+		
+		СГРУППИРОВАТЬ ПО
+			итВнутригрупповоеПеремещениеНоменклатура.Ссылка) КАК ТЧ
+		ПО ДокументитВнутригрупповоеПеремещение.Ссылка = ТЧ.Ссылка
+		ЛЕВОЕ СОЕДИНЕНИЕ (ВЫБРАТЬ
+			МАКСИМУМ(ПеремещениеТоваров.Ссылка) КАК Перемещение,
+			ПеремещениеТоваров.ДокументОснование КАК ДокументОснование
+		ИЗ
+			Документ.ПеремещениеТоваров КАК ПеремещениеТоваров
+		
+		СГРУППИРОВАТЬ ПО
+			ПеремещениеТоваров.ДокументОснование) КАК Перем
+		ПО ДокументитВнутригрупповоеПеремещение.Ссылка = Перем.ДокументОснование
+		{ЛЕВОЕ СОЕДИНЕНИЕ Документ.итВнутригрупповоеПеремещение.Номенклатура КАК итВнутригрупповоеПеремещениеНоменклатура
+		ПО ДокументитВнутригрупповоеПеремещение.Ссылка = итВнутригрупповоеПеремещениеНоменклатура.Ссылка}
+{ГДЕ
+	итВнутригрупповоеПеремещениеНоменклатура.Номенклатура.*}</QueryText>
+				<MainTable>Document.итВнутригрупповоеПеремещение</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:use>false</dcsset:use>
+							<dcsset:left xsi:type="dcscor:Field">Номенклатура</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:item>
+							<dcsset:selection/>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">СостояниеСогласования</dcsset:left>
+									<dcsset:comparisonType>InList</dcsset:comparisonType>
+									<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.СтатусыДокументов.НаСогласовании</dcsset:right>
+									<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.СтатусыДокументов.ОтправленоНаСогласование</dcsset:right>
+									<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.СтатусыДокументов.Согласовано</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>ЦветФона</dcscor:parameter>
+									<dcscor:value xsi:type="v8ui:Color">#E1E1E1</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:selection/>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">СостояниеСогласования</dcsset:left>
+									<dcsset:comparisonType>InList</dcsset:comparisonType>
+									<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.СтатусыДокументов.Утверждено</dcsset:right>
+									<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.СтатусыДокументов.УтвержденоЗаВсех</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>ЦветФона</dcscor:parameter>
+									<dcscor:value xsi:type="v8ui:Color">#C5FFB9</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:selection/>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">СостояниеСогласования</dcsset:left>
+									<dcsset:comparisonType>InList</dcsset:comparisonType>
+									<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.СтатусыДокументов.Отклонено</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>ЦветФона</dcscor:parameter>
+									<dcscor:value xsi:type="v8ui:Color">#FFCBCB</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:use>false</dcsset:use>
+							<dcsset:selection/>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">СостояниеСогласования</dcsset:left>
+									<dcsset:comparisonType>InList</dcsset:comparisonType>
+									<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.СтатусыДокументов.Утверждено</dcsset:right>
+									<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.СтатусыДокументов.УтвержденоЗаВсех</dcsset:right>
+								</dcsset:item>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">Проведен</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+								</dcsset:item>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">ВсеПеремещают</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+								</dcsset:item>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">Отказано</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>ЦветФона</dcscor:parameter>
+									<dcscor:value xsi:type="v8ui:Color">style:ImportantColor</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="КомандаСоздатьЧерновикиНКУ" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Команда создать черновики НКУ</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать черновики перемещений НКУ в УПП</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>КомандаСоздатьЧерновикиНКУ</Action>
+		</Command>
+		<Command name="ОтключитьНастройкуСписка" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отключить настройку списка</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отключить настройку списка</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОтключитьНастройкуСписка</Action>
+		</Command>
+	</Commands>
+</Form>

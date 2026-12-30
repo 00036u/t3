@@ -1,0 +1,210 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="BeforeWriteAtServer">ПередЗаписьюНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="КратноеНаименование" id="4">
+			<DataPath>Запись.КратноеНаименование</DataPath>
+			<ContextMenu name="КратноеНаименованиеКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="КратноеНаименованиеРасширеннаяПодсказка" id="6"/>
+		</InputField>
+		<InputField name="Наименование" id="7">
+			<DataPath>Запись.Наименование</DataPath>
+			<ContextMenu name="НаименованиеКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="9"/>
+		</InputField>
+		<InputField name="ОписаниеПоля" id="10">
+			<DataPath>Запись.ОписаниеПоля</DataPath>
+			<ContextMenu name="ОписаниеПоляКонтекстноеМеню" id="11"/>
+			<ExtendedTooltip name="ОписаниеПоляРасширеннаяПодсказка" id="12"/>
+		</InputField>
+		<InputField name="ТипПоля" id="13">
+			<DataPath>Запись.ТипПоля</DataPath>
+			<ListChoiceMode>true</ListChoiceMode>
+			<ChoiceList>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Строка</v8:content>
+							</v8:item>
+						</Presentation>
+						<Value xsi:type="xs:string">0</Value>
+					</xr:Value>
+				</xr:Item>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Число</v8:content>
+							</v8:item>
+						</Presentation>
+						<Value xsi:type="xs:string">1</Value>
+					</xr:Value>
+				</xr:Item>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Дата</v8:content>
+							</v8:item>
+						</Presentation>
+						<Value xsi:type="xs:string">2</Value>
+					</xr:Value>
+				</xr:Item>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Выпадающий список</v8:content>
+							</v8:item>
+						</Presentation>
+						<Value xsi:type="xs:string">3</Value>
+					</xr:Value>
+				</xr:Item>
+			</ChoiceList>
+			<ContextMenu name="ТипПоляКонтекстноеМеню" id="14"/>
+			<ExtendedTooltip name="ТипПоляРасширеннаяПодсказка" id="15"/>
+			<Events>
+				<Event name="OnChange">ТипПоляПриИзменении</Event>
+			</Events>
+		</InputField>
+		<Table name="СписокОпций" id="34">
+			<Representation>List</Representation>
+			<TitleLocation>Top</TitleLocation>
+			<HeaderHeight>2</HeaderHeight>
+			<HorizontalLines>false</HorizontalLines>
+			<VerticalLines>false</VerticalLines>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>СписокОпций</DataPath>
+			<RowPictureDataPath>СписокОпций.Picture</RowPictureDataPath>
+			<ContextMenu name="СписокОпцийКонтекстноеМеню" id="35"/>
+			<AutoCommandBar name="СписокОпцийКоманднаяПанель" id="36"/>
+			<ExtendedTooltip name="СписокОпцийРасширеннаяПодсказка" id="37"/>
+			<SearchStringAddition name="СписокОпцийСтрокаПоиска" id="38">
+				<AdditionSource>
+					<Item>СписокОпций</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокОпцийСтрокаПоискаКонтекстноеМеню" id="39"/>
+				<ExtendedTooltip name="СписокОпцийСтрокаПоискаРасширеннаяПодсказка" id="40"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СписокОпцийСостояниеПросмотра" id="41">
+				<AdditionSource>
+					<Item>СписокОпций</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокОпцийСостояниеПросмотраКонтекстноеМеню" id="42"/>
+				<ExtendedTooltip name="СписокОпцийСостояниеПросмотраРасширеннаяПодсказка" id="43"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СписокОпцийУправлениеПоиском" id="44">
+				<AdditionSource>
+					<Item>СписокОпций</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокОпцийУправлениеПоискомКонтекстноеМеню" id="45"/>
+				<ExtendedTooltip name="СписокОпцийУправлениеПоискомРасширеннаяПодсказка" id="46"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<InputField name="СписокОпцийЗначение" id="47">
+					<DataPath>СписокОпций.Value</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Текст опции</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СписокОпцийЗначениеКонтекстноеМеню" id="48"/>
+					<ExtendedTooltip name="СписокОпцийЗначениеРасширеннаяПодсказка" id="49"/>
+				</InputField>
+				<CheckBoxField name="СписокОпцийПометка" id="50">
+					<DataPath>СписокОпций.Check</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Разрешить добавлять текст</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="СписокОпцийПометкаКонтекстноеМеню" id="51"/>
+					<ExtendedTooltip name="СписокОпцийПометкаРасширеннаяПодсказка" id="52"/>
+				</CheckBoxField>
+			</ChildItems>
+		</Table>
+		<InputField name="ЕдиницаИзмерения" id="16">
+			<DataPath>Запись.ЕдиницаИзмерения</DataPath>
+			<ContextMenu name="ЕдиницаИзмеренияКонтекстноеМеню" id="17"/>
+			<ExtendedTooltip name="ЕдиницаИзмеренияРасширеннаяПодсказка" id="18"/>
+		</InputField>
+		<CheckBoxField name="НеОбязательное" id="19">
+			<DataPath>Запись.НеОбязательное</DataPath>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="НеОбязательноеКонтекстноеМеню" id="20"/>
+			<ExtendedTooltip name="НеОбязательноеРасширеннаяПодсказка" id="21"/>
+		</CheckBoxField>
+		<CheckBoxField name="Приватное" id="22">
+			<DataPath>Запись.Приватное</DataPath>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="ПриватноеКонтекстноеМеню" id="23"/>
+			<ExtendedTooltip name="ПриватноеРасширеннаяПодсказка" id="24"/>
+		</CheckBoxField>
+		<CheckBoxField name="ЕдиноеДляВсехПозиций" id="25">
+			<DataPath>Запись.ЕдиноеДляВсехПозиций</DataPath>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="ЕдиноеДляВсехПозицийКонтекстноеМеню" id="26"/>
+			<ExtendedTooltip name="ЕдиноеДляВсехПозицийРасширеннаяПодсказка" id="27"/>
+		</CheckBoxField>
+		<InputField name="Порядок" id="53">
+			<DataPath>Запись.Порядок</DataPath>
+			<ContextMenu name="ПорядокКонтекстноеМеню" id="54"/>
+			<ExtendedTooltip name="ПорядокРасширеннаяПодсказка" id="55"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Запись" id="1">
+			<Type>
+				<v8:Type>cfg:InformationRegisterRecordManager.этпДополнительныеПоляПредложений</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="СписокОпций" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Список опций</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueListType</v8:Type>
+			</Type>
+			<Settings xsi:type="v8:TypeDescription">
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Settings>
+		</Attribute>
+	</Attributes>
+</Form>

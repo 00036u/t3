@@ -1,0 +1,773 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Параметры транспорта сообщений обмена</v8:content>
+		</v8:item>
+	</Title>
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<AutoTitle>false</AutoTitle>
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<CommandSet>
+		<ExcludedCommand>Copy</ExcludedCommand>
+		<ExcludedCommand>Delete</ExcludedCommand>
+	</CommandSet>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="ВидТранспортаСообщенийОбменаПоУмолчанию" id="1">
+			<DataPath>Запись.ВидТранспортаСообщенийОбменаПоУмолчанию</DataPath>
+			<ChoiceButton>false</ChoiceButton>
+			<ListChoiceMode>true</ListChoiceMode>
+			<ChoiceListButton>true</ChoiceListButton>
+			<ContextMenu name="ВидТранспортаСообщенийОбменаПоУмолчаниюКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="ВидТранспортаСообщенийОбменаПоУмолчаниюРасширеннаяПодсказка" id="101"/>
+		</InputField>
+		<Pages name="СтраницыВидовТранспорта" id="47">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы видов транспорта</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы видов транспорта</v8:content>
+				</v8:item>
+			</ToolTip>
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="СтраницыВидовТранспортаРасширеннаяПодсказка" id="102"/>
+			<ChildItems>
+				<Page name="НастройкиТранспортаCOM" id="48">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Обмен через прямое подключение к базе-корреспонденту</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Настройки транспорта COM</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="НастройкиТранспортаCOMРасширеннаяПодсказка" id="103"/>
+					<ChildItems>
+						<RadioButtonField name="COMВариантРаботыИнформационнойБазы" id="61">
+							<DataPath>Запись.COMВариантРаботыИнформационнойБазы</DataPath>
+							<TitleLocation>Left</TitleLocation>
+							<RadioButtonType>Auto</RadioButtonType>
+							<ColumnsCount>1</ColumnsCount>
+							<ChoiceList>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Файловый</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xs:decimal">0</Value>
+									</xr:Value>
+								</xr:Item>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Клиент-серверный</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xs:decimal">1</Value>
+									</xr:Value>
+								</xr:Item>
+							</ChoiceList>
+							<ContextMenu name="COMВариантРаботыИнформационнойБазыКонтекстноеМеню" id="62"/>
+							<ExtendedTooltip name="COMВариантРаботыИнформационнойБазыРасширеннаяПодсказка" id="104"/>
+							<Events>
+								<Event name="OnChange">COMВариантРаботыИнформационнойБазыПриИзменении</Event>
+							</Events>
+						</RadioButtonField>
+						<Pages name="ВариантыРаботыИнформационнойБазы" id="63">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Варианты работы информационной базы</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Варианты работы информационной базы</v8:content>
+								</v8:item>
+							</ToolTip>
+							<PagesRepresentation>None</PagesRepresentation>
+							<ExtendedTooltip name="ВариантыРаботыИнформационнойБазыРасширеннаяПодсказка" id="105"/>
+							<ChildItems>
+								<Page name="СтраницаВариантРаботыФайловый" id="64">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Страница вариант работы файловый</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Страница вариант работы файловый</v8:content>
+										</v8:item>
+									</ToolTip>
+									<ExtendedTooltip name="СтраницаВариантРаботыФайловыйРасширеннаяПодсказка" id="106"/>
+									<ChildItems>
+										<InputField name="COMКаталогИнформационнойБазы" id="57">
+											<DataPath>Запись.COMКаталогИнформационнойБазы</DataPath>
+											<ChoiceButton>true</ChoiceButton>
+											<OpenButton>true</OpenButton>
+											<ContextMenu name="COMКаталогИнформационнойБазыКонтекстноеМеню" id="58"/>
+											<ExtendedTooltip name="COMКаталогИнформационнойБазыРасширеннаяПодсказка" id="107"/>
+											<Events>
+												<Event name="StartChoice">COMКаталогИнформационнойБазыНачалоВыбора</Event>
+												<Event name="Opening">COMКаталогИнформационнойБазыОткрытие</Event>
+											</Events>
+										</InputField>
+									</ChildItems>
+								</Page>
+								<Page name="СтраницаВариантРаботыКлиентСерверный" id="65">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Страница вариант работы клиент серверный</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Страница вариант работы клиент серверный</v8:content>
+										</v8:item>
+									</ToolTip>
+									<ExtendedTooltip name="СтраницаВариантРаботыКлиентСерверныйРасширеннаяПодсказка" id="108"/>
+									<ChildItems>
+										<InputField name="COMИмяСервера1СПредприятия" id="55">
+											<DataPath>Запись.COMИмяСервера1СПредприятия</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Имя сервера</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="COMИмяСервера1СПредприятияКонтекстноеМеню" id="56"/>
+											<ExtendedTooltip name="COMИмяСервера1СПредприятияРасширеннаяПодсказка" id="109"/>
+										</InputField>
+										<InputField name="COMИмяИнформационнойБазыНаСервере1СПредприятия" id="51">
+											<DataPath>Запись.COMИмяИнформационнойБазыНаСервере1СПредприятия</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Имя информационной базы на сервере</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="COMИмяИнформационнойБазыНаСервере1СПредприятияКонтекстноеМеню" id="52"/>
+											<ExtendedTooltip name="COMИмяИнформационнойБазыНаСервере1СПредприятияРасширеннаяПодсказка" id="110"/>
+										</InputField>
+									</ChildItems>
+								</Page>
+							</ChildItems>
+						</Pages>
+						<CheckBoxField name="COMАутентификацияОперационнойСистемы" id="49">
+							<DataPath>Запись.COMАутентификацияОперационнойСистемы</DataPath>
+							<TitleLocation>Right</TitleLocation>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="COMАутентификацияОперационнойСистемыКонтекстноеМеню" id="50"/>
+							<ExtendedTooltip name="COMАутентификацияОперационнойСистемыРасширеннаяПодсказка" id="111"/>
+							<Events>
+								<Event name="OnChange">COMАутентификацияОперационнойСистемыПриИзменении</Event>
+							</Events>
+						</CheckBoxField>
+						<UsualGroup name="COMГруппаПользовательПароль" id="66">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>COMГруппа пользователь пароль</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>COMГруппа пользователь пароль</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Horizontal</Group>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="COMГруппаПользовательПарольРасширеннаяПодсказка" id="112"/>
+							<ChildItems>
+								<InputField name="COMИмяПользователя" id="53">
+									<DataPath>Запись.COMИмяПользователя</DataPath>
+									<ContextMenu name="COMИмяПользователяКонтекстноеМеню" id="54"/>
+									<ExtendedTooltip name="COMИмяПользователяРасширеннаяПодсказка" id="113"/>
+								</InputField>
+								<InputField name="COMПарольПользователя" id="59">
+									<DataPath>Запись.COMПарольПользователя</DataPath>
+									<ContextMenu name="COMПарольПользователяКонтекстноеМеню" id="60"/>
+									<ExtendedTooltip name="COMПарольПользователяРасширеннаяПодсказка" id="114"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="Группа2" id="99">
+							<Group>Horizontal</Group>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="115"/>
+							<ChildItems>
+								<Button name="ПроверитьПодключениеCOM" id="67">
+									<Type>UsualButton</Type>
+									<Width>20</Width>
+									<CommandName>Form.Command.ПроверитьПодключениеCOM</CommandName>
+									<ExtendedTooltip name="ПроверитьПодключениеCOMРасширеннаяПодсказка" id="116"/>
+								</Button>
+								<Button name="ИсправитьОшибкиУстановкиВнешнегоСоединения" id="98">
+									<Type>UsualButton</Type>
+									<CommandName>Form.Command.ИсправитьОшибкиУстановкиВнешнегоСоединения</CommandName>
+									<ExtendedTooltip name="ИсправитьОшибкиУстановкиВнешнегоСоединенияРасширеннаяПодсказка" id="117"/>
+								</Button>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+				<Page name="НастройкиТранспортаWS" id="89">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Обмен через Web-сервис</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Настройки транспорта WS</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="НастройкиТранспортаWSРасширеннаяПодсказка" id="118"/>
+					<ChildItems>
+						<InputField name="WSURLВебСервиса" id="90">
+							<DataPath>Запись.WSURLВебСервиса</DataPath>
+							<ContextMenu name="WSURLВебСервисаКонтекстноеМеню" id="91"/>
+							<ExtendedTooltip name="WSURLВебСервисаРасширеннаяПодсказка" id="119"/>
+						</InputField>
+						<UsualGroup name="итДопНастройкиТранспортаWS" id="160">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Доп. настройки транспорта WS (ИТ)</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Ит доп настройки транспорта WS</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="итДопНастройкиТранспортаWSРасширеннаяПодсказка" id="161"/>
+							<ChildItems>
+								<InputField name="WSURLПространстваИменСервиса" id="154">
+									<DataPath>Запись.WSURLПространстваИменСервиса</DataPath>
+									<ContextMenu name="WSURLПространстваИменСервисаКонтекстноеМеню" id="155"/>
+									<ExtendedTooltip name="WSURLПространстваИменСервисаРасширеннаяПодсказка" id="156"/>
+								</InputField>
+								<InputField name="WSИмяСервиса" id="157">
+									<DataPath>Запись.WSИмяСервиса</DataPath>
+									<ContextMenu name="WSИмяСервисаКонтекстноеМеню" id="158"/>
+									<ExtendedTooltip name="WSИмяСервисаРасширеннаяПодсказка" id="159"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="Группа1" id="97">
+							<HorizontalStretch>false</HorizontalStretch>
+							<Group>Vertical</Group>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="120"/>
+							<ChildItems>
+								<InputField name="WSИмяПользователя" id="92">
+									<DataPath>Запись.WSИмяПользователя</DataPath>
+									<ContextMenu name="WSИмяПользователяКонтекстноеМеню" id="93"/>
+									<ExtendedTooltip name="WSИмяПользователяРасширеннаяПодсказка" id="121"/>
+								</InputField>
+								<InputField name="WSПароль" id="94">
+									<DataPath>Запись.WSПароль</DataPath>
+									<PasswordMode>true</PasswordMode>
+									<ContextMenu name="WSПарольКонтекстноеМеню" id="95"/>
+									<ExtendedTooltip name="WSПарольРасширеннаяПодсказка" id="122"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<Button name="ПроверитьПодключениеWS" id="96">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ПроверитьПодключениеWS</CommandName>
+							<ExtendedTooltip name="ПроверитьПодключениеWSРасширеннаяПодсказка" id="123"/>
+						</Button>
+					</ChildItems>
+				</Page>
+				<Page name="НастройкиТранспортаFILE" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Обмен через сетевой каталог</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Настройки транспорта FILE</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="НастройкиТранспортаFILEРасширеннаяПодсказка" id="124"/>
+					<ChildItems>
+						<InputField name="FILEКаталогОбменаИнформацией" id="8">
+							<DataPath>Запись.FILEКаталогОбменаИнформацией</DataPath>
+							<ChoiceButton>true</ChoiceButton>
+							<OpenButton>true</OpenButton>
+							<ContextMenu name="FILEКаталогОбменаИнформациейКонтекстноеМеню" id="9"/>
+							<ExtendedTooltip name="FILEКаталогОбменаИнформациейРасширеннаяПодсказка" id="125"/>
+							<Events>
+								<Event name="StartChoice">FILEКаталогОбменаИнформациейНачалоВыбора</Event>
+								<Event name="Opening">FILEКаталогОбменаИнформациейОткрытие</Event>
+							</Events>
+						</InputField>
+						<CheckBoxField name="FILEСжиматьФайлИсходящегоСообщения" id="10">
+							<DataPath>Запись.FILEСжиматьФайлИсходящегоСообщения</DataPath>
+							<TitleLocation>Right</TitleLocation>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="FILEСжиматьФайлИсходящегоСообщенияКонтекстноеМеню" id="11"/>
+							<ExtendedTooltip name="FILEСжиматьФайлИсходящегоСообщенияРасширеннаяПодсказка" id="126"/>
+						</CheckBoxField>
+						<Button name="ПроверитьПодключениеFILE" id="42">
+							<Type>UsualButton</Type>
+							<SkipOnInput>false</SkipOnInput>
+							<CommandName>Form.Command.ПроверитьПодключениеFILE</CommandName>
+							<ExtendedTooltip name="ПроверитьПодключениеFILEРасширеннаяПодсказка" id="127"/>
+						</Button>
+					</ChildItems>
+				</Page>
+				<Page name="НастройкиТранспортаFTP" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Обмен через FTP</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Настройки транспорта FILE</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="НастройкиТранспортаFTPРасширеннаяПодсказка" id="128"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаСерверПорт" id="37">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа сервер порт</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа сервер порт</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Horizontal</Group>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаСерверПортРасширеннаяПодсказка" id="129"/>
+							<ChildItems>
+								<InputField name="FTPСоединениеПуть" id="14">
+									<DataPath>Запись.FTPСоединениеПуть</DataPath>
+									<ContextMenu name="FTPСоединениеПутьКонтекстноеМеню" id="15"/>
+									<ExtendedTooltip name="FTPСоединениеПутьРасширеннаяПодсказка" id="130"/>
+								</InputField>
+								<InputField name="FTPСоединениеПорт" id="16">
+									<DataPath>Запись.FTPСоединениеПорт</DataPath>
+									<EditFormat>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>ЧГ=0</v8:content>
+										</v8:item>
+									</EditFormat>
+									<ContextMenu name="FTPСоединениеПортКонтекстноеМеню" id="17"/>
+									<ExtendedTooltip name="FTPСоединениеПортРасширеннаяПодсказка" id="131"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаПользовательПароль" id="38">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа пользователь пароль</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа пользователь пароль</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Horizontal</Group>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаПользовательПарольРасширеннаяПодсказка" id="132"/>
+							<ChildItems>
+								<InputField name="FTPСоединениеПользователь" id="18">
+									<DataPath>Запись.FTPСоединениеПользователь</DataPath>
+									<ContextMenu name="FTPСоединениеПользовательКонтекстноеМеню" id="19"/>
+									<ExtendedTooltip name="FTPСоединениеПользовательРасширеннаяПодсказка" id="133"/>
+								</InputField>
+								<InputField name="FTPСоединениеПароль" id="22">
+									<DataPath>Запись.FTPСоединениеПароль</DataPath>
+									<PasswordMode>true</PasswordMode>
+									<ContextMenu name="FTPСоединениеПарольКонтекстноеМеню" id="23"/>
+									<ExtendedTooltip name="FTPСоединениеПарольРасширеннаяПодсказка" id="134"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<InputField name="FTPСоединениеМаксимальныйДопустимыйРазмерСообщения" id="39">
+							<DataPath>Запись.FTPСоединениеМаксимальныйДопустимыйРазмерСообщения</DataPath>
+							<ChoiceButton>true</ChoiceButton>
+							<ContextMenu name="FTPСоединениеМаксимальныйДопустимыйРазмерСообщенияКонтекстноеМеню" id="40"/>
+							<ExtendedTooltip name="FTPСоединениеМаксимальныйДопустимыйРазмерСообщенияРасширеннаяПодсказка" id="135"/>
+						</InputField>
+						<CheckBoxField name="FTPСоединениеПассивноеСоединение" id="20">
+							<DataPath>Запись.FTPСоединениеПассивноеСоединение</DataPath>
+							<TitleLocation>Right</TitleLocation>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="FTPСоединениеПассивноеСоединениеКонтекстноеМеню" id="21"/>
+							<ExtendedTooltip name="FTPСоединениеПассивноеСоединениеРасширеннаяПодсказка" id="136"/>
+						</CheckBoxField>
+						<CheckBoxField name="FTPСжиматьФайлИсходящегоСообщения" id="12">
+							<DataPath>Запись.FTPСжиматьФайлИсходящегоСообщения</DataPath>
+							<TitleLocation>Right</TitleLocation>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="FTPСжиматьФайлИсходящегоСообщенияКонтекстноеМеню" id="13"/>
+							<ExtendedTooltip name="FTPСжиматьФайлИсходящегоСообщенияРасширеннаяПодсказка" id="137"/>
+						</CheckBoxField>
+						<Button name="ПараметрыДоступаВИнтернет" id="100">
+							<Type>Hyperlink</Type>
+							<CommandName>Form.Command.ПараметрыДоступаВИнтернет</CommandName>
+							<ExtendedTooltip name="ПараметрыДоступаВИнтернетРасширеннаяПодсказка" id="138"/>
+						</Button>
+						<Button name="ПроверитьПодключениеFTP" id="41">
+							<Type>UsualButton</Type>
+							<SkipOnInput>false</SkipOnInput>
+							<CommandName>Form.Command.ПроверитьПодключениеFTP</CommandName>
+							<ExtendedTooltip name="ПроверитьПодключениеFTPРасширеннаяПодсказка" id="139"/>
+						</Button>
+					</ChildItems>
+				</Page>
+				<Page name="НастройкиТранспортаEMAIL" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Обмен почтовыми сообщениями</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Настройки транспорта FILE</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="НастройкиТранспортаEMAILРасширеннаяПодсказка" id="140"/>
+					<ChildItems>
+						<InputField name="EMAILУчетнаяЗапись" id="30">
+							<DataPath>Запись.EMAILУчетнаяЗапись</DataPath>
+							<ContextMenu name="EMAILУчетнаяЗаписьКонтекстноеМеню" id="31"/>
+							<ExtendedTooltip name="EMAILУчетнаяЗаписьРасширеннаяПодсказка" id="141"/>
+						</InputField>
+						<InputField name="EMAILМаксимальныйДопустимыйРазмерСообщения" id="26">
+							<DataPath>Запись.EMAILМаксимальныйДопустимыйРазмерСообщения</DataPath>
+							<ChoiceButton>true</ChoiceButton>
+							<ContextMenu name="EMAILМаксимальныйДопустимыйРазмерСообщенияКонтекстноеМеню" id="27"/>
+							<ExtendedTooltip name="EMAILМаксимальныйДопустимыйРазмерСообщенияРасширеннаяПодсказка" id="142"/>
+						</InputField>
+						<CheckBoxField name="EMAILСжиматьФайлИсходящегоСообщения" id="28">
+							<DataPath>Запись.EMAILСжиматьФайлИсходящегоСообщения</DataPath>
+							<TitleLocation>Right</TitleLocation>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="EMAILСжиматьФайлИсходящегоСообщенияКонтекстноеМеню" id="29"/>
+							<ExtendedTooltip name="EMAILСжиматьФайлИсходящегоСообщенияРасширеннаяПодсказка" id="143"/>
+						</CheckBoxField>
+						<Button name="ПроверитьПодключениеEMAIL" id="43">
+							<Type>UsualButton</Type>
+							<SkipOnInput>false</SkipOnInput>
+							<CommandName>Form.Command.ПроверитьПодключениеEMAIL</CommandName>
+							<ExtendedTooltip name="ПроверитьПодключениеEMAILРасширеннаяПодсказка" id="144"/>
+						</Button>
+					</ChildItems>
+				</Page>
+				<Page name="НастройкиТранспортаCombi" id="72">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Комбинированный обмен данными</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="НастройкиТранспортаCombiРасширеннаяПодсказка" id="145"/>
+					<ChildItems>
+						<RadioButtonField name="CombiВидТранспортаСообщенийОбмена" id="80">
+							<DataPath>Запись.CombiВидТранспортаСообщенийОбмена</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<RadioButtonType>Auto</RadioButtonType>
+							<ColumnsCount>1</ColumnsCount>
+							<ChoiceList>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Транспорт через локальный или сетевой каталог</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xr:DesignTimeRef">Enum.ВидыТранспортаСообщенийОбмена.EnumValue.FILE</Value>
+									</xr:Value>
+								</xr:Item>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Транспорт через FTP-ресурс</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xr:DesignTimeRef">Enum.ВидыТранспортаСообщенийОбмена.EnumValue.FTP</Value>
+									</xr:Value>
+								</xr:Item>
+							</ChoiceList>
+							<ContextMenu name="CombiВидТранспортаСообщенийОбменаКонтекстноеМеню" id="81"/>
+							<ExtendedTooltip name="CombiВидТранспортаСообщенийОбменаРасширеннаяПодсказка" id="146"/>
+						</RadioButtonField>
+						<InputField name="WSСтрокаПодключенияКБазеКорреспонденту" id="87">
+							<DataPath>Запись.WSURLВебСервиса</DataPath>
+							<ContextMenu name="WSСтрокаПодключенияКБазеКорреспондентуКонтекстноеМеню" id="88"/>
+							<ExtendedTooltip name="WSСтрокаПодключенияКБазеКорреспондентуРасширеннаяПодсказка" id="147"/>
+						</InputField>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+		<UsualGroup name="ОбщиеНастройки" id="36">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Общие настройки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Общие настройки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ОбщиеНастройкиРасширеннаяПодсказка" id="148"/>
+			<ChildItems>
+				<InputField name="ПарольАрхиваСообщенияОбмена" id="34">
+					<DataPath>Запись.ПарольАрхиваСообщенияОбмена</DataPath>
+					<Width>20</Width>
+					<HorizontalStretch>false</HorizontalStretch>
+					<PasswordMode>true</PasswordMode>
+					<ContextMenu name="ПарольАрхиваСообщенияОбменаКонтекстноеМеню" id="35"/>
+					<ExtendedTooltip name="ПарольАрхиваСообщенияОбменаРасширеннаяПодсказка" id="149"/>
+				</InputField>
+				<InputField name="ИмяФайлаПротоколаОбмена" id="32">
+					<DataPath>Запись.ИмяФайлаПротоколаОбмена</DataPath>
+					<ChoiceButton>true</ChoiceButton>
+					<OpenButton>true</OpenButton>
+					<ContextMenu name="ИмяФайлаПротоколаОбменаКонтекстноеМеню" id="33"/>
+					<ExtendedTooltip name="ИмяФайлаПротоколаОбменаРасширеннаяПодсказка" id="150"/>
+					<Events>
+						<Event name="StartChoice">ИмяФайлаПротоколаОбменаНачалоВыбора</Event>
+						<Event name="Opening">ИмяФайлаПротоколаОбменаОткрытие</Event>
+					</Events>
+				</InputField>
+				<CheckBoxField name="ВыполнятьОбменВРежимеОтладки" id="45">
+					<DataPath>Запись.ВыполнятьОбменВРежимеОтладки</DataPath>
+					<TitleLocation>Right</TitleLocation>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ВыполнятьОбменВРежимеОтладкиКонтекстноеМеню" id="46"/>
+					<ExtendedTooltip name="ВыполнятьОбменВРежимеОтладкиРасширеннаяПодсказка" id="151"/>
+				</CheckBoxField>
+				<InputField name="КоличествоЭлементовВТранзакцииЗагрузкиДанных" id="70">
+					<DataPath>Запись.КоличествоЭлементовВТранзакцииЗагрузкиДанных</DataPath>
+					<ContextMenu name="КоличествоЭлементовВТранзакцииЗагрузкиДанныхКонтекстноеМеню" id="71"/>
+					<ExtendedTooltip name="КоличествоЭлементовВТранзакцииЗагрузкиДанныхРасширеннаяПодсказка" id="152"/>
+				</InputField>
+				<InputField name="КоличествоЭлементовВТранзакцииВыгрузкиДанных" id="68">
+					<DataPath>Запись.КоличествоЭлементовВТранзакцииВыгрузкиДанных</DataPath>
+					<ContextMenu name="КоличествоЭлементовВТранзакцииВыгрузкиДанныхКонтекстноеМеню" id="69"/>
+					<ExtendedTooltip name="КоличествоЭлементовВТранзакцииВыгрузкиДанныхРасширеннаяПодсказка" id="153"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Запись" id="1">
+			<Type>
+				<v8:Type>cfg:InformationRegisterRecordManager.НастройкиТранспортаОбмена</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="СобытиеЖурналаРегистрацииУстановкаПодключенияКWebСервису" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Событие журнала регистрации установка подключения к web сервису</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ПроверитьПодключениеFTP" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Проверить подключение</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Проверить подключение через FTP ресурс</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПроверитьПодключениеFTP</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ПроверитьПодключениеFILE" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Проверить подключение</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Проверить подключение по сетевому каталогу</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПроверитьПодключениеFILE</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ПроверитьПодключениеEMAIL" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Проверить подключение</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Проверить подключение по электронной почте</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПроверитьПодключениеEMAIL</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ПроверитьПодключениеCOM" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Проверить подключение</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Проверить подключение к информационной базе-корреспонденту</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПроверитьПодключениеCOM</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ПроверитьПодключениеWS" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Проверить подключение</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Проверить подключение к информационной базе-корреспонденту</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПроверитьПодключениеWS</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ИсправитьОшибкиУстановкиВнешнегоСоединения" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Исправить ошибки установки внешнего соединения</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Исправить ошибки установки внешнего соединения</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.CheckSyntax</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ИсправитьОшибкиУстановкиВнешнегоСоединения</Action>
+			<Representation>TextPicture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ПараметрыДоступаВИнтернет" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Параметры доступа в интернет</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Параметры доступа в интернет</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПараметрыДоступаВИнтернет</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

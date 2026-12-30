@@ -1,0 +1,399 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<Table name="Список" id="1">
+			<DefaultItem>true</DefaultItem>
+			<UseAlternationRowColor>true</UseAlternationRowColor>
+			<InitialTreeView>ExpandTopLevel</InitialTreeView>
+			<EnableStartDrag>true</EnableStartDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Список</DataPath>
+			<RowPictureDataPath>Список.DefaultPicture</RowPictureDataPath>
+			<AutoRefresh>false</AutoRefresh>
+			<AutoRefreshPeriod>60</AutoRefreshPeriod>
+			<Period>
+				<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+				<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+				<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+			</Period>
+			<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+			<RestoreCurrentRow>false</RestoreCurrentRow>
+			<TopLevelParent xsi:nil="true"/>
+			<ShowRoot>true</ShowRoot>
+			<AllowRootChoice>false</AllowRootChoice>
+			<UpdateOnDataChange>Auto</UpdateOnDataChange>
+			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+			<ContextMenu name="СписокКонтекстноеМеню" id="2"/>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="3">
+				<ChildItems>
+					<Button name="ФормаПоказатьВсе" id="149">
+						<Type>CommandBarButton</Type>
+						<Representation>PictureAndText</Representation>
+						<CommandName>Form.Command.ПоказатьВсе</CommandName>
+						<ExtendedTooltip name="ФормаПоказатьВсеРасширеннаяПодсказка" id="150"/>
+					</Button>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="4"/>
+			<SearchStringAddition name="СписокСтрокаПоиска" id="5">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСтрокаПоискаКонтекстноеМеню" id="8"/>
+				<ExtendedTooltip name="СписокСтрокаПоискаРасширеннаяПодсказка" id="9"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СписокСостояниеПросмотра" id="10">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСостояниеПросмотраКонтекстноеМеню" id="13"/>
+				<ExtendedTooltip name="СписокСостояниеПросмотраРасширеннаяПодсказка" id="14"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СписокУправлениеПоиском" id="15">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокУправлениеПоискомКонтекстноеМеню" id="18"/>
+				<ExtendedTooltip name="СписокУправлениеПоискомРасширеннаяПодсказка" id="19"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="BeforeRowChange">СписокПередНачаломИзменения</Event>
+				<Event name="OnChange">СписокПриИзменении</Event>
+			</Events>
+			<ChildItems>
+				<LabelField name="Ссылка" id="20">
+					<DataPath>Список.Ссылка</DataPath>
+					<ContextMenu name="СсылкаКонтекстноеМеню" id="21"/>
+					<ExtendedTooltip name="СсылкаРасширеннаяПодсказка" id="22"/>
+				</LabelField>
+				<LabelField name="Дата" id="23">
+					<DataPath>~Список.Date</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="24"/>
+					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="25"/>
+				</LabelField>
+				<LabelField name="ГодПланирования" id="154">
+					<DataPath>~Список.ГодПланирования</DataPath>
+					<Width>10</Width>
+					<ContextMenu name="ГодПланированияКонтекстноеМеню" id="155"/>
+					<ExtendedTooltip name="ГодПланированияРасширеннаяПодсказка" id="156"/>
+				</LabelField>
+				<LabelField name="Период" id="151">
+					<DataPath>Список.ПериодПланирования</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Период</v8:content>
+						</v8:item>
+					</Title>
+					<HorizontalAlign>Right</HorizontalAlign>
+					<Format>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ЧРГ=; ДФ='MMMM yyyy'</v8:content>
+						</v8:item>
+					</Format>
+					<ContextMenu name="ПериодКонтекстноеМеню" id="152"/>
+					<ExtendedTooltip name="ПериодРасширеннаяПодсказка" id="153"/>
+				</LabelField>
+				<LabelField name="Номер" id="26">
+					<DataPath>~Список.Number</DataPath>
+					<ContextMenu name="НомерКонтекстноеМеню" id="27"/>
+					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="28"/>
+				</LabelField>
+				<CheckBoxField name="Проведен" id="29">
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ПроведенКонтекстноеМеню" id="30"/>
+					<ExtendedTooltip name="ПроведенРасширеннаяПодсказка" id="31"/>
+				</CheckBoxField>
+				<CheckBoxField name="ПометкаУдаления" id="32">
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ПометкаУдаленияКонтекстноеМеню" id="33"/>
+					<ExtendedTooltip name="ПометкаУдаленияРасширеннаяПодсказка" id="34"/>
+				</CheckBoxField>
+				<LabelField name="ID_СтрокиДокументаОснования" id="35">
+					<ContextMenu name="ID_СтрокиДокументаОснованияКонтекстноеМеню" id="36"/>
+					<ExtendedTooltip name="ID_СтрокиДокументаОснованияРасширеннаяПодсказка" id="37"/>
+				</LabelField>
+				<LabelField name="ВидРемонтныхРабот" id="38">
+					<ContextMenu name="ВидРемонтныхРаботКонтекстноеМеню" id="39"/>
+					<ExtendedTooltip name="ВидРемонтныхРаботРасширеннаяПодсказка" id="40"/>
+				</LabelField>
+				<LabelField name="ДатаПланКон" id="41">
+					<ContextMenu name="ДатаПланКонКонтекстноеМеню" id="42"/>
+					<ExtendedTooltip name="ДатаПланКонРасширеннаяПодсказка" id="43"/>
+				</LabelField>
+				<LabelField name="ДатаПланНач" id="44">
+					<ContextMenu name="ДатаПланНачКонтекстноеМеню" id="45"/>
+					<ExtendedTooltip name="ДатаПланНачРасширеннаяПодсказка" id="46"/>
+				</LabelField>
+				<LabelField name="ДатаНачалаРемонтныхРабот" id="47">
+					<ContextMenu name="ДатаНачалаРемонтныхРаботКонтекстноеМеню" id="48"/>
+					<ExtendedTooltip name="ДатаНачалаРемонтныхРаботРасширеннаяПодсказка" id="49"/>
+				</LabelField>
+				<LabelField name="ДатаОкончанияРемонтныхРабот" id="50">
+					<ContextMenu name="ДатаОкончанияРемонтныхРаботКонтекстноеМеню" id="51"/>
+					<ExtendedTooltip name="ДатаОкончанияРемонтныхРаботРасширеннаяПодсказка" id="52"/>
+				</LabelField>
+				<LabelField name="ДокументОснование" id="53">
+					<ContextMenu name="ДокументОснованиеКонтекстноеМеню" id="54"/>
+					<ExtendedTooltip name="ДокументОснованиеРасширеннаяПодсказка" id="55"/>
+				</LabelField>
+				<LabelField name="Организация" id="68">
+					<DataPath>Список.Организация</DataPath>
+					<ContextMenu name="ОрганизацияКонтекстноеМеню" id="69"/>
+					<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="70"/>
+				</LabelField>
+				<LabelField name="ЗаказНаОбслуживаниеОС" id="56">
+					<ContextMenu name="ЗаказНаОбслуживаниеОСКонтекстноеМеню" id="57"/>
+					<ExtendedTooltip name="ЗаказНаОбслуживаниеОСРасширеннаяПодсказка" id="58"/>
+				</LabelField>
+				<LabelField name="Комментарий" id="59">
+					<DataPath>Список.Комментарий</DataPath>
+					<ContextMenu name="КомментарийКонтекстноеМеню" id="60"/>
+					<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="61"/>
+				</LabelField>
+				<CheckBoxField name="ОбслуживаниеСтороннегоОбъекта" id="62">
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ОбслуживаниеСтороннегоОбъектаКонтекстноеМеню" id="63"/>
+					<ExtendedTooltip name="ОбслуживаниеСтороннегоОбъектаРасширеннаяПодсказка" id="64"/>
+				</CheckBoxField>
+				<LabelField name="ОбъектРемонта" id="65">
+					<ContextMenu name="ОбъектРемонтаКонтекстноеМеню" id="66"/>
+					<ExtendedTooltip name="ОбъектРемонтаРасширеннаяПодсказка" id="67"/>
+				</LabelField>
+				<LabelField name="Ответственный" id="71">
+					<DataPath>Список.Ответственный</DataPath>
+					<ContextMenu name="ОтветственныйКонтекстноеМеню" id="72"/>
+					<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="73"/>
+				</LabelField>
+				<LabelField name="Приоритет" id="74">
+					<ContextMenu name="ПриоритетКонтекстноеМеню" id="75"/>
+					<ExtendedTooltip name="ПриоритетРасширеннаяПодсказка" id="76"/>
+				</LabelField>
+				<LabelField name="ПричинаОбслуживания" id="77">
+					<ContextMenu name="ПричинаОбслуживанияКонтекстноеМеню" id="78"/>
+					<ExtendedTooltip name="ПричинаОбслуживанияРасширеннаяПодсказка" id="79"/>
+				</LabelField>
+				<LabelField name="СпособВыполненияПоУмолчанию" id="80">
+					<ContextMenu name="СпособВыполненияПоУмолчаниюКонтекстноеМеню" id="81"/>
+					<ExtendedTooltip name="СпособВыполненияПоУмолчаниюРасширеннаяПодсказка" id="82"/>
+				</LabelField>
+				<LabelField name="Статус" id="83">
+					<ContextMenu name="СтатусКонтекстноеМеню" id="84"/>
+					<ExtendedTooltip name="СтатусРасширеннаяПодсказка" id="85"/>
+				</LabelField>
+				<LabelField name="Утверждающий" id="86">
+					<DataPath>~Список.ГодПланирования</DataPath>
+					<ContextMenu name="УтверждающийКонтекстноеМеню" id="87"/>
+					<ExtendedTooltip name="УтверждающийРасширеннаяПодсказка" id="88"/>
+				</LabelField>
+				<LabelField name="СпособСогласования" id="89">
+					<ContextMenu name="СпособСогласованияКонтекстноеМеню" id="90"/>
+					<ExtendedTooltip name="СпособСогласованияРасширеннаяПодсказка" id="91"/>
+				</LabelField>
+				<CheckBoxField name="ГарантийныйРемонт" id="92">
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ГарантийныйРемонтКонтекстноеМеню" id="93"/>
+					<ExtendedTooltip name="ГарантийныйРемонтРасширеннаяПодсказка" id="94"/>
+				</CheckBoxField>
+				<LabelField name="ПодразделениеИсполнитель" id="95">
+					<ContextMenu name="ПодразделениеИсполнительКонтекстноеМеню" id="96"/>
+					<ExtendedTooltip name="ПодразделениеИсполнительРасширеннаяПодсказка" id="97"/>
+				</LabelField>
+				<LabelField name="ПодразделениеОрганизации" id="98">
+					<ContextMenu name="ПодразделениеОрганизацииКонтекстноеМеню" id="99"/>
+					<ExtendedTooltip name="ПодразделениеОрганизацииРасширеннаяПодсказка" id="100"/>
+				</LabelField>
+				<LabelField name="СтатусДокумента" id="101">
+					<ContextMenu name="СтатусДокументаКонтекстноеМеню" id="102"/>
+					<ExtendedTooltip name="СтатусДокументаРасширеннаяПодсказка" id="103"/>
+				</LabelField>
+				<LabelField name="Подразделение" id="104">
+					<ContextMenu name="ПодразделениеКонтекстноеМеню" id="105"/>
+					<ExtendedTooltip name="ПодразделениеРасширеннаяПодсказка" id="106"/>
+				</LabelField>
+				<LabelField name="СценарийПланирования" id="107">
+					<DataPath>Список.СценарийПланирования</DataPath>
+					<ContextMenu name="СценарийПланированияКонтекстноеМеню" id="108"/>
+					<ExtendedTooltip name="СценарийПланированияРасширеннаяПодсказка" id="109"/>
+				</LabelField>
+				<LabelField name="СценарийПланированияГодовой" id="110">
+					<DataPath>Список.СценарийПланированияГодовой</DataPath>
+					<ContextMenu name="СценарийПланированияГодовойКонтекстноеМеню" id="111"/>
+					<ExtendedTooltip name="СценарийПланированияГодовойРасширеннаяПодсказка" id="112"/>
+				</LabelField>
+				<LabelField name="ИсторияСтатусов" id="113">
+					<ContextMenu name="ИсторияСтатусовКонтекстноеМеню" id="114"/>
+					<ExtendedTooltip name="ИсторияСтатусовРасширеннаяПодсказка" id="115"/>
+				</LabelField>
+				<LabelField name="МатериальныеЗатраты" id="116">
+					<ContextMenu name="МатериальныеЗатратыКонтекстноеМеню" id="117"/>
+					<ExtendedTooltip name="МатериальныеЗатратыРасширеннаяПодсказка" id="118"/>
+				</LabelField>
+				<LabelField name="РемонтныеРаботы" id="119">
+					<ContextMenu name="РемонтныеРаботыКонтекстноеМеню" id="120"/>
+					<ExtendedTooltip name="РемонтныеРаботыРасширеннаяПодсказка" id="121"/>
+				</LabelField>
+				<LabelField name="Согласующие" id="122">
+					<ContextMenu name="СогласующиеКонтекстноеМеню" id="123"/>
+					<ExtendedTooltip name="СогласующиеРасширеннаяПодсказка" id="124"/>
+				</LabelField>
+				<LabelField name="ТрудовыеЗатраты" id="125">
+					<DataPath>Список.Статус</DataPath>
+					<ContextMenu name="ТрудовыеЗатратыКонтекстноеМеню" id="126"/>
+					<ExtendedTooltip name="ТрудовыеЗатратыРасширеннаяПодсказка" id="127"/>
+				</LabelField>
+				<LabelField name="Инструменты" id="128">
+					<ContextMenu name="ИнструментыКонтекстноеМеню" id="129"/>
+					<ExtendedTooltip name="ИнструментыРасширеннаяПодсказка" id="130"/>
+				</LabelField>
+				<LabelField name="ИсполнителиРемонтныхРабот" id="131">
+					<ContextMenu name="ИсполнителиРемонтныхРаботКонтекстноеМеню" id="132"/>
+					<ExtendedTooltip name="ИсполнителиРемонтныхРаботРасширеннаяПодсказка" id="133"/>
+				</LabelField>
+				<LabelField name="ЗапчастиРемонта" id="134">
+					<ContextMenu name="ЗапчастиРемонтаКонтекстноеМеню" id="135"/>
+					<ExtendedTooltip name="ЗапчастиРемонтаРасширеннаяПодсказка" id="136"/>
+				</LabelField>
+				<LabelField name="РемонтыОборудования" id="137">
+					<ContextMenu name="РемонтыОборудованияКонтекстноеМеню" id="138"/>
+					<ExtendedTooltip name="РемонтыОборудованияРасширеннаяПодсказка" id="139"/>
+				</LabelField>
+				<LabelField name="ДокументыОснования" id="140">
+					<ContextMenu name="ДокументыОснованияКонтекстноеМеню" id="141"/>
+					<ExtendedTooltip name="ДокументыОснованияРасширеннаяПодсказка" id="142"/>
+				</LabelField>
+				<LabelField name="Документация" id="143">
+					<ContextMenu name="ДокументацияКонтекстноеМеню" id="144"/>
+					<ExtendedTooltip name="ДокументацияРасширеннаяПодсказка" id="145"/>
+				</LabelField>
+				<LabelField name="СводПоСтатьямБюджета" id="146">
+					<ContextMenu name="СводПоСтатьямБюджетаКонтекстноеМеню" id="147"/>
+					<ExtendedTooltip name="СводПоСтатьямБюджетаРасширеннаяПодсказка" id="148"/>
+				</LabelField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Список" id="1">
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<UseAlways>
+				<Field>Список.Ссылка</Field>
+			</UseAlways>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>false</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ
+	ВложенныйЗапрос.Дата,
+	ВложенныйЗапрос.Номер,
+	ВложенныйЗапрос.Организация,
+	ВложенныйЗапрос.Ссылка,
+	ВложенныйЗапрос.СценарийПланирования,
+	ВложенныйЗапрос.СценарийПланированияГодовой,
+	ВложенныйЗапрос.Комментарий,
+	ВложенныйЗапрос.Ответственный,
+	ВложенныйЗапрос.ПериодПланирования,
+	ВложенныйЗапрос.Статус,
+	ВложенныйЗапрос.Согласовано,
+	ВложенныйЗапрос.АктивныйУровень,
+	ВложенныйЗапрос.Пользователь
+ИЗ
+	(ВЫБРАТЬ
+		ит_БюджетРемонтов.Дата КАК Дата,
+		ит_БюджетРемонтов.Номер КАК Номер,
+		ит_БюджетРемонтов.Организация КАК Организация,
+		ит_БюджетРемонтов.Ссылка КАК Ссылка,
+		ит_БюджетРемонтов.СценарийПланирования КАК СценарийПланирования,
+		ит_БюджетРемонтов.СценарийПланированияГодовой КАК СценарийПланированияГодовой,
+		ит_БюджетРемонтов.Комментарий КАК Комментарий,
+		ит_БюджетРемонтов.Ответственный КАК Ответственный,
+		ВЫБОР
+			КОГДА ит_БюджетРемонтов.ит_ПериодПланированияГод &lt;&gt; ДАТАВРЕМЯ(1, 1, 1, 0, 0, 0)
+				ТОГДА ГОД(ит_БюджетРемонтов.ит_ПериодПланированияГод)
+			ИНАЧЕ ит_БюджетРемонтов.ПериодПланирования
+		КОНЕЦ КАК ПериодПланирования,
+		ЗначенияСтатусовДокументов.Статус КАК Статус,
+		МаршрутыСогласования.Согласовано КАК Согласовано,
+		МаршрутыСогласования.АктивныйУровень КАК АктивныйУровень,
+		МаршрутыСогласования.Пользователь КАК Пользователь
+	ИЗ
+		Документ.ит_БюджетРемонтов КАК ит_БюджетРемонтов
+			ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ЗначенияСтатусовДокументов КАК ЗначенияСтатусовДокументов
+			ПО (ЗначенияСтатусовДокументов.Документ = ит_БюджетРемонтов.Ссылка)
+			ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.МаршрутыСогласования КАК МаршрутыСогласования
+			ПО (МаршрутыСогласования.Документ = ит_БюджетРемонтов.Ссылка)) КАК ВложенныйЗапрос
+ГДЕ
+	(ВложенныйЗапрос.Статус = ЗНАЧЕНИЕ(Справочник.СтатусыДокументов.ОтправленоНаСогласование)
+			ИЛИ ВложенныйЗапрос.Статус = ЗНАЧЕНИЕ(Справочник.СтатусыДокументов.НаСогласовании))
+	И ВложенныйЗапрос.Согласовано = ЛОЖЬ
+	И ВложенныйЗапрос.АктивныйУровень = ИСТИНА
+	И ВложенныйЗапрос.Пользователь = &amp;Пользователь</QueryText>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemField">
+							<dcsset:field>ПериодПланирования</dcsset:field>
+							<dcsset:orderType>Asc</dcsset:orderType>
+						</dcsset:item>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ОткрытьСписокКСогласованию" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть список к согласованию</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть список к согласованию</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОткрытьСписокКСогласованию</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ПоказатьВсе" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показать все</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показать все</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПоказатьВсе</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

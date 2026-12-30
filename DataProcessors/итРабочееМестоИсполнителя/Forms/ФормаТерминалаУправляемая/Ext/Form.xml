@@ -1,0 +1,2118 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockWholeInterface</WindowOpeningMode>
+	<AutoTitle>false</AutoTitle>
+	<VerticalScroll>useWithoutStretch</VerticalScroll>
+	<ScalingMode>Compact</ScalingMode>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="BeforeClose">ПередЗакрытием</Event>
+		<Event name="ExternalEvent">ВнешнееСобытие</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="OnClose">ПриЗакрытии</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ДатаВремяНастройка" id="71">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата время настройка</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата время настройка</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Horizontal</Group>
+			<Representation>None</Representation>
+			<ChildItemsWidth>LeftWidest</ChildItemsWidth>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ДатаВремяНастройкаРасширеннаяПодсказка" id="72"/>
+			<ChildItems>
+				<UsualGroup name="ДатаВремя" id="177">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата время</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата время</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>AlwaysHorizontal</Group>
+					<Representation>None</Representation>
+					<ChildItemsWidth>Equal</ChildItemsWidth>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ДатаВремяРасширеннаяПодсказка" id="178"/>
+					<ChildItems>
+						<LabelField name="НадписьДата" id="68">
+							<DataPath>НадписьДата</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<TitleLocation>None</TitleLocation>
+							<HorizontalAlign>Center</HorizontalAlign>
+							<VerticalAlign>Center</VerticalAlign>
+							<Width>18</Width>
+							<Height>2</Height>
+							<Format>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>ДФ=dd.MM.yyyy</v8:content>
+								</v8:item>
+							</Format>
+							<Font ref="style:NormalTextFont" height="18" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+							<ContextMenu name="НадписьДатаКонтекстноеМеню" id="69"/>
+							<ExtendedTooltip name="НадписьДатаРасширеннаяПодсказка" id="70"/>
+						</LabelField>
+						<LabelField name="НадписьВремя" id="73">
+							<DataPath>НадписьВремя</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<TitleLocation>None</TitleLocation>
+							<HorizontalAlign>Center</HorizontalAlign>
+							<VerticalAlign>Center</VerticalAlign>
+							<Width>15</Width>
+							<Height>2</Height>
+							<Format>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>ДЛФ=T</v8:content>
+								</v8:item>
+							</Format>
+							<Font ref="style:NormalTextFont" height="16" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+							<ContextMenu name="НадписьВремяКонтекстноеМеню" id="74"/>
+							<ExtendedTooltip name="НадписьВремяРасширеннаяПодсказка" id="75"/>
+						</LabelField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<Pages name="ПанельЭкраны" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Панель экраны</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Панель экраны</v8:content>
+				</v8:item>
+			</ToolTip>
+			<VerticalStretch>true</VerticalStretch>
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="ПанельЭкраныРасширеннаяПодсказка" id="2"/>
+			<ChildItems>
+				<Page name="ИдентификацияКарты" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Идентификация карты</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Идентификация карты</v8:content>
+						</v8:item>
+					</ToolTip>
+					<HorizontalStretch>true</HorizontalStretch>
+					<VerticalStretch>true</VerticalStretch>
+					<ExtendedTooltip name="ИдентификацияКартыРасширеннаяПодсказка" id="4"/>
+					<ChildItems>
+						<LabelDecoration name="Декорация1" id="280">
+							<Height>6</Height>
+							<AutoMaxHeight>false</AutoMaxHeight>
+							<MaxHeight>6</MaxHeight>
+							<HorizontalStretch>true</HorizontalStretch>
+							<VerticalStretch>false</VerticalStretch>
+							<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+							<GroupVerticalAlign>Center</GroupVerticalAlign>
+							<HorizontalAlign>Center</HorizontalAlign>
+							<VerticalAlign>Center</VerticalAlign>
+							<ContextMenu name="Декорация1КонтекстноеМеню" id="281"/>
+							<ExtendedTooltip name="Декорация1РасширеннаяПодсказка" id="282"/>
+						</LabelDecoration>
+						<LabelDecoration name="НадписьИдентификацияКарты" id="24">
+							<Height>40</Height>
+							<AutoMaxHeight>false</AutoMaxHeight>
+							<MaxHeight>40</MaxHeight>
+							<HorizontalStretch>true</HorizontalStretch>
+							<VerticalStretch>false</VerticalStretch>
+							<Font ref="style:NormalTextFont" height="60" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Приложите электронную карту</v8:content>
+								</v8:item>
+							</Title>
+							<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+							<GroupVerticalAlign>Center</GroupVerticalAlign>
+							<HorizontalAlign>Center</HorizontalAlign>
+							<VerticalAlign>Center</VerticalAlign>
+							<ContextMenu name="НадписьИдентификацияКартыКонтекстноеМеню" id="25"/>
+							<ExtendedTooltip name="НадписьИдентификацияКартыРасширеннаяПодсказка" id="26"/>
+						</LabelDecoration>
+					</ChildItems>
+				</Page>
+				<Page name="ОшибкаИдентификации" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Ошибка идентификации</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Ошибка идентификации</v8:content>
+						</v8:item>
+					</ToolTip>
+					<HorizontalStretch>true</HorizontalStretch>
+					<VerticalStretch>true</VerticalStretch>
+					<ExtendedTooltip name="ОшибкаИдентификацииРасширеннаяПодсказка" id="6"/>
+					<ChildItems>
+						<LabelDecoration name="Декорация25" id="283">
+							<Height>6</Height>
+							<AutoMaxHeight>false</AutoMaxHeight>
+							<MaxHeight>6</MaxHeight>
+							<HorizontalStretch>true</HorizontalStretch>
+							<VerticalStretch>false</VerticalStretch>
+							<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+							<GroupVerticalAlign>Center</GroupVerticalAlign>
+							<HorizontalAlign>Center</HorizontalAlign>
+							<VerticalAlign>Center</VerticalAlign>
+							<ContextMenu name="Декорация25КонтекстноеМеню" id="284"/>
+							<ExtendedTooltip name="Декорация25РасширеннаяПодсказка" id="285"/>
+						</LabelDecoration>
+						<LabelDecoration name="НадписьОшибкаИдентификации" id="30">
+							<Height>40</Height>
+							<AutoMaxHeight>false</AutoMaxHeight>
+							<MaxHeight>40</MaxHeight>
+							<HorizontalStretch>true</HorizontalStretch>
+							<VerticalStretch>false</VerticalStretch>
+							<Font ref="style:NormalTextFont" height="60" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Карта не идентифицирована. Обратитесь к мастеру</v8:content>
+								</v8:item>
+							</Title>
+							<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+							<GroupVerticalAlign>Center</GroupVerticalAlign>
+							<HorizontalAlign>Center</HorizontalAlign>
+							<VerticalAlign>Center</VerticalAlign>
+							<ContextMenu name="НадписьОшибкаИдентификацииКонтекстноеМеню" id="31"/>
+							<ExtendedTooltip name="НадписьОшибкаИдентификацииРасширеннаяПодсказка" id="32"/>
+						</LabelDecoration>
+					</ChildItems>
+				</Page>
+				<Page name="ФИОИсполнителя" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ФИОИсполнителя</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ФИОИсполнителя</v8:content>
+						</v8:item>
+					</ToolTip>
+					<HorizontalStretch>true</HorizontalStretch>
+					<VerticalStretch>true</VerticalStretch>
+					<HorizontalAlign>Center</HorizontalAlign>
+					<VerticalAlign>Center</VerticalAlign>
+					<ChildItemsWidth>Equal</ChildItemsWidth>
+					<ExtendedTooltip name="ФИОИсполнителяРасширеннаяПодсказка" id="8"/>
+					<ChildItems>
+						<UsualGroup name="ФИО" id="79">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>ФИО</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>ФИО</v8:content>
+								</v8:item>
+							</ToolTip>
+							<HorizontalStretch>true</HorizontalStretch>
+							<VerticalStretch>true</VerticalStretch>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ФИОРасширеннаяПодсказка" id="80"/>
+							<ChildItems>
+								<LabelDecoration name="Декорация10" id="208">
+									<Height>10</Height>
+									<AutoMaxHeight>false</AutoMaxHeight>
+									<MaxHeight>9</MaxHeight>
+									<HorizontalStretch>true</HorizontalStretch>
+									<VerticalStretch>false</VerticalStretch>
+									<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+									<GroupVerticalAlign>Center</GroupVerticalAlign>
+									<HorizontalAlign>Center</HorizontalAlign>
+									<VerticalAlign>Center</VerticalAlign>
+									<ContextMenu name="Декорация10КонтекстноеМеню" id="209"/>
+									<ExtendedTooltip name="Декорация10РасширеннаяПодсказка" id="210"/>
+								</LabelDecoration>
+								<LabelDecoration name="НадписьФИОИсполнителя" id="33">
+									<Height>7</Height>
+									<AutoMaxHeight>false</AutoMaxHeight>
+									<MaxHeight>7</MaxHeight>
+									<HorizontalStretch>true</HorizontalStretch>
+									<VerticalStretch>false</VerticalStretch>
+									<Font ref="style:NormalTextFont" height="60" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+									<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+									<GroupVerticalAlign>Center</GroupVerticalAlign>
+									<HorizontalAlign>Center</HorizontalAlign>
+									<VerticalAlign>Center</VerticalAlign>
+									<ContextMenu name="НадписьФИОИсполнителяКонтекстноеМеню" id="34"/>
+									<ExtendedTooltip name="НадписьФИОИсполнителяРасширеннаяПодсказка" id="35"/>
+								</LabelDecoration>
+								<LabelDecoration name="Декорация9" id="205">
+									<Height>3</Height>
+									<AutoMaxHeight>false</AutoMaxHeight>
+									<MaxHeight>3</MaxHeight>
+									<HorizontalStretch>true</HorizontalStretch>
+									<VerticalStretch>false</VerticalStretch>
+									<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+									<GroupVerticalAlign>Center</GroupVerticalAlign>
+									<HorizontalAlign>Center</HorizontalAlign>
+									<VerticalAlign>Center</VerticalAlign>
+									<ContextMenu name="Декорация9КонтекстноеМеню" id="206"/>
+									<ExtendedTooltip name="Декорация9РасширеннаяПодсказка" id="207"/>
+								</LabelDecoration>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ФИОВерное" id="81">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>ФИОВерное</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>ФИОВерное</v8:content>
+								</v8:item>
+							</ToolTip>
+							<HorizontalStretch>true</HorizontalStretch>
+							<VerticalStretch>true</VerticalStretch>
+							<Group>Vertical</Group>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ФИОВерноеРасширеннаяПодсказка" id="82"/>
+							<ChildItems>
+								<LabelDecoration name="НадписьФИОИсполнителяВерное" id="36">
+									<Height>7</Height>
+									<AutoMaxHeight>false</AutoMaxHeight>
+									<MaxHeight>7</MaxHeight>
+									<HorizontalStretch>true</HorizontalStretch>
+									<VerticalStretch>false</VerticalStretch>
+									<Font ref="style:NormalTextFont" height="60" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>ФИО верное?</v8:content>
+										</v8:item>
+									</Title>
+									<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+									<GroupVerticalAlign>Center</GroupVerticalAlign>
+									<HorizontalAlign>Center</HorizontalAlign>
+									<VerticalAlign>Center</VerticalAlign>
+									<ContextMenu name="НадписьФИОИсполнителяВерноеКонтекстноеМеню" id="37"/>
+									<ExtendedTooltip name="НадписьФИОИсполнителяВерноеРасширеннаяПодсказка" id="38"/>
+								</LabelDecoration>
+								<LabelDecoration name="Декорация7" id="199">
+									<Height>3</Height>
+									<AutoMaxHeight>false</AutoMaxHeight>
+									<MaxHeight>3</MaxHeight>
+									<HorizontalStretch>true</HorizontalStretch>
+									<VerticalStretch>false</VerticalStretch>
+									<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+									<GroupVerticalAlign>Center</GroupVerticalAlign>
+									<HorizontalAlign>Center</HorizontalAlign>
+									<VerticalAlign>Center</VerticalAlign>
+									<ContextMenu name="Декорация7КонтекстноеМеню" id="200"/>
+									<ExtendedTooltip name="Декорация7РасширеннаяПодсказка" id="201"/>
+								</LabelDecoration>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="КнопкиДаНетФИОИсполнителя" id="43">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Кнопки да нет ФИОИсполнителя</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Кнопки да нет ФИОИсполнителя</v8:content>
+								</v8:item>
+							</ToolTip>
+							<HorizontalStretch>true</HorizontalStretch>
+							<VerticalStretch>true</VerticalStretch>
+							<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+							<GroupVerticalAlign>Center</GroupVerticalAlign>
+							<Group>Vertical</Group>
+							<HorizontalAlign>Center</HorizontalAlign>
+							<VerticalAlign>Center</VerticalAlign>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="КнопкиДаНетФИОИсполнителяРасширеннаяПодсказка" id="44"/>
+							<ChildItems>
+								<UsualGroup name="Группа1" id="191">
+									<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+									<Group>Horizontal</Group>
+									<HorizontalAlign>Center</HorizontalAlign>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="192"/>
+									<ChildItems>
+										<LabelDecoration name="Декорация2" id="182">
+											<Width>15</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>15</MaxWidth>
+											<HorizontalStretch>false</HorizontalStretch>
+											<VerticalStretch>false</VerticalStretch>
+											<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+											<GroupVerticalAlign>Center</GroupVerticalAlign>
+											<HorizontalAlign>Center</HorizontalAlign>
+											<VerticalAlign>Center</VerticalAlign>
+											<ContextMenu name="Декорация2КонтекстноеМеню" id="183"/>
+											<ExtendedTooltip name="Декорация2РасширеннаяПодсказка" id="184"/>
+										</LabelDecoration>
+										<Button name="КнопкаДаФИОИсполнителя" id="39">
+											<Type>UsualButton</Type>
+											<Width>40</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>40</MaxWidth>
+											<Height>10</Height>
+											<AutoMaxHeight>false</AutoMaxHeight>
+											<MaxHeight>10</MaxHeight>
+											<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+											<GroupVerticalAlign>Center</GroupVerticalAlign>
+											<CommandName>Form.Command.КнопкаДаФИОИсполнителя</CommandName>
+											<BackColor>web:Goldenrod</BackColor>
+											<Font ref="style:NormalTextFont" height="60" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+											<ExtendedTooltip name="КнопкаДаФИОИсполнителяРасширеннаяПодсказка" id="40"/>
+										</Button>
+										<LabelDecoration name="Декорация3" id="185">
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<AutoMaxHeight>false</AutoMaxHeight>
+											<HorizontalStretch>true</HorizontalStretch>
+											<VerticalStretch>false</VerticalStretch>
+											<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+											<GroupVerticalAlign>Center</GroupVerticalAlign>
+											<HorizontalAlign>Center</HorizontalAlign>
+											<VerticalAlign>Center</VerticalAlign>
+											<ContextMenu name="Декорация3КонтекстноеМеню" id="186"/>
+											<ExtendedTooltip name="Декорация3РасширеннаяПодсказка" id="187"/>
+										</LabelDecoration>
+										<Button name="КнопкаНетФИОИсполнителя" id="41">
+											<Type>UsualButton</Type>
+											<Width>40</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>40</MaxWidth>
+											<Height>10</Height>
+											<AutoMaxHeight>false</AutoMaxHeight>
+											<MaxHeight>10</MaxHeight>
+											<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+											<GroupVerticalAlign>Center</GroupVerticalAlign>
+											<CommandName>Form.Command.КнопкаНетФИОИсполнителя</CommandName>
+											<BackColor>web:Goldenrod</BackColor>
+											<Font ref="style:NormalTextFont" height="60" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+											<ExtendedTooltip name="КнопкаНетФИОИсполнителяРасширеннаяПодсказка" id="42"/>
+										</Button>
+										<LabelDecoration name="Декорация4" id="188">
+											<Width>15</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>15</MaxWidth>
+											<HorizontalStretch>false</HorizontalStretch>
+											<VerticalStretch>false</VerticalStretch>
+											<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+											<GroupVerticalAlign>Center</GroupVerticalAlign>
+											<HorizontalAlign>Center</HorizontalAlign>
+											<VerticalAlign>Center</VerticalAlign>
+											<ContextMenu name="Декорация4КонтекстноеМеню" id="189"/>
+											<ExtendedTooltip name="Декорация4РасширеннаяПодсказка" id="190"/>
+										</LabelDecoration>
+									</ChildItems>
+								</UsualGroup>
+								<LabelDecoration name="Декорация5" id="193">
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<AutoMaxHeight>false</AutoMaxHeight>
+									<HorizontalStretch>true</HorizontalStretch>
+									<VerticalStretch>false</VerticalStretch>
+									<ContextMenu name="Декорация5КонтекстноеМеню" id="194"/>
+									<ExtendedTooltip name="Декорация5РасширеннаяПодсказка" id="195"/>
+								</LabelDecoration>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+				<Page name="ВыдачаНарядов" id="9">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выдача нарядов</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выдача нарядов</v8:content>
+						</v8:item>
+					</ToolTip>
+					<HorizontalStretch>true</HorizontalStretch>
+					<VerticalStretch>true</VerticalStretch>
+					<HorizontalAlign>Center</HorizontalAlign>
+					<VerticalAlign>Center</VerticalAlign>
+					<ChildItemsWidth>Equal</ChildItemsWidth>
+					<ExtendedTooltip name="ВыдачаНарядовРасширеннаяПодсказка" id="10"/>
+					<ChildItems>
+						<LabelDecoration name="Декорация17" id="233">
+							<Height>9</Height>
+							<AutoMaxHeight>false</AutoMaxHeight>
+							<MaxHeight>9</MaxHeight>
+							<HorizontalStretch>true</HorizontalStretch>
+							<VerticalStretch>false</VerticalStretch>
+							<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+							<GroupVerticalAlign>Center</GroupVerticalAlign>
+							<HorizontalAlign>Center</HorizontalAlign>
+							<VerticalAlign>Center</VerticalAlign>
+							<ContextMenu name="Декорация17КонтекстноеМеню" id="234"/>
+							<ExtendedTooltip name="Декорация17РасширеннаяПодсказка" id="235"/>
+						</LabelDecoration>
+						<LabelDecoration name="НадписьФИОИсполнителяВыдачаНарядов" id="45">
+							<Height>7</Height>
+							<AutoMaxHeight>false</AutoMaxHeight>
+							<MaxHeight>7</MaxHeight>
+							<HorizontalStretch>true</HorizontalStretch>
+							<VerticalStretch>false</VerticalStretch>
+							<Font ref="style:NormalTextFont" height="60" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+							<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+							<GroupVerticalAlign>Center</GroupVerticalAlign>
+							<HorizontalAlign>Center</HorizontalAlign>
+							<VerticalAlign>Center</VerticalAlign>
+							<ContextMenu name="НадписьФИОИсполнителяВыдачаНарядовКонтекстноеМеню" id="46"/>
+							<ExtendedTooltip name="НадписьФИОИсполнителяВыдачаНарядовРасширеннаяПодсказка" id="47"/>
+						</LabelDecoration>
+						<LabelDecoration name="Декорация16" id="230">
+							<Height>17</Height>
+							<AutoMaxHeight>false</AutoMaxHeight>
+							<MaxHeight>17</MaxHeight>
+							<HorizontalStretch>true</HorizontalStretch>
+							<VerticalStretch>false</VerticalStretch>
+							<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+							<GroupVerticalAlign>Center</GroupVerticalAlign>
+							<HorizontalAlign>Center</HorizontalAlign>
+							<VerticalAlign>Center</VerticalAlign>
+							<ContextMenu name="Декорация16КонтекстноеМеню" id="231"/>
+							<ExtendedTooltip name="Декорация16РасширеннаяПодсказка" id="232"/>
+						</LabelDecoration>
+						<UsualGroup name="Группа4" id="263">
+							<Group>Horizontal</Group>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа4РасширеннаяПодсказка" id="264"/>
+							<ChildItems>
+								<LabelDecoration name="Декорация23" id="265">
+									<Width>15</Width>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<MaxWidth>15</MaxWidth>
+									<HorizontalStretch>false</HorizontalStretch>
+									<VerticalStretch>false</VerticalStretch>
+									<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+									<GroupVerticalAlign>Center</GroupVerticalAlign>
+									<HorizontalAlign>Center</HorizontalAlign>
+									<VerticalAlign>Center</VerticalAlign>
+									<ContextMenu name="Декорация23КонтекстноеМеню" id="266"/>
+									<ExtendedTooltip name="Декорация23РасширеннаяПодсказка" id="267"/>
+								</LabelDecoration>
+								<Button name="КнопкаРаспечататьНаряд" id="48">
+									<Type>UsualButton</Type>
+									<Width>110</Width>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<MaxWidth>110</MaxWidth>
+									<Height>12</Height>
+									<AutoMaxHeight>false</AutoMaxHeight>
+									<MaxHeight>12</MaxHeight>
+									<HorizontalStretch>true</HorizontalStretch>
+									<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+									<GroupVerticalAlign>Center</GroupVerticalAlign>
+									<CommandName>Form.Command.КнопкаРаспечататьНаряд</CommandName>
+									<BackColor>web:Goldenrod</BackColor>
+									<Font ref="style:NormalTextFont" height="60" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+									<ExtendedTooltip name="КнопкаРаспечататьНарядРасширеннаяПодсказка" id="49"/>
+								</Button>
+								<LabelDecoration name="Декорация24" id="268">
+									<Width>15</Width>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<MaxWidth>15</MaxWidth>
+									<HorizontalStretch>false</HorizontalStretch>
+									<VerticalStretch>false</VerticalStretch>
+									<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+									<GroupVerticalAlign>Center</GroupVerticalAlign>
+									<HorizontalAlign>Center</HorizontalAlign>
+									<VerticalAlign>Center</VerticalAlign>
+									<ContextMenu name="Декорация24КонтекстноеМеню" id="269"/>
+									<ExtendedTooltip name="Декорация24РасширеннаяПодсказка" id="270"/>
+								</LabelDecoration>
+							</ChildItems>
+						</UsualGroup>
+						<LabelDecoration name="Декорация18" id="271">
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<AutoMaxHeight>false</AutoMaxHeight>
+							<HorizontalStretch>true</HorizontalStretch>
+							<VerticalStretch>false</VerticalStretch>
+							<ContextMenu name="Декорация18КонтекстноеМеню" id="272"/>
+							<ExtendedTooltip name="Декорация18РасширеннаяПодсказка" id="273"/>
+						</LabelDecoration>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаВыполнениеНарядов" id="11">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа выполнение нарядов</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа выполнение нарядов</v8:content>
+						</v8:item>
+					</ToolTip>
+					<HorizontalStretch>true</HorizontalStretch>
+					<VerticalStretch>true</VerticalStretch>
+					<HorizontalAlign>Center</HorizontalAlign>
+					<VerticalAlign>Center</VerticalAlign>
+					<ExtendedTooltip name="ГруппаВыполнениеНарядовРасширеннаяПодсказка" id="12"/>
+					<ChildItems>
+						<LabelDecoration name="Декорация26" id="286">
+							<Height>1</Height>
+							<AutoMaxHeight>false</AutoMaxHeight>
+							<MaxHeight>3</MaxHeight>
+							<HorizontalStretch>true</HorizontalStretch>
+							<VerticalStretch>false</VerticalStretch>
+							<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+							<GroupVerticalAlign>Center</GroupVerticalAlign>
+							<HorizontalAlign>Center</HorizontalAlign>
+							<VerticalAlign>Center</VerticalAlign>
+							<ContextMenu name="Декорация26КонтекстноеМеню" id="287"/>
+							<ExtendedTooltip name="Декорация26РасширеннаяПодсказка" id="288"/>
+						</LabelDecoration>
+						<LabelDecoration name="НадписьФИОИсполнителяВыполнениеНарядов" id="50">
+							<Height>7</Height>
+							<AutoMaxHeight>false</AutoMaxHeight>
+							<MaxHeight>10</MaxHeight>
+							<HorizontalStretch>true</HorizontalStretch>
+							<VerticalStretch>false</VerticalStretch>
+							<Font ref="style:NormalTextFont" height="60" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+							<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+							<GroupVerticalAlign>Center</GroupVerticalAlign>
+							<HorizontalAlign>Center</HorizontalAlign>
+							<VerticalAlign>Center</VerticalAlign>
+							<ContextMenu name="НадписьФИОИсполнителяВыполнениеНарядовКонтекстноеМеню" id="51"/>
+							<ExtendedTooltip name="НадписьФИОИсполнителяВыполнениеНарядовРасширеннаяПодсказка" id="52"/>
+						</LabelDecoration>
+						<LabelDecoration name="Декорация29" id="295">
+							<Height>1</Height>
+							<AutoMaxHeight>false</AutoMaxHeight>
+							<MaxHeight>2</MaxHeight>
+							<HorizontalStretch>true</HorizontalStretch>
+							<VerticalStretch>false</VerticalStretch>
+							<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+							<GroupVerticalAlign>Center</GroupVerticalAlign>
+							<HorizontalAlign>Center</HorizontalAlign>
+							<VerticalAlign>Center</VerticalAlign>
+							<ContextMenu name="Декорация29КонтекстноеМеню" id="296"/>
+							<ExtendedTooltip name="Декорация29РасширеннаяПодсказка" id="297"/>
+						</LabelDecoration>
+						<UsualGroup name="ГруппаВыполнениеКнопки" id="162">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа выполнение кнопки</v8:content>
+								</v8:item>
+							</Title>
+							<TitleFont ref="style:NormalTextFont" height="12" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа выполнение кнопки</v8:content>
+								</v8:item>
+							</ToolTip>
+							<HorizontalStretch>true</HorizontalStretch>
+							<VerticalStretch>false</VerticalStretch>
+							<Group>Horizontal</Group>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаВыполнениеКнопкиРасширеннаяПодсказка" id="163"/>
+							<ChildItems>
+								<Table name="ВыполнениеНарядов" id="83">
+									<Height>25</Height>
+									<AutoMaxHeight>false</AutoMaxHeight>
+									<MaxHeight>25</MaxHeight>
+									<Header>false</Header>
+									<HorizontalScrollBar>DontUse</HorizontalScrollBar>
+									<VerticalScrollBar>DontUse</VerticalScrollBar>
+									<VerticalStretch>false</VerticalStretch>
+									<EnableStartDrag>true</EnableStartDrag>
+									<EnableDrag>true</EnableDrag>
+									<FileDragMode>AsFile</FileDragMode>
+									<DataPath>Объект.ВыполнениеНарядов</DataPath>
+									<BackColor>style:FormBackColor</BackColor>
+									<Font ref="style:NormalTextFont" height="12" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+									<TitleFont ref="style:NormalTextFont" height="12" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+									<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+									<GroupVerticalAlign>Center</GroupVerticalAlign>
+									<RowFilter xsi:nil="true"/>
+									<ContextMenu name="ВыполнениеНарядовКонтекстноеМеню" id="84"/>
+									<AutoCommandBar name="ВыполнениеНарядовКоманднаяПанель" id="85">
+										<Autofill>false</Autofill>
+									</AutoCommandBar>
+									<ExtendedTooltip name="ВыполнениеНарядовРасширеннаяПодсказка" id="86"/>
+									<SearchStringAddition name="ВыполнениеНарядовСтрокаПоиска" id="87">
+										<AdditionSource>
+											<Item>ВыполнениеНарядов</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ВыполнениеНарядовСтрокаПоискаКонтекстноеМеню" id="88"/>
+										<ExtendedTooltip name="ВыполнениеНарядовСтрокаПоискаРасширеннаяПодсказка" id="89"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="ВыполнениеНарядовСостояниеПросмотра" id="90">
+										<AdditionSource>
+											<Item>ВыполнениеНарядов</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ВыполнениеНарядовСостояниеПросмотраКонтекстноеМеню" id="91"/>
+										<ExtendedTooltip name="ВыполнениеНарядовСостояниеПросмотраРасширеннаяПодсказка" id="92"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="ВыполнениеНарядовУправлениеПоиском" id="93">
+										<AdditionSource>
+											<Item>ВыполнениеНарядов</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="ВыполнениеНарядовУправлениеПоискомКонтекстноеМеню" id="94"/>
+										<ExtendedTooltip name="ВыполнениеНарядовУправлениеПоискомРасширеннаяПодсказка" id="95"/>
+									</SearchControlAddition>
+									<Events>
+										<Event name="OnActivateCell">ВыполнениеНарядовПриАктивизацииЯчейки</Event>
+									</Events>
+									<ChildItems>
+										<LabelField name="ВыполнениеНарядовНомерСтроки" id="96">
+											<DataPath>Объект.ВыполнениеНарядов.LineNumber</DataPath>
+											<Visible>false</Visible>
+											<EditMode>EnterOnInput</EditMode>
+											<Font ref="style:NormalTextFont" height="12" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+											<ContextMenu name="ВыполнениеНарядовНомерСтрокиКонтекстноеМеню" id="97"/>
+											<ExtendedTooltip name="ВыполнениеНарядовНомерСтрокиРасширеннаяПодсказка" id="98"/>
+										</LabelField>
+										<ColumnGroup name="ВыполнениеНарядовГруппаОбъектВремяВыполнения" id="129">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Выполнение нарядов группа объект время выполнения</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Выполнение нарядов группа объект время выполнения</v8:content>
+												</v8:item>
+											</ToolTip>
+											<ExtendedTooltip name="ВыполнениеНарядовГруппаОбъектВремяВыполненияРасширеннаяПодсказка" id="130"/>
+											<ChildItems>
+												<InputField name="ВыполнениеНарядовОбъектРемонта" id="99">
+													<DataPath>Объект.ВыполнениеНарядов.ОбъектРемонта</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<EditMode>EnterOnInput</EditMode>
+													<Width>43</Width>
+													<HorizontalStretch>true</HorizontalStretch>
+													<VerticalStretch>false</VerticalStretch>
+													<MultiLine>true</MultiLine>
+													<BackColor>web:Gainsboro</BackColor>
+													<Font ref="style:NormalTextFont" height="12" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+													<ContextMenu name="ВыполнениеНарядовОбъектРемонтаКонтекстноеМеню" id="100"/>
+													<ExtendedTooltip name="ВыполнениеНарядовОбъектРемонтаРасширеннаяПодсказка" id="101"/>
+												</InputField>
+												<InputField name="ВыполнениеНарядовВремяВыполненияПланФакт" id="126">
+													<DataPath>Объект.ВыполнениеНарядов.ВремяВыполненияПланФакт</DataPath>
+													<Enabled>false</Enabled>
+													<EditMode>EnterOnInput</EditMode>
+													<Width>43</Width>
+													<HorizontalStretch>true</HorizontalStretch>
+													<VerticalStretch>false</VerticalStretch>
+													<BackColor>web:Gainsboro</BackColor>
+													<Font ref="style:NormalTextFont" height="11" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+													<ContextMenu name="ВыполнениеНарядовВремяВыполненияПланФактКонтекстноеМеню" id="127"/>
+													<ExtendedTooltip name="ВыполнениеНарядовВремяВыполненияПланФактРасширеннаяПодсказка" id="128"/>
+												</InputField>
+											</ChildItems>
+										</ColumnGroup>
+										<InputField name="ВыполнениеНарядовРемонтнаяРаботаСтрока" id="123">
+											<DataPath>Объект.ВыполнениеНарядов.РемонтнаяРаботаСтрока</DataPath>
+											<Enabled>false</Enabled>
+											<EditMode>EnterOnInput</EditMode>
+											<Width>46</Width>
+											<Height>6</Height>
+											<HorizontalStretch>true</HorizontalStretch>
+											<VerticalStretch>false</VerticalStretch>
+											<MultiLine>true</MultiLine>
+											<BackColor>web:Gainsboro</BackColor>
+											<Font ref="style:NormalTextFont" height="11" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+											<ContextMenu name="ВыполнениеНарядовРемонтнаяРаботаСтрокаКонтекстноеМеню" id="124"/>
+											<ExtendedTooltip name="ВыполнениеНарядовРемонтнаяРаботаСтрокаРасширеннаяПодсказка" id="125"/>
+										</InputField>
+										<InputField name="ВыполнениеНарядовКолонкаОтметкаОВыполнении" id="131">
+											<DataPath>Объект.ВыполнениеНарядов.КолонкаОтметкаОВыполнении</DataPath>
+											<HorizontalAlign>Center</HorizontalAlign>
+											<EditMode>EnterOnInput</EditMode>
+											<HeaderHorizontalAlign>Center</HeaderHorizontalAlign>
+											<FooterHorizontalAlign>Center</FooterHorizontalAlign>
+											<Width>24</Width>
+											<HorizontalStretch>true</HorizontalStretch>
+											<VerticalStretch>false</VerticalStretch>
+											<ChoiceButton>false</ChoiceButton>
+											<Font ref="style:NormalTextFont" height="12" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+											<ContextMenu name="ВыполнениеНарядовКолонкаОтметкаОВыполненииКонтекстноеМеню" id="132"/>
+											<ExtendedTooltip name="ВыполнениеНарядовКолонкаОтметкаОВыполненииРасширеннаяПодсказка" id="133"/>
+										</InputField>
+										<InputField name="ВыполнениеНарядовКолонкаПриостановитьВыполнение" id="134">
+											<DataPath>Объект.ВыполнениеНарядов.КолонкаПриостановитьВыполнение</DataPath>
+											<HorizontalAlign>Center</HorizontalAlign>
+											<EditMode>EnterOnInput</EditMode>
+											<HeaderHorizontalAlign>Center</HeaderHorizontalAlign>
+											<FooterHorizontalAlign>Center</FooterHorizontalAlign>
+											<Width>24</Width>
+											<HorizontalStretch>true</HorizontalStretch>
+											<VerticalStretch>false</VerticalStretch>
+											<ChoiceButton>false</ChoiceButton>
+											<Font ref="style:NormalTextFont" height="12" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+											<ContextMenu name="ВыполнениеНарядовКолонкаПриостановитьВыполнениеКонтекстноеМеню" id="135"/>
+											<ExtendedTooltip name="ВыполнениеНарядовКолонкаПриостановитьВыполнениеРасширеннаяПодсказка" id="136"/>
+										</InputField>
+										<ColumnGroup name="ВыполнениеНарядовГруппаПричинаПриостановки" id="278">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Выполнение нарядов группа причина приостановки</v8:content>
+												</v8:item>
+											</Title>
+											<TitleFont ref="style:NormalTextFont" height="12" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Выполнение нарядов группа причина приостановки</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Width>40</Width>
+											<HorizontalStretch>true</HorizontalStretch>
+											<VerticalStretch>false</VerticalStretch>
+											<ShowTitle>false</ShowTitle>
+											<ShowInHeader>true</ShowInHeader>
+											<ExtendedTooltip name="ВыполнениеНарядовГруппаПричинаПриостановкиРасширеннаяПодсказка" id="279"/>
+											<ChildItems>
+												<InputField name="ВыполнениеНарядовЗаголовокПричинаПриостановки" id="137">
+													<DataPath>Объект.ВыполнениеНарядов.ЗаголовокПричинаПриостановки</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Причина приостановки</v8:content>
+														</v8:item>
+													</Title>
+													<TitleFont ref="style:NormalTextFont" height="12" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+													<TitleLocation>Top</TitleLocation>
+													<HorizontalAlign>Center</HorizontalAlign>
+													<HeaderHorizontalAlign>Center</HeaderHorizontalAlign>
+													<FooterFont ref="style:NormalTextFont" height="12" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+													<FooterHorizontalAlign>Center</FooterHorizontalAlign>
+													<Width>40</Width>
+													<MaxWidth>40</MaxWidth>
+													<HorizontalStretch>true</HorizontalStretch>
+													<VerticalStretch>false</VerticalStretch>
+													<MultiLine>true</MultiLine>
+													<ChooseType>false</ChooseType>
+													<TextEdit>false</TextEdit>
+													<BackColor>web:Goldenrod</BackColor>
+													<Font ref="style:NormalTextFont" height="12" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+													<ContextMenu name="ВыполнениеНарядовЗаголовокПричинаПриостановкиКонтекстноеМеню" id="138"/>
+													<ExtendedTooltip name="ВыполнениеНарядовЗаголовокПричинаПриостановкиРасширеннаяПодсказка" id="139"/>
+												</InputField>
+												<InputField name="ВыполнениеНарядовПричинаПриостановки" id="117">
+													<DataPath>Объект.ВыполнениеНарядов.ПричинаПриостановки</DataPath>
+													<TitleFont ref="style:NormalTextFont" height="12" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+													<HorizontalAlign>Center</HorizontalAlign>
+													<EditMode>Directly</EditMode>
+													<HeaderHorizontalAlign>Center</HeaderHorizontalAlign>
+													<FooterFont ref="style:NormalTextFont" height="12" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+													<FooterHorizontalAlign>Center</FooterHorizontalAlign>
+													<Width>40</Width>
+													<MaxWidth>40</MaxWidth>
+													<HorizontalStretch>true</HorizontalStretch>
+													<VerticalStretch>false</VerticalStretch>
+													<MultiLine>true</MultiLine>
+													<BackColor>web:Goldenrod</BackColor>
+													<Font ref="style:NormalTextFont" height="11" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+													<ContextMenu name="ВыполнениеНарядовПричинаПриостановкиКонтекстноеМеню" id="118"/>
+													<ExtendedTooltip name="ВыполнениеНарядовПричинаПриостановкиРасширеннаяПодсказка" id="119"/>
+												</InputField>
+											</ChildItems>
+										</ColumnGroup>
+										<InputField name="ВыполнениеНарядовРемонтнаяРабота" id="102">
+											<DataPath>Объект.ВыполнениеНарядов.РемонтнаяРабота</DataPath>
+											<Visible>false</Visible>
+											<TitleFont ref="style:NormalTextFont" height="12" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+											<EditMode>EnterOnInput</EditMode>
+											<FooterFont ref="style:NormalTextFont" height="12" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+											<Font ref="style:NormalTextFont" height="12" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+											<ContextMenu name="ВыполнениеНарядовРемонтнаяРаботаКонтекстноеМеню" id="103"/>
+											<ExtendedTooltip name="ВыполнениеНарядовРемонтнаяРаботаРасширеннаяПодсказка" id="104"/>
+										</InputField>
+										<InputField name="ВыполнениеНарядовВремяВыполненияПлан" id="105">
+											<DataPath>Объект.ВыполнениеНарядов.ВремяВыполненияПлан</DataPath>
+											<Visible>false</Visible>
+											<EditMode>EnterOnInput</EditMode>
+											<Font ref="style:NormalTextFont" height="12" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+											<ContextMenu name="ВыполнениеНарядовВремяВыполненияПланКонтекстноеМеню" id="106"/>
+											<ExtendedTooltip name="ВыполнениеНарядовВремяВыполненияПланРасширеннаяПодсказка" id="107"/>
+										</InputField>
+										<InputField name="ВыполнениеНарядовВремяВыполненияФакт" id="108">
+											<DataPath>Объект.ВыполнениеНарядов.ВремяВыполненияФакт</DataPath>
+											<Visible>false</Visible>
+											<EditMode>EnterOnInput</EditMode>
+											<Font ref="style:NormalTextFont" height="12" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+											<ContextMenu name="ВыполнениеНарядовВремяВыполненияФактКонтекстноеМеню" id="109"/>
+											<ExtendedTooltip name="ВыполнениеНарядовВремяВыполненияФактРасширеннаяПодсказка" id="110"/>
+										</InputField>
+										<CheckBoxField name="ВыполнениеНарядовСтрокаДоступна" id="164">
+											<DataPath>Объект.ВыполнениеНарядов.СтрокаДоступна</DataPath>
+											<Visible>false</Visible>
+											<Enabled>false</Enabled>
+											<EditMode>EnterOnInput</EditMode>
+											<FooterFont ref="style:NormalTextFont" height="12" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ВыполнениеНарядовСтрокаДоступнаКонтекстноеМеню" id="165"/>
+											<ExtendedTooltip name="ВыполнениеНарядовСтрокаДоступнаРасширеннаяПодсказка" id="166"/>
+										</CheckBoxField>
+										<CheckBoxField name="ВыполнениеНарядовОтметкаОВыполнении" id="111">
+											<DataPath>Объект.ВыполнениеНарядов.ОтметкаОВыполнении</DataPath>
+											<Visible>false</Visible>
+											<Enabled>false</Enabled>
+											<EditMode>EnterOnInput</EditMode>
+											<FooterFont ref="style:NormalTextFont" height="12" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ВыполнениеНарядовОтметкаОВыполненииКонтекстноеМеню" id="112"/>
+											<ExtendedTooltip name="ВыполнениеНарядовОтметкаОВыполненииРасширеннаяПодсказка" id="113"/>
+										</CheckBoxField>
+										<CheckBoxField name="ВыполнениеНарядовПриостановитьВыполнение" id="114">
+											<DataPath>Объект.ВыполнениеНарядов.ПриостановитьВыполнение</DataPath>
+											<Visible>false</Visible>
+											<Enabled>false</Enabled>
+											<EditMode>EnterOnInput</EditMode>
+											<FooterFont ref="style:NormalTextFont" height="0" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ВыполнениеНарядовПриостановитьВыполнениеКонтекстноеМеню" id="115"/>
+											<ExtendedTooltip name="ВыполнениеНарядовПриостановитьВыполнениеРасширеннаяПодсказка" id="116"/>
+										</CheckBoxField>
+										<CheckBoxField name="ВыполнениеНарядовНарядВыполнен" id="167">
+											<DataPath>Объект.ВыполнениеНарядов.НарядВыполнен</DataPath>
+											<Visible>false</Visible>
+											<EditMode>EnterOnInput</EditMode>
+											<FooterFont ref="style:NormalTextFont" height="12" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ВыполнениеНарядовНарядВыполненКонтекстноеМеню" id="168"/>
+											<ExtendedTooltip name="ВыполнениеНарядовНарядВыполненРасширеннаяПодсказка" id="169"/>
+										</CheckBoxField>
+										<CheckBoxField name="ВыполнениеНарядовНарядПриостановлен" id="170">
+											<DataPath>Объект.ВыполнениеНарядов.НарядПриостановлен</DataPath>
+											<Visible>false</Visible>
+											<EditMode>EnterOnInput</EditMode>
+											<FooterFont ref="style:NormalTextFont" height="12" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ВыполнениеНарядовНарядПриостановленКонтекстноеМеню" id="171"/>
+											<ExtendedTooltip name="ВыполнениеНарядовНарядПриостановленРасширеннаяПодсказка" id="172"/>
+										</CheckBoxField>
+										<InputField name="ВыполнениеНарядовДокументНаряд" id="120">
+											<DataPath>Объект.ВыполнениеНарядов.ДокументНаряд</DataPath>
+											<Visible>false</Visible>
+											<Enabled>false</Enabled>
+											<EditMode>EnterOnInput</EditMode>
+											<Font ref="style:NormalTextFont" height="12" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+											<ContextMenu name="ВыполнениеНарядовДокументНарядКонтекстноеМеню" id="121"/>
+											<ExtendedTooltip name="ВыполнениеНарядовДокументНарядРасширеннаяПодсказка" id="122"/>
+										</InputField>
+									</ChildItems>
+								</Table>
+								<UsualGroup name="ГруппаКнопки" id="156">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа кнопки</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа кнопки</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Width>12</Width>
+									<HorizontalStretch>false</HorizontalStretch>
+									<VerticalStretch>true</VerticalStretch>
+									<Group>Vertical</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаКнопкиРасширеннаяПодсказка" id="157"/>
+									<ChildItems>
+										<LabelDecoration name="Декорация21" id="254">
+											<Visible>false</Visible>
+											<HorizontalStretch>true</HorizontalStretch>
+											<VerticalStretch>false</VerticalStretch>
+											<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+											<GroupVerticalAlign>Center</GroupVerticalAlign>
+											<HorizontalAlign>Center</HorizontalAlign>
+											<VerticalAlign>Center</VerticalAlign>
+											<ContextMenu name="Декорация21КонтекстноеМеню" id="255"/>
+											<ExtendedTooltip name="Декорация21РасширеннаяПодсказка" id="256"/>
+										</LabelDecoration>
+										<Button name="КомандаВверхНажатие" id="274">
+											<Type>UsualButton</Type>
+											<Representation>Picture</Representation>
+											<Height>5</Height>
+											<HorizontalStretch>true</HorizontalStretch>
+											<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+											<GroupVerticalAlign>Center</GroupVerticalAlign>
+											<CommandName>Form.Command.КомандаВверхНажатие</CommandName>
+											<BackColor>web:Goldenrod</BackColor>
+											<Picture>
+												<xr:Ref>StdPicture.MoveUp</xr:Ref>
+												<xr:LoadTransparent>true</xr:LoadTransparent>
+											</Picture>
+											<ExtendedTooltip name="КомандаВверхНажатиеРасширеннаяПодсказка" id="275"/>
+										</Button>
+										<LabelDecoration name="Декорация20" id="245">
+											<HorizontalStretch>true</HorizontalStretch>
+											<VerticalStretch>false</VerticalStretch>
+											<Font ref="style:NormalTextFont" height="12" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+											<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+											<GroupVerticalAlign>Center</GroupVerticalAlign>
+											<HorizontalAlign>Center</HorizontalAlign>
+											<VerticalAlign>Center</VerticalAlign>
+											<ContextMenu name="Декорация20КонтекстноеМеню" id="246"/>
+											<ExtendedTooltip name="Декорация20РасширеннаяПодсказка" id="247"/>
+										</LabelDecoration>
+										<Button name="КомандаВнизНажатие" id="276">
+											<Type>UsualButton</Type>
+											<Representation>Picture</Representation>
+											<Height>5</Height>
+											<HorizontalStretch>true</HorizontalStretch>
+											<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+											<GroupVerticalAlign>Center</GroupVerticalAlign>
+											<CommandName>Form.Command.КомандаВнизНажатие</CommandName>
+											<BackColor>web:Goldenrod</BackColor>
+											<Picture>
+												<xr:Ref>StdPicture.MoveDown</xr:Ref>
+												<xr:LoadTransparent>true</xr:LoadTransparent>
+											</Picture>
+											<ExtendedTooltip name="КомандаВнизНажатиеРасширеннаяПодсказка" id="277"/>
+										</Button>
+										<LabelDecoration name="Декорация22" id="257">
+											<HorizontalStretch>true</HorizontalStretch>
+											<VerticalStretch>false</VerticalStretch>
+											<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+											<GroupVerticalAlign>Center</GroupVerticalAlign>
+											<HorizontalAlign>Center</HorizontalAlign>
+											<VerticalAlign>Center</VerticalAlign>
+											<ContextMenu name="Декорация22КонтекстноеМеню" id="258"/>
+											<ExtendedTooltip name="Декорация22РасширеннаяПодсказка" id="259"/>
+										</LabelDecoration>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ВыполнениеНарядовГруппаИтоги" id="148">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Выполнение нарядов группа итоги</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Выполнение нарядов группа итоги</v8:content>
+								</v8:item>
+							</ToolTip>
+							<HorizontalStretch>true</HorizontalStretch>
+							<VerticalStretch>false</VerticalStretch>
+							<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+							<GroupVerticalAlign>Center</GroupVerticalAlign>
+							<Group>Horizontal</Group>
+							<HorizontalAlign>Center</HorizontalAlign>
+							<VerticalAlign>Center</VerticalAlign>
+							<Representation>None</Representation>
+							<ChildItemsWidth>LeftWidest</ChildItemsWidth>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ВыполнениеНарядовГруппаИтогиРасширеннаяПодсказка" id="149"/>
+							<ChildItems>
+								<UsualGroup name="ГруппаИтоги" id="152">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа итоги</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа итоги</v8:content>
+										</v8:item>
+									</ToolTip>
+									<HorizontalStretch>true</HorizontalStretch>
+									<VerticalStretch>false</VerticalStretch>
+									<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+									<GroupVerticalAlign>Center</GroupVerticalAlign>
+									<Group>Vertical</Group>
+									<HorizontalAlign>Center</HorizontalAlign>
+									<VerticalAlign>Center</VerticalAlign>
+									<Representation>None</Representation>
+									<ChildItemsWidth>LeftWidest</ChildItemsWidth>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаИтогиРасширеннаяПодсказка" id="153"/>
+									<ChildItems>
+										<LabelDecoration name="НадписьИтогоВремяРаботыПоПлану" id="142">
+											<Height>2</Height>
+											<HorizontalStretch>true</HorizontalStretch>
+											<VerticalStretch>false</VerticalStretch>
+											<Font ref="style:NormalTextFont" height="14" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+											<ContextMenu name="НадписьИтогоВремяРаботыПоПлануКонтекстноеМеню" id="143"/>
+											<ExtendedTooltip name="НадписьИтогоВремяРаботыПоПлануРасширеннаяПодсказка" id="144"/>
+										</LabelDecoration>
+										<LabelDecoration name="НадписьИтогоВремяРаботыПоФакту" id="145">
+											<Height>2</Height>
+											<HorizontalStretch>true</HorizontalStretch>
+											<VerticalStretch>false</VerticalStretch>
+											<Font ref="style:NormalTextFont" height="14" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+											<ContextMenu name="НадписьИтогоВремяРаботыПоФактуКонтекстноеМеню" id="146"/>
+											<ExtendedTooltip name="НадписьИтогоВремяРаботыПоФактуРасширеннаяПодсказка" id="147"/>
+										</LabelDecoration>
+									</ChildItems>
+								</UsualGroup>
+								<LabelDecoration name="Декорация8" id="248">
+									<HorizontalStretch>true</HorizontalStretch>
+									<VerticalStretch>false</VerticalStretch>
+									<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+									<GroupVerticalAlign>Center</GroupVerticalAlign>
+									<HorizontalAlign>Center</HorizontalAlign>
+									<VerticalAlign>Center</VerticalAlign>
+									<ContextMenu name="Декорация8КонтекстноеМеню" id="249"/>
+									<ExtendedTooltip name="Декорация8РасширеннаяПодсказка" id="250"/>
+								</LabelDecoration>
+								<UsualGroup name="ГруппаЗавершить" id="154">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа завершить</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа завершить</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Height>4</Height>
+									<HorizontalStretch>true</HorizontalStretch>
+									<VerticalStretch>false</VerticalStretch>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаЗавершитьРасширеннаяПодсказка" id="155"/>
+									<ChildItems>
+										<Button name="КнопкаЗавершить" id="150">
+											<Type>UsualButton</Type>
+											<HorizontalStretch>true</HorizontalStretch>
+											<VerticalStretch>true</VerticalStretch>
+											<CommandName>Form.Command.КнопкаЗавершить</CommandName>
+											<BackColor>web:Goldenrod</BackColor>
+											<Font ref="style:NormalTextFont" height="30" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Завершить</v8:content>
+												</v8:item>
+											</Title>
+											<ExtendedTooltip name="КнопкаЗавершитьРасширеннаяПодсказка" id="151"/>
+										</Button>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+				<Page name="ВыходИзИнтерфейса" id="13">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выход из интерфейса</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выход из интерфейса</v8:content>
+						</v8:item>
+					</ToolTip>
+					<HorizontalStretch>true</HorizontalStretch>
+					<VerticalStretch>true</VerticalStretch>
+					<HorizontalAlign>Center</HorizontalAlign>
+					<VerticalAlign>Center</VerticalAlign>
+					<ExtendedTooltip name="ВыходИзИнтерфейсаРасширеннаяПодсказка" id="14"/>
+					<ChildItems>
+						<LabelDecoration name="Декорация12" id="216">
+							<Height>16</Height>
+							<AutoMaxHeight>false</AutoMaxHeight>
+							<MaxHeight>16</MaxHeight>
+							<HorizontalStretch>true</HorizontalStretch>
+							<VerticalStretch>false</VerticalStretch>
+							<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+							<GroupVerticalAlign>Center</GroupVerticalAlign>
+							<HorizontalAlign>Center</HorizontalAlign>
+							<VerticalAlign>Center</VerticalAlign>
+							<ContextMenu name="Декорация12КонтекстноеМеню" id="217"/>
+							<ExtendedTooltip name="Декорация12РасширеннаяПодсказка" id="218"/>
+						</LabelDecoration>
+						<LabelDecoration name="НадписьПодтвердитьВыходИзИнтерфейса" id="53">
+							<Height>7</Height>
+							<AutoMaxHeight>false</AutoMaxHeight>
+							<MaxHeight>7</MaxHeight>
+							<HorizontalStretch>true</HorizontalStretch>
+							<VerticalStretch>false</VerticalStretch>
+							<Font ref="style:NormalTextFont" height="60" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Подтвердить?</v8:content>
+								</v8:item>
+							</Title>
+							<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+							<GroupVerticalAlign>Center</GroupVerticalAlign>
+							<HorizontalAlign>Center</HorizontalAlign>
+							<VerticalAlign>Center</VerticalAlign>
+							<ContextMenu name="НадписьПодтвердитьВыходИзИнтерфейсаКонтекстноеМеню" id="54"/>
+							<ExtendedTooltip name="НадписьПодтвердитьВыходИзИнтерфейсаРасширеннаяПодсказка" id="55"/>
+						</LabelDecoration>
+						<LabelDecoration name="Декорация11" id="213">
+							<Height>11</Height>
+							<AutoMaxHeight>false</AutoMaxHeight>
+							<MaxHeight>11</MaxHeight>
+							<HorizontalStretch>true</HorizontalStretch>
+							<VerticalStretch>false</VerticalStretch>
+							<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+							<GroupVerticalAlign>Center</GroupVerticalAlign>
+							<HorizontalAlign>Center</HorizontalAlign>
+							<VerticalAlign>Center</VerticalAlign>
+							<ContextMenu name="Декорация11КонтекстноеМеню" id="214"/>
+							<ExtendedTooltip name="Декорация11РасширеннаяПодсказка" id="215"/>
+						</LabelDecoration>
+						<UsualGroup name="КнопкиДаНетВыходИзИнтерфейса" id="60">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Кнопки да нет выход из интерфейса</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Кнопки да нет выход из интерфейса</v8:content>
+								</v8:item>
+							</ToolTip>
+							<HorizontalStretch>true</HorizontalStretch>
+							<VerticalStretch>false</VerticalStretch>
+							<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+							<GroupVerticalAlign>Center</GroupVerticalAlign>
+							<Group>Vertical</Group>
+							<HorizontalAlign>Center</HorizontalAlign>
+							<VerticalAlign>Center</VerticalAlign>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="КнопкиДаНетВыходИзИнтерфейсаРасширеннаяПодсказка" id="61"/>
+							<ChildItems>
+								<UsualGroup name="Группа3" id="219">
+									<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+									<Group>Horizontal</Group>
+									<HorizontalAlign>Center</HorizontalAlign>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="220"/>
+									<ChildItems>
+										<LabelDecoration name="Декорация13" id="221">
+											<Width>15</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>15</MaxWidth>
+											<HorizontalStretch>false</HorizontalStretch>
+											<VerticalStretch>false</VerticalStretch>
+											<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+											<GroupVerticalAlign>Center</GroupVerticalAlign>
+											<HorizontalAlign>Center</HorizontalAlign>
+											<VerticalAlign>Center</VerticalAlign>
+											<ContextMenu name="Декорация13КонтекстноеМеню" id="222"/>
+											<ExtendedTooltip name="Декорация13РасширеннаяПодсказка" id="223"/>
+										</LabelDecoration>
+										<Button name="КнопкаДаВыходИзИнтерфейса" id="56">
+											<Type>UsualButton</Type>
+											<Width>40</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>40</MaxWidth>
+											<Height>10</Height>
+											<AutoMaxHeight>false</AutoMaxHeight>
+											<MaxHeight>10</MaxHeight>
+											<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+											<GroupVerticalAlign>Center</GroupVerticalAlign>
+											<CommandName>Form.Command.КнопкаДаВыходИзИнтерфейса</CommandName>
+											<BackColor>web:Goldenrod</BackColor>
+											<Font ref="style:NormalTextFont" height="60" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+											<ExtendedTooltip name="КнопкаДаВыходИзИнтерфейсаРасширеннаяПодсказка" id="57"/>
+										</Button>
+										<LabelDecoration name="Декорация14" id="224">
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<AutoMaxHeight>false</AutoMaxHeight>
+											<HorizontalStretch>true</HorizontalStretch>
+											<VerticalStretch>false</VerticalStretch>
+											<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+											<GroupVerticalAlign>Center</GroupVerticalAlign>
+											<HorizontalAlign>Center</HorizontalAlign>
+											<VerticalAlign>Center</VerticalAlign>
+											<ContextMenu name="Декорация14КонтекстноеМеню" id="225"/>
+											<ExtendedTooltip name="Декорация14РасширеннаяПодсказка" id="226"/>
+										</LabelDecoration>
+										<Button name="КнопкаНетВыходИзИнтерфейса" id="58">
+											<Type>UsualButton</Type>
+											<Width>40</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>40</MaxWidth>
+											<Height>10</Height>
+											<AutoMaxHeight>false</AutoMaxHeight>
+											<MaxHeight>10</MaxHeight>
+											<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+											<GroupVerticalAlign>Center</GroupVerticalAlign>
+											<CommandName>Form.Command.КнопкаНетВыходИзИнтерфейса</CommandName>
+											<BackColor>web:Goldenrod</BackColor>
+											<Font ref="style:NormalTextFont" height="60" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+											<ExtendedTooltip name="КнопкаНетВыходИзИнтерфейсаРасширеннаяПодсказка" id="59"/>
+										</Button>
+										<LabelDecoration name="Декорация15" id="227">
+											<Width>15</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>15</MaxWidth>
+											<HorizontalStretch>false</HorizontalStretch>
+											<VerticalStretch>false</VerticalStretch>
+											<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+											<GroupVerticalAlign>Center</GroupVerticalAlign>
+											<HorizontalAlign>Center</HorizontalAlign>
+											<VerticalAlign>Center</VerticalAlign>
+											<ContextMenu name="Декорация15КонтекстноеМеню" id="228"/>
+											<ExtendedTooltip name="Декорация15РасширеннаяПодсказка" id="229"/>
+										</LabelDecoration>
+									</ChildItems>
+								</UsualGroup>
+								<LabelDecoration name="Декорация6" id="260">
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<AutoMaxHeight>false</AutoMaxHeight>
+									<HorizontalStretch>true</HorizontalStretch>
+									<VerticalStretch>false</VerticalStretch>
+									<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+									<GroupVerticalAlign>Center</GroupVerticalAlign>
+									<HorizontalAlign>Center</HorizontalAlign>
+									<VerticalAlign>Center</VerticalAlign>
+									<ContextMenu name="Декорация6КонтекстноеМеню" id="261"/>
+									<ExtendedTooltip name="Декорация6РасширеннаяПодсказка" id="262"/>
+								</LabelDecoration>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+				<Page name="ОбращениеКМастеру" id="15">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Обращение к мастеру</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Обращение к мастеру</v8:content>
+						</v8:item>
+					</ToolTip>
+					<HorizontalStretch>true</HorizontalStretch>
+					<VerticalStretch>true</VerticalStretch>
+					<ExtendedTooltip name="ОбращениеКМастеруРасширеннаяПодсказка" id="16"/>
+					<ChildItems>
+						<LabelDecoration name="Декорация27" id="289">
+							<Height>6</Height>
+							<AutoMaxHeight>false</AutoMaxHeight>
+							<MaxHeight>6</MaxHeight>
+							<HorizontalStretch>true</HorizontalStretch>
+							<VerticalStretch>false</VerticalStretch>
+							<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+							<GroupVerticalAlign>Center</GroupVerticalAlign>
+							<HorizontalAlign>Center</HorizontalAlign>
+							<VerticalAlign>Center</VerticalAlign>
+							<ContextMenu name="Декорация27КонтекстноеМеню" id="290"/>
+							<ExtendedTooltip name="Декорация27РасширеннаяПодсказка" id="291"/>
+						</LabelDecoration>
+						<LabelDecoration name="НадписьОбращениеКМастеру" id="62">
+							<Height>40</Height>
+							<AutoMaxHeight>false</AutoMaxHeight>
+							<MaxHeight>40</MaxHeight>
+							<HorizontalStretch>true</HorizontalStretch>
+							<VerticalStretch>false</VerticalStretch>
+							<Font ref="style:NormalTextFont" height="60" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Ошибка идентификации. Обратитесь к мастеру</v8:content>
+								</v8:item>
+							</Title>
+							<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+							<GroupVerticalAlign>Center</GroupVerticalAlign>
+							<HorizontalAlign>Center</HorizontalAlign>
+							<VerticalAlign>Center</VerticalAlign>
+							<ContextMenu name="НадписьОбращениеКМастеруКонтекстноеМеню" id="63"/>
+							<ExtendedTooltip name="НадписьОбращениеКМастеруРасширеннаяПодсказка" id="64"/>
+						</LabelDecoration>
+					</ChildItems>
+				</Page>
+				<Page name="НарядНеНазначен" id="19">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Наряд не назначен</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Наряд не назначен</v8:content>
+						</v8:item>
+					</ToolTip>
+					<HorizontalStretch>true</HorizontalStretch>
+					<VerticalStretch>true</VerticalStretch>
+					<ExtendedTooltip name="НарядНеНазначенРасширеннаяПодсказка" id="20"/>
+					<ChildItems>
+						<LabelDecoration name="Декорация28" id="292">
+							<Height>6</Height>
+							<AutoMaxHeight>false</AutoMaxHeight>
+							<MaxHeight>6</MaxHeight>
+							<HorizontalStretch>true</HorizontalStretch>
+							<VerticalStretch>false</VerticalStretch>
+							<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+							<GroupVerticalAlign>Center</GroupVerticalAlign>
+							<HorizontalAlign>Center</HorizontalAlign>
+							<VerticalAlign>Center</VerticalAlign>
+							<ContextMenu name="Декорация28КонтекстноеМеню" id="293"/>
+							<ExtendedTooltip name="Декорация28РасширеннаяПодсказка" id="294"/>
+						</LabelDecoration>
+						<LabelDecoration name="НадписьНарядНеНазначен" id="65">
+							<Height>40</Height>
+							<AutoMaxHeight>false</AutoMaxHeight>
+							<MaxHeight>40</MaxHeight>
+							<HorizontalStretch>true</HorizontalStretch>
+							<VerticalStretch>false</VerticalStretch>
+							<Font ref="style:NormalTextFont" height="60" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Наряд не назначен.
+Обратитесь к мастеру</v8:content>
+								</v8:item>
+							</Title>
+							<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+							<GroupVerticalAlign>Center</GroupVerticalAlign>
+							<HorizontalAlign>Center</HorizontalAlign>
+							<VerticalAlign>Center</VerticalAlign>
+							<ContextMenu name="НадписьНарядНеНазначенКонтекстноеМеню" id="66"/>
+							<ExtendedTooltip name="НадписьНарядНеНазначенРасширеннаяПодсказка" id="67"/>
+						</LabelDecoration>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+		<UsualGroup name="Группа2" id="211">
+			<Group>Horizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="212"/>
+			<ChildItems>
+				<LabelDecoration name="Декорация19" id="251">
+					<HorizontalStretch>true</HorizontalStretch>
+					<VerticalStretch>false</VerticalStretch>
+					<ContextMenu name="Декорация19КонтекстноеМеню" id="252"/>
+					<ExtendedTooltip name="Декорация19РасширеннаяПодсказка" id="253"/>
+				</LabelDecoration>
+				<InputField name="ИдентификаторКарты" id="76">
+					<DataPath>ИдентификаторКарты</DataPath>
+					<HorizontalStretch>false</HorizontalStretch>
+					<VerticalStretch>false</VerticalStretch>
+					<ContextMenu name="ИдентификаторКартыКонтекстноеМеню" id="77"/>
+					<ExtendedTooltip name="ИдентификаторКартыРасширеннаяПодсказка" id="78"/>
+					<Events>
+						<Event name="OnChange">ИдентификаторКартыПриИзменении</Event>
+					</Events>
+				</InputField>
+				<Button name="ИзменитьФорму" id="173">
+					<Type>Hyperlink</Type>
+					<Representation>Picture</Representation>
+					<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
+					<Picture>
+						<xr:Ref>StdPicture.InputFieldSelect</xr:Ref>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
+					</Picture>
+					<ExtendedTooltip name="ИзменитьФормуРасширеннаяПодсказка" id="174"/>
+				</Button>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.итРабочееМестоИсполнителя</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<Columns>
+				<AdditionalColumns table="Объект.ВыполнениеНарядов">
+					<Column name="КолонкаОтметкаОВыполнении" id="1">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Колонка отметка о выполнении</v8:content>
+							</v8:item>
+						</Title>
+						<Type/>
+					</Column>
+					<Column name="КолонкаПриостановитьВыполнение" id="2">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Колонка приостановить выполнение</v8:content>
+							</v8:item>
+						</Title>
+						<Type/>
+					</Column>
+					<Column name="ЗаголовокПричинаПриостановки" id="3">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Причина приостановки</v8:content>
+							</v8:item>
+						</Title>
+						<Type/>
+					</Column>
+				</AdditionalColumns>
+			</Columns>
+		</Attribute>
+		<Attribute name="НадписьДата" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Надпись дата</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:dateTime</v8:Type>
+				<v8:DateQualifiers>
+					<v8:DateFractions>DateTime</v8:DateFractions>
+				</v8:DateQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="НадписьВремя" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Надпись время</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:dateTime</v8:Type>
+				<v8:DateQualifiers>
+					<v8:DateFractions>DateTime</v8:DateFractions>
+				</v8:DateQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ИдентификаторКарты" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Идентификатор карты</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>10</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ТекущийСотрудник" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Текущий сотрудник</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.СотрудникиОрганизаций</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ОтметитьВыполнение" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отметить выполнение</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ОтметитьПриостановку" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отметить приостановку</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ВыполнениеНарядовКолонкаОтметкаОВыполнении</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.ВыполнениеНарядов.ОтметкаОВыполнении</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">web:Green</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ГоризонтальноеПоложение</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:HorizontalAlign">Center</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="v8:LocalStringType">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Отменить отметку о выполнении</v8:content>
+							</v8:item>
+						</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ВыполнениеНарядовКолонкаОтметкаОВыполнении</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.ВыполнениеНарядов.ОтметкаОВыполнении</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">web:Goldenrod</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ГоризонтальноеПоложение</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:HorizontalAlign">Center</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="v8:LocalStringType">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Отметка о выполнении</v8:content>
+							</v8:item>
+						</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ВыполнениеНарядовКолонкаПриостановитьВыполнение</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.ВыполнениеНарядов.ПриостановитьВыполнение</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">web:Green</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ГоризонтальноеПоложение</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:HorizontalAlign">Center</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="v8:LocalStringType">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Отменить приостановку выполнения</v8:content>
+							</v8:item>
+						</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ВыполнениеНарядовКолонкаПриостановитьВыполнение</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.ВыполнениеНарядов.ПриостановитьВыполнение</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">web:Goldenrod</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ГоризонтальноеПоложение</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:HorizontalAlign">Center</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="v8:LocalStringType">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Приостановить выполнение</v8:content>
+							</v8:item>
+						</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ВыполнениеНарядовПричинаПриостановки</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.ВыполнениеНарядов.ПриостановитьВыполнение</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">web:Gainsboro</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Доступность</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">false</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ТолькоПросмотр</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:use>false</dcsset:use>
+						<dcsset:field>ВыполнениеНарядовОбъектРемонта</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ВыполнениеНарядовВремяВыполненияПланФакт</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ВыполнениеНарядовРемонтнаяРаботаСтрока</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ВыполнениеНарядовКолонкаОтметкаОВыполнении</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ВыполнениеНарядовКолонкаПриостановитьВыполнение</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ВыполнениеНарядовПричинаПриостановки</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ВыполнениеНарядовЗаголовокПричинаПриостановки</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>OrGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.ВыполнениеНарядов.СтрокаДоступна</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.ВыполнениеНарядов.НарядВыполнен</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.ВыполнениеНарядов.НарядПриостановлен</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">web:Gainsboro</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Доступность</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">false</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ТолькоПросмотр</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ВыполнениеНарядовКолонкаОтметкаОВыполнении</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.ВыполнениеНарядов.НарядВыполнен</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ГоризонтальноеПоложение</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:HorizontalAlign">Center</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="v8:LocalStringType">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>ВЫПОЛНЕН</v8:content>
+							</v8:item>
+						</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ВыполнениеНарядовКолонкаПриостановитьВыполнение</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.ВыполнениеНарядов.НарядПриостановлен</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ГоризонтальноеПоложение</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:HorizontalAlign">Center</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="v8:LocalStringType">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>ОСТАНОВЛЕН</v8:content>
+							</v8:item>
+						</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ВыполнениеНарядовЗаголовокПричинаПриостановки</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ВыполнениеНарядовКолонкаПриостановитьВыполнение</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.ВыполнениеНарядов.НарядВыполнен</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ГоризонтальноеПоложение</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:HorizontalAlign">Center</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="v8:LocalStringType">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content> </v8:content>
+							</v8:item>
+						</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ВыполнениеНарядовКолонкаОтметкаОВыполнении</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.ВыполнениеНарядов.НарядПриостановлен</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ГоризонтальноеПоложение</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:HorizontalAlign">Center</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="v8:LocalStringType"/>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ВыполнениеНарядовЗаголовокПричинаПриостановки</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>OrGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.ВыполнениеНарядов.ПриостановитьВыполнение</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.ВыполнениеНарядов.НарядПриостановлен</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Шрифт</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Font" ref="sys:DefaultGUIFont" height="12" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ГоризонтальноеПоложение</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:HorizontalAlign">Center</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="v8:LocalStringType">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Причина приостановки</v8:content>
+							</v8:item>
+						</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+	<Commands>
+		<Command name="КнопкаДаФИОИсполнителя" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Да</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Кнопка да ФИОИсполнителя</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>КнопкаДаФИОИсполнителя</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="КнопкаНетФИОИсполнителя" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Нет</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Кнопка нет ФИОИсполнителя</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>КнопкаНетФИОИсполнителя</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="КнопкаРаспечататьНаряд" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Распечатать наряд</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Кнопка распечатать наряд</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>КнопкаРаспечататьНаряд</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="КнопкаДаВыходИзИнтерфейса" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Да</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Кнопка да выход из интерфейса</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>КнопкаДаВыходИзИнтерфейса</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="КнопкаНетВыходИзИнтерфейса" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Нет</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Кнопка нет выход из интерфейса</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>КнопкаНетВыходИзИнтерфейса</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="КнопкаЗавершить" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Кнопка завершить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Кнопка завершить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>КнопкаЗавершить</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="КомандаВверхНажатие" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Команда вверх нажатие</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Команда вверх нажатие</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>КомандаВверхНажатие</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="КомандаВнизНажатие" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Команда вниз нажатие</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Команда вниз нажатие</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>КомандаВнизНажатие</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Sequence uuid="f372a1e8-7be8-4d12-9dd2-3ca86a9a39fe">
+		<InternalInfo>
+			<xr:GeneratedType name="SequenceRecord.торо_ВостановлениеВремениПростоя" category="Record">
+				<xr:TypeId>f2a6ea34-4ba1-4eab-91f6-46b1f4e6c36a</xr:TypeId>
+				<xr:ValueId>b42e06e8-963e-43fa-aef6-ad3cc08d6984</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="SequenceManager.торо_ВостановлениеВремениПростоя" category="Manager">
+				<xr:TypeId>1eca371b-b723-4a02-8d8f-a370984598b4</xr:TypeId>
+				<xr:ValueId>466f1668-71e5-4da1-9800-62f420d0fa4b</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="SequenceRecordSet.торо_ВостановлениеВремениПростоя" category="RecordSet">
+				<xr:TypeId>be2010cd-2910-46c8-8af5-1799447671e5</xr:TypeId>
+				<xr:ValueId>1aede0e8-dd86-4a16-bdcc-2a86009cca4e</xr:ValueId>
+			</xr:GeneratedType>
+		</InternalInfo>
+		<Properties>
+			<Name>торо_ВостановлениеВремениПростоя</Name>
+			<Synonym>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Торо востановление времени простоя</v8:content>
+				</v8:item>
+			</Synonym>
+			<Comment/>
+			<MoveBoundaryOnPosting>DontMove</MoveBoundaryOnPosting>
+			<Documents>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.торо_СостоянияОбъектовРемонта</xr:Item>
+			</Documents>
+			<RegisterRecords>
+				<xr:Item xsi:type="xr:MDObjectRef">AccumulationRegister.торо_ОстановленноеОборудование</xr:Item>
+			</RegisterRecords>
+			<DataLockControlMode>Managed</DataLockControlMode>
+		</Properties>
+		<ChildObjects>
+			<Dimension uuid="c665b0eb-05c5-4c38-b879-d2a299601057">
+				<Properties>
+					<Name>Объект</Name>
+					<Synonym>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Объект</v8:content>
+						</v8:item>
+					</Synonym>
+					<Comment/>
+					<Type>
+						<v8:Type>cfg:CatalogRef.торо_ОбъектыРемонта</v8:Type>
+					</Type>
+					<DocumentMap>
+						<xr:Item xsi:type="xr:MDObjectRef">Document.торо_СостоянияОбъектовРемонта.TabularSection.ОбъектыРемонта.Attribute.ОбъектРемонта</xr:Item>
+					</DocumentMap>
+					<RegisterRecordsMap>
+						<xr:Item xsi:type="xr:MDObjectRef">AccumulationRegister.торо_ОстановленноеОборудование.Dimension.ОбъектРемонта</xr:Item>
+					</RegisterRecordsMap>
+				</Properties>
+			</Dimension>
+		</ChildObjects>
+	</Sequence>
+</MetaDataObject>

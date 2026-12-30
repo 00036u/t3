@@ -1,0 +1,915 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Popup name="ФормаГруппаСоздать" id="83">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Создать</v8:content>
+					</v8:item>
+				</Title>
+				<ToolTip>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Форма группа создать</v8:content>
+					</v8:item>
+				</ToolTip>
+				<ExtendedTooltip name="ФормаГруппаСоздатьРасширеннаяПодсказка" id="84"/>
+				<ChildItems>
+					<Button name="ФормаЗаявкаНаОплату" id="85">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ЗаявкаНаОплату</CommandName>
+						<ExtendedTooltip name="ФормаЗаявкаНаОплатуРасширеннаяПодсказка" id="86"/>
+					</Button>
+				</ChildItems>
+			</Popup>
+			<Button name="ФормаНайти" id="87">
+				<Type>CommandBarButton</Type>
+				<Representation>Picture</Representation>
+				<CommandName>Form.Item.Список.StandardCommand.Find</CommandName>
+				<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаНайтиРасширеннаяПодсказка" id="88"/>
+			</Button>
+			<Button name="ФормаОтменитьПоиск" id="89">
+				<Type>CommandBarButton</Type>
+				<Representation>Picture</Representation>
+				<CommandName>Form.Item.Список.StandardCommand.CancelSearch</CommandName>
+				<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаОтменитьПоискРасширеннаяПодсказка" id="90"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="OnClose">ПриЗакрытии</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="ОтборОрганизация" id="48">
+			<DataPath>ОтборОрганизация</DataPath>
+			<ContextMenu name="ОтборОрганизацияКонтекстноеМеню" id="49"/>
+			<ExtendedTooltip name="ОтборОрганизацияРасширеннаяПодсказка" id="50"/>
+			<Events>
+				<Event name="OnChange">ОрганизацияОтборПриИзменении</Event>
+			</Events>
+		</InputField>
+		<Table name="Список" id="1">
+			<Representation>List</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
+			<DefaultItem>true</DefaultItem>
+			<InitialTreeView>ExpandTopLevel</InitialTreeView>
+			<EnableStartDrag>true</EnableStartDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Список</DataPath>
+			<RowPictureDataPath>Список.DefaultPicture</RowPictureDataPath>
+			<AutoRefresh>false</AutoRefresh>
+			<AutoRefreshPeriod>60</AutoRefreshPeriod>
+			<Period>
+				<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+				<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+				<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+			</Period>
+			<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+			<RestoreCurrentRow>false</RestoreCurrentRow>
+			<TopLevelParent xsi:nil="true"/>
+			<ShowRoot>true</ShowRoot>
+			<AllowRootChoice>false</AllowRootChoice>
+			<UpdateOnDataChange>Auto</UpdateOnDataChange>
+			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+			<ContextMenu name="СписокКонтекстноеМеню" id="2"/>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="3">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
+			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="4"/>
+			<SearchStringAddition name="СписокСтрокаПоиска" id="5">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСтрокаПоискаКонтекстноеМеню" id="6"/>
+				<ExtendedTooltip name="СписокСтрокаПоискаРасширеннаяПодсказка" id="7"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СписокСостояниеПросмотра" id="8">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСостояниеПросмотраКонтекстноеМеню" id="9"/>
+				<ExtendedTooltip name="СписокСостояниеПросмотраРасширеннаяПодсказка" id="10"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СписокУправлениеПоиском" id="11">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокУправлениеПоискомКонтекстноеМеню" id="12"/>
+				<ExtendedTooltip name="СписокУправлениеПоискомРасширеннаяПодсказка" id="13"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="Selection">СписокВыбор</Event>
+			</Events>
+			<ChildItems>
+				<LabelField name="Номер" id="17">
+					<DataPath>Список.Number</DataPath>
+					<ContextMenu name="НомерКонтекстноеМеню" id="18"/>
+					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="19"/>
+				</LabelField>
+				<LabelField name="Дата1" id="77">
+					<DataPath>Список.Date</DataPath>
+					<ContextMenu name="Дата1КонтекстноеМеню" id="78"/>
+					<ExtendedTooltip name="Дата1РасширеннаяПодсказка" id="79"/>
+				</LabelField>
+				<LabelField name="ВидОперации" id="51">
+					<DataPath>Список.ВидОперации</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Вид операции</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ВидОперацииКонтекстноеМеню" id="52"/>
+					<ExtendedTooltip name="ВидОперацииРасширеннаяПодсказка" id="53"/>
+				</LabelField>
+				<CheckBoxField name="СозданЗаказПоставщику" id="80">
+					<DataPath>Список.СозданЗаказПоставщику</DataPath>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="СозданЗаказПоставщикуКонтекстноеМеню" id="81"/>
+					<ExtendedTooltip name="СозданЗаказПоставщикуРасширеннаяПодсказка" id="82"/>
+				</CheckBoxField>
+				<CheckBoxField name="СозданоПТУ" id="94">
+					<DataPath>Список.СозданоПТУ</DataPath>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="СозданоПТУКонтекстноеМеню" id="95"/>
+					<ExtendedTooltip name="СозданоПТУРасширеннаяПодсказка" id="96"/>
+				</CheckBoxField>
+				<CheckBoxField name="ПрикрепленОригиналВДО" id="103">
+					<DataPath>Список.ПрикрепленОригиналВДО</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Прикреплен оригинал в ДО</v8:content>
+						</v8:item>
+					</Title>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ПрикрепленОригиналВДОКонтекстноеМеню" id="104"/>
+					<ExtendedTooltip name="ПрикрепленОригиналВДОРасширеннаяПодсказка" id="105"/>
+				</CheckBoxField>
+				<CheckBoxField name="ЧастичнаяПоставка" id="97">
+					<DataPath>Список.ЧастичнаяПоставка</DataPath>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЧастичнаяПоставкаКонтекстноеМеню" id="98"/>
+					<ExtendedTooltip name="ЧастичнаяПоставкаРасширеннаяПодсказка" id="99"/>
+				</CheckBoxField>
+				<ColumnGroup name="Спецификация" id="41">
+					<EnableContentChange>true</EnableContentChange>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Спецификация</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Спецификация</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Horizontal</Group>
+					<ShowInHeader>true</ShowInHeader>
+					<ExtendedTooltip name="СпецификацияРасширеннаяПодсказка" id="42"/>
+					<ChildItems>
+						<LabelField name="НомерПоДаннымПоставщика" id="38">
+							<DataPath>Список.НомерПоДаннымПоставщика</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Вх. номер</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="НомерПоДаннымПоставщикаКонтекстноеМеню" id="39"/>
+							<ExtendedTooltip name="НомерПоДаннымПоставщикаРасширеннаяПодсказка" id="40"/>
+						</LabelField>
+						<LabelField name="ДатаПоДаннымПоставщика" id="14">
+							<DataPath>Список.ДатаПоДаннымПоставщика</DataPath>
+							<DefaultItem>true</DefaultItem>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Вх. дата</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ДатаПоДаннымПоставщикаКонтекстноеМеню" id="15"/>
+							<ExtendedTooltip name="ДатаПоДаннымПоставщикаРасширеннаяПодсказка" id="16"/>
+						</LabelField>
+					</ChildItems>
+				</ColumnGroup>
+				<LabelField name="Организация" id="20">
+					<DataPath>Список.Организация</DataPath>
+					<ContextMenu name="ОрганизацияКонтекстноеМеню" id="21"/>
+					<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="22"/>
+				</LabelField>
+				<LabelField name="Контрагент" id="23">
+					<DataPath>Список.Контрагент</DataPath>
+					<ContextMenu name="КонтрагентКонтекстноеМеню" id="24"/>
+					<ExtendedTooltip name="КонтрагентРасширеннаяПодсказка" id="25"/>
+				</LabelField>
+				<LabelField name="СуммаДокумента" id="45">
+					<DataPath>Список.СуммаДокумента</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сумма</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="СуммаДокументаКонтекстноеМеню" id="46"/>
+					<ExtendedTooltip name="СуммаДокументаРасширеннаяПодсказка" id="47"/>
+				</LabelField>
+				<LabelField name="Валюта" id="91">
+					<DataPath>Список.Валюта</DataPath>
+					<ContextMenu name="ВалютаКонтекстноеМеню" id="92"/>
+					<ExtendedTooltip name="ВалютаРасширеннаяПодсказка" id="93"/>
+				</LabelField>
+				<ColumnGroup name="Договор" id="43">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Договор</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Договор</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Horizontal</Group>
+					<ShowInHeader>true</ShowInHeader>
+					<ExtendedTooltip name="ДоговорРасширеннаяПодсказка" id="44"/>
+					<ChildItems>
+						<LabelField name="НомерДоговора" id="32">
+							<DataPath>Список.НомерДоговора</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>№</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="НомерДоговораКонтекстноеМеню" id="33"/>
+							<ExtendedTooltip name="НомерДоговораРасширеннаяПодсказка" id="34"/>
+						</LabelField>
+						<LabelField name="ДатаДоговора" id="35">
+							<DataPath>Список.ДатаДоговора</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Дата</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ДатаДоговораКонтекстноеМеню" id="36"/>
+							<ExtendedTooltip name="ДатаДоговораРасширеннаяПодсказка" id="37"/>
+						</LabelField>
+					</ChildItems>
+				</ColumnGroup>
+				<LabelField name="ДоговорКонтрагента" id="26">
+					<DataPath>~Список.ДоговорКонтрагента</DataPath>
+					<Visible>false</Visible>
+					<ContextMenu name="ДоговорКонтрагентаКонтекстноеМеню" id="27"/>
+					<ExtendedTooltip name="ДоговорКонтрагентаРасширеннаяПодсказка" id="28"/>
+				</LabelField>
+				<LabelField name="ПериодПланированияМин" id="74">
+					<DataPath>Список.ПериодПланированияМин</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Период Мин.</v8:content>
+						</v8:item>
+					</Title>
+					<Format>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ДФ='MMMM yyyy'</v8:content>
+						</v8:item>
+					</Format>
+					<ContextMenu name="ПериодПланированияМинКонтекстноеМеню" id="75"/>
+					<ExtendedTooltip name="ПериодПланированияМинРасширеннаяПодсказка" id="76"/>
+				</LabelField>
+				<LabelField name="ПериодПланированияМакс" id="71">
+					<DataPath>Список.ПериодПланированияМакс</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Период Макс.</v8:content>
+						</v8:item>
+					</Title>
+					<Format>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ДФ='MMMM yyyy'</v8:content>
+						</v8:item>
+					</Format>
+					<ContextMenu name="ПериодПланированияМаксКонтекстноеМеню" id="72"/>
+					<ExtendedTooltip name="ПериодПланированияМаксРасширеннаяПодсказка" id="73"/>
+				</LabelField>
+				<LabelField name="Ответственный" id="29">
+					<DataPath>Список.Ответственный</DataPath>
+					<ContextMenu name="ОтветственныйКонтекстноеМеню" id="30"/>
+					<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="31"/>
+				</LabelField>
+				<LabelField name="Комменатрий" id="100">
+					<DataPath>Список.Комменатрий</DataPath>
+					<ContextMenu name="КомменатрийКонтекстноеМеню" id="101"/>
+					<ExtendedTooltip name="КомменатрийРасширеннаяПодсказка" id="102"/>
+				</LabelField>
+			</ChildItems>
+		</Table>
+		<UsualGroup name="Легенда" id="54">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Легенда</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Легенда</v8:content>
+				</v8:item>
+			</ToolTip>
+			<HorizontalStretch>true</HorizontalStretch>
+			<Group>Horizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ЛегендаРасширеннаяПодсказка" id="55"/>
+			<ChildItems>
+				<LabelDecoration name="Декорация2" id="59">
+					<HorizontalStretch>true</HorizontalStretch>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Черновик</v8:content>
+						</v8:item>
+					</Title>
+					<HorizontalAlign>Center</HorizontalAlign>
+					<BackColor>#FFFFFF</BackColor>
+					<Border width="1">
+						<v8ui:style xsi:type="v8ui:ControlBorderType">Single</v8ui:style>
+					</Border>
+					<ContextMenu name="Декорация2КонтекстноеМеню" id="60"/>
+					<ExtendedTooltip name="Декорация2РасширеннаяПодсказка" id="61"/>
+				</LabelDecoration>
+				<LabelDecoration name="Декорация3" id="62">
+					<HorizontalStretch>true</HorizontalStretch>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>На согласовании</v8:content>
+						</v8:item>
+					</Title>
+					<HorizontalAlign>Center</HorizontalAlign>
+					<BackColor>#E1E1E1</BackColor>
+					<Border width="1">
+						<v8ui:style xsi:type="v8ui:ControlBorderType">Single</v8ui:style>
+					</Border>
+					<ContextMenu name="Декорация3КонтекстноеМеню" id="63"/>
+					<ExtendedTooltip name="Декорация3РасширеннаяПодсказка" id="64"/>
+				</LabelDecoration>
+				<LabelDecoration name="Декорация5" id="65">
+					<HorizontalStretch>true</HorizontalStretch>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Утвержден</v8:content>
+						</v8:item>
+					</Title>
+					<HorizontalAlign>Center</HorizontalAlign>
+					<BackColor>#C5FFB9</BackColor>
+					<Border width="1">
+						<v8ui:style xsi:type="v8ui:ControlBorderType">Single</v8ui:style>
+					</Border>
+					<ContextMenu name="Декорация5КонтекстноеМеню" id="66"/>
+					<ExtendedTooltip name="Декорация5РасширеннаяПодсказка" id="67"/>
+				</LabelDecoration>
+				<LabelDecoration name="Декорация4" id="68">
+					<HorizontalStretch>true</HorizontalStretch>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Отклонен</v8:content>
+						</v8:item>
+					</Title>
+					<HorizontalAlign>Center</HorizontalAlign>
+					<BackColor>#FFCBCB</BackColor>
+					<Border width="1">
+						<v8ui:style xsi:type="v8ui:ControlBorderType">Single</v8ui:style>
+					</Border>
+					<ContextMenu name="Декорация4КонтекстноеМеню" id="69"/>
+					<ExtendedTooltip name="Декорация4РасширеннаяПодсказка" id="70"/>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Список" id="1">
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>false</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ
+	Документит_СпецификацияПоставщика.Ссылка,
+	Документит_СпецификацияПоставщика.Номер,
+	Документит_СпецификацияПоставщика.Дата,
+	Документит_СпецификацияПоставщика.ВидОперации,
+	ПоставкаПоСпецификацииИтог.СозданЗаказПоставщику,
+	ПоставкаПоСпецификацииИтог.СозданоПТУ,
+	ВЫБОР
+		КОГДА ПоставкаПоСпецификацииИтог.СозданоПТУ
+			ТОГДА ПоставкаПоСпецификацииИтог.ЧастичнаяПоставка
+		ИНАЧЕ ЛОЖЬ
+	КОНЕЦ КАК ЧастичнаяПоставка,
+	Документит_СпецификацияПоставщика.НомерПоДаннымПоставщика,
+	Документит_СпецификацияПоставщика.ДатаПоДаннымПоставщика,
+	Документит_СпецификацияПоставщика.Организация,
+	Документит_СпецификацияПоставщика.Контрагент,
+	Документит_СпецификацияПоставщика.СуммаДокумента,
+	Документит_СпецификацияПоставщика.Валюта,
+	Документит_СпецификацияПоставщика.ДоговорКонтрагента.Номер КАК НомерДоговора,
+	Документит_СпецификацияПоставщика.ДоговорКонтрагента.Дата КАК ДатаДоговора,
+	МИНИМУМ(ит_СпецификацияПоставщикаНоменклатура.ПериодПланирования) КАК ПериодПланированияМин,
+	МАКСИМУМ(ит_СпецификацияПоставщикаНоменклатура.ПериодПланирования) КАК ПериодПланированияМакс,
+	Документит_СпецификацияПоставщика.Ответственный,
+	ВЫРАЗИТЬ(Документит_СпецификацияПоставщика.Комментарий КАК СТРОКА(200)) КАК Комменатрий,
+	ЕСТЬNULL(ЗначенияСтатусовДокументов.Статус, ЗНАЧЕНИЕ(Справочник.СтатусыДокументов.Черновик)) КАК СостояниеСогласования,
+	Документит_СпецификацияПоставщика.итПрикрепленОригиналВДО КАК ПрикрепленОригиналВДО
+ИЗ
+	Документ.ит_СпецификацияПоставщика КАК Документит_СпецификацияПоставщика
+		ЛЕВОЕ СОЕДИНЕНИЕ (ВЫБРАТЬ
+			ПоставкаПоСпецификации.Спецификация КАК Спецификация,
+			МАКСИМУМ(ВЫБОР
+					КОГДА ПоставкаПоСпецификации.КоличествоСпецификации &gt; ПоставкаПоСпецификации.КоличествоПТУ
+						ТОГДА ИСТИНА
+					ИНАЧЕ ЛОЖЬ
+				КОНЕЦ) КАК ЧастичнаяПоставка,
+			МАКСИМУМ(ВЫБОР
+					КОГДА ПоставкаПоСпецификации.КоличествоЗаказа &gt; 0
+						ТОГДА ИСТИНА
+					ИНАЧЕ ЛОЖЬ
+				КОНЕЦ) КАК СозданЗаказПоставщику,
+			МАКСИМУМ(ВЫБОР
+					КОГДА ПоставкаПоСпецификации.КоличествоПТУ &gt; 0
+						ТОГДА ИСТИНА
+					ИНАЧЕ ЛОЖЬ
+				КОНЕЦ) КАК СозданоПТУ
+		ИЗ
+			(ВЫБРАТЬ
+				Группировка.НоменклатураСпецификации КАК НоменклатураСпецификации,
+				СРЕДНЕЕ(ЕСТЬNULL(Группировка.КоличествоСпецификации, 0)) КАК КоличествоСпецификации,
+				Группировка.НоменклатураЗаказа КАК НоменклатураЗаказа,
+				СУММА(ЕСТЬNULL(Группировка.КоличествоЗаказа, 0)) КАК КоличествоЗаказа,
+				Группировка.НоменклатураПТУ КАК НоменклатураПТУ,
+				СУММА(ЕСТЬNULL(Группировка.КоличествоПТУ, 0)) КАК КоличествоПТУ,
+				Группировка.Спецификация КАК Спецификация
+			ИЗ
+				(ВЫБРАТЬ
+					СпецификацияПоставщика.НоменклатураСпецификации КАК НоменклатураСпецификации,
+					ЕСТЬNULL(СпецификацияПоставщика.КоличествоСпецификации, 0) КАК КоличествоСпецификации,
+					ЗаказПоставщикуПоСпецификации.НоменклатураЗаказа КАК НоменклатураЗаказа,
+					ЕСТЬNULL(ЗаказПоставщикуПоСпецификации.КоличествоЗаказа, 0) КАК КоличествоЗаказа,
+					ПоступленияТоваровИУслуг.НоменклатураПТУ КАК НоменклатураПТУ,
+					ЕСТЬNULL(ПоступленияТоваровИУслуг.КоличествоПТУ, 0) КАК КоличествоПТУ,
+					СпецификацияПоставщика.Ссылка КАК Спецификация
+				ИЗ
+					(ВЫБРАТЬ
+						ит_СпецификацияПоставщикаНоменклатура.Номенклатура КАК НоменклатураСпецификации,
+						СУММА(ЕСТЬNULL(ит_СпецификацияПоставщикаНоменклатура.Количество, 0)) КАК КоличествоСпецификации,
+						ит_СпецификацияПоставщикаНоменклатура.Ссылка КАК Ссылка
+					ИЗ
+						Документ.ит_СпецификацияПоставщика.Номенклатура КАК ит_СпецификацияПоставщикаНоменклатура
+					
+					СГРУППИРОВАТЬ ПО
+						ит_СпецификацияПоставщикаНоменклатура.Номенклатура,
+						ит_СпецификацияПоставщикаНоменклатура.Ссылка) КАК СпецификацияПоставщика
+						ЛЕВОЕ СОЕДИНЕНИЕ (ВЫБРАТЬ
+							ЗаказПоставщикуТовары.Номенклатура КАК НоменклатураЗаказа,
+							СУММА(ЕСТЬNULL(ЗаказПоставщикуТовары.Количество, 0)) КАК КоличествоЗаказа,
+							ЗаказПоставщикуТовары.Ссылка КАК Ссылка
+						ИЗ
+							Документ.ЗаказПоставщику.Товары КАК ЗаказПоставщикуТовары
+						ГДЕ
+							ЗаказПоставщикуТовары.Ссылка.Проведен
+						
+						СГРУППИРОВАТЬ ПО
+							ЗаказПоставщикуТовары.Номенклатура,
+							ЗаказПоставщикуТовары.Ссылка) КАК ЗаказПоставщикуПоСпецификации
+							ЛЕВОЕ СОЕДИНЕНИЕ (ВЫБРАТЬ
+								ПоступлениеТоваровУслугТовары.Номенклатура КАК НоменклатураПТУ,
+								СУММА(ЕСТЬNULL(ПоступлениеТоваровУслугТовары.Количество, 0)) КАК КоличествоПТУ,
+								ПоступлениеТоваровУслугТовары.ЗаказПоставщику КАК ЗаказПоставщику
+							ИЗ
+								Документ.ПоступлениеТоваровУслуг.Товары КАК ПоступлениеТоваровУслугТовары
+							ГДЕ
+								ПоступлениеТоваровУслугТовары.Ссылка.Проведен
+							
+							СГРУППИРОВАТЬ ПО
+								ПоступлениеТоваровУслугТовары.Номенклатура,
+								ПоступлениеТоваровУслугТовары.ЗаказПоставщику) КАК ПоступленияТоваровИУслуг
+							ПО ЗаказПоставщикуПоСпецификации.Ссылка = ПоступленияТоваровИУслуг.ЗаказПоставщику
+								И ЗаказПоставщикуПоСпецификации.НоменклатураЗаказа = ПоступленияТоваровИУслуг.НоменклатураПТУ
+						ПО СпецификацияПоставщика.Ссылка = ЗаказПоставщикуПоСпецификации.Ссылка.ДокументОснование
+							И СпецификацияПоставщика.НоменклатураСпецификации = ЗаказПоставщикуПоСпецификации.НоменклатураЗаказа) КАК Группировка
+			
+			СГРУППИРОВАТЬ ПО
+				Группировка.НоменклатураЗаказа,
+				Группировка.НоменклатураПТУ,
+				Группировка.НоменклатураСпецификации,
+				Группировка.Спецификация) КАК ПоставкаПоСпецификации
+		
+		СГРУППИРОВАТЬ ПО
+			ПоставкаПоСпецификации.Спецификация) КАК ПоставкаПоСпецификацииИтог
+		ПО Документит_СпецификацияПоставщика.Ссылка = ПоставкаПоСпецификацииИтог.Спецификация
+		ЛЕВОЕ СОЕДИНЕНИЕ Документ.ит_СпецификацияПоставщика.Номенклатура КАК ит_СпецификацияПоставщикаНоменклатура
+		ПО Документит_СпецификацияПоставщика.Ссылка = ит_СпецификацияПоставщикаНоменклатура.Ссылка
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ЗначенияСтатусовДокументов КАК ЗначенияСтатусовДокументов
+		ПО Документит_СпецификацияПоставщика.Ссылка = ЗначенияСтатусовДокументов.Документ
+
+СГРУППИРОВАТЬ ПО
+	Документит_СпецификацияПоставщика.Ссылка,
+	Документит_СпецификацияПоставщика.Номер,
+	Документит_СпецификацияПоставщика.Дата,
+	Документит_СпецификацияПоставщика.Организация,
+	Документит_СпецификацияПоставщика.Контрагент,
+	Документит_СпецификацияПоставщика.Ответственный,
+	ВЫРАЗИТЬ(Документит_СпецификацияПоставщика.Комментарий КАК СТРОКА(200)),
+	Документит_СпецификацияПоставщика.СуммаДокумента,
+	Документит_СпецификацияПоставщика.Валюта,
+	Документит_СпецификацияПоставщика.ВидОперации,
+	Документит_СпецификацияПоставщика.НомерПоДаннымПоставщика,
+	Документит_СпецификацияПоставщика.ДатаПоДаннымПоставщика,
+	Документит_СпецификацияПоставщика.ДоговорКонтрагента.Номер,
+	Документит_СпецификацияПоставщика.ДоговорКонтрагента.Дата,
+	ПоставкаПоСпецификацииИтог.СозданЗаказПоставщику,
+	ПоставкаПоСпецификацииИтог.СозданоПТУ,
+	ВЫБОР
+		КОГДА ПоставкаПоСпецификацииИтог.СозданоПТУ
+			ТОГДА ПоставкаПоСпецификацииИтог.ЧастичнаяПоставка
+		ИНАЧЕ ЛОЖЬ
+	КОНЕЦ,
+	ЕСТЬNULL(ЗначенияСтатусовДокументов.Статус, ЗНАЧЕНИЕ(Справочник.СтатусыДокументов.Черновик))</QueryText>
+				<MainTable>Document.ит_СпецификацияПоставщика</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:item>
+							<dcsset:selection>
+								<dcsset:item>
+									<dcsset:field>Дата</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Номер</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Ссылка</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Валюта</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ВидОперации</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ДатаДоговора</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ДатаПоДаннымПоставщика</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Комменатрий</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Контрагент</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>НомерДоговора</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>НомерПоДаннымПоставщика</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Организация</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Ответственный</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ПериодПланированияМакс</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ПериодПланированияМин</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>СозданЗаказПоставщику</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>СозданоПТУ</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>СуммаДокумента</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ЧастичнаяПоставка</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ПрикрепленОригиналВДО</dcsset:field>
+								</dcsset:item>
+							</dcsset:selection>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">СостояниеСогласования</dcsset:left>
+									<dcsset:comparisonType>InList</dcsset:comparisonType>
+									<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.СтатусыДокументов.НаСогласовании</dcsset:right>
+									<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.СтатусыДокументов.ОтправленоНаСогласование</dcsset:right>
+									<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.СтатусыДокументов.Согласовано</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>ЦветФона</dcscor:parameter>
+									<dcscor:value xsi:type="v8ui:Color">#E1E1E1</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:selection>
+								<dcsset:item>
+									<dcsset:field>Дата</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Номер</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Ссылка</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Валюта</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ВидОперации</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ДатаДоговора</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ДатаПоДаннымПоставщика</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Комменатрий</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Контрагент</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>НомерДоговора</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>НомерПоДаннымПоставщика</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Организация</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Ответственный</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ПериодПланированияМакс</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ПериодПланированияМин</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>СозданЗаказПоставщику</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>СозданоПТУ</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>СуммаДокумента</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ЧастичнаяПоставка</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ПрикрепленОригиналВДО</dcsset:field>
+								</dcsset:item>
+							</dcsset:selection>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">СостояниеСогласования</dcsset:left>
+									<dcsset:comparisonType>InList</dcsset:comparisonType>
+									<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.СтатусыДокументов.Утверждено</dcsset:right>
+									<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.СтатусыДокументов.УтвержденоЗаВсех</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>ЦветФона</dcscor:parameter>
+									<dcscor:value xsi:type="v8ui:Color">#C5FFB9</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:selection>
+								<dcsset:item>
+									<dcsset:field>Дата</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Номер</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Ссылка</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Валюта</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ВидОперации</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ДатаДоговора</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ДатаПоДаннымПоставщика</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Комменатрий</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Контрагент</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>НомерДоговора</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>НомерПоДаннымПоставщика</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Организация</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Ответственный</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ПериодПланированияМакс</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ПериодПланированияМин</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>СозданЗаказПоставщику</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>СозданоПТУ</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>СуммаДокумента</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ЧастичнаяПоставка</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ПрикрепленОригиналВДО</dcsset:field>
+								</dcsset:item>
+							</dcsset:selection>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">СостояниеСогласования</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.СтатусыДокументов.Отклонено</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>ЦветФона</dcscor:parameter>
+									<dcscor:value xsi:type="v8ui:Color">#FFCBCB</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+		<Attribute name="ОтборОрганизация" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Организация</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.Организации</v8:Type>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ЗаявкаНаОплату" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заявка на оплату</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заявка на оплату</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаявкаНаОплату</Action>
+		</Command>
+		<Command name="ЗаданиеНаОтгрузку" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Задание на отгрузку</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Задание на отгрузку</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаданиеНаОтгрузку</Action>
+		</Command>
+	</Commands>
+	<CommandInterface>
+		<CommandBar>
+			<Item>
+				<Command>CommonCommand.ИнтеграцияС1СДокументооборотСоздатьБизнесПроцесс</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormCommandBarCreateBasedOn</CommandGroup>
+				<Index>3</Index>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>CommonCommand.ИнтеграцияС1СДокументооборотСоздатьПисьмо</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormCommandBarCreateBasedOn</CommandGroup>
+				<Index>2</Index>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>Document.итВнутригрупповоеПеремещение.StandardCommand.CreateBasedOn</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormCommandBarCreateBasedOn</CommandGroup>
+				<Index>1</Index>
+				<DefaultVisible>false</DefaultVisible>
+			</Item>
+			<Item>
+				<Command>Document.ит_АктВходногоКонтроля.StandardCommand.CreateBasedOn</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormCommandBarCreateBasedOn</CommandGroup>
+			</Item>
+			<Item>
+				<Command>Document.ит_ЗаданиеНаОтгрузку.StandardCommand.CreateBasedOn</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormCommandBarCreateBasedOn</CommandGroup>
+				<Index>4</Index>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>Document.ЗаказПоставщику.StandardCommand.CreateBasedOn</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormCommandBarCreateBasedOn</CommandGroup>
+				<Index>5</Index>
+			</Item>
+			<Item>
+				<Command>Form.Command.ЗаданиеНаОтгрузку</Command>
+				<Type>Added</Type>
+				<CommandGroup>FormCommandBarCreateBasedOn</CommandGroup>
+				<Index>6</Index>
+				<DefaultVisible>false</DefaultVisible>
+			</Item>
+		</CommandBar>
+	</CommandInterface>
+</Form>

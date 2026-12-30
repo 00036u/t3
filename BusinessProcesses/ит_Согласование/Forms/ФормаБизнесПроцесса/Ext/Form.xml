@@ -1,0 +1,205 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаОбновить" id="74">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.Обновить</CommandName>
+				<ExtendedTooltip name="ФормаОбновитьРасширеннаяПодсказка" id="75"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Номер" id="1">
+			<DataPath>Объект.Number</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="3"/>
+		</InputField>
+		<InputField name="Дата" id="4">
+			<DataPath>Объект.Date</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ДатаКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="6"/>
+		</InputField>
+		<InputField name="ВедущаяЗадача" id="7">
+			<DataPath>Объект.HeadTask</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ВедущаяЗадачаКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="ВедущаяЗадачаРасширеннаяПодсказка" id="9"/>
+		</InputField>
+		<InputField name="ДокументНаСогласование" id="10">
+			<DataPath>Объект.ДокументНаСогласование</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ДокументНаСогласованиеКонтекстноеМеню" id="11"/>
+			<ExtendedTooltip name="ДокументНаСогласованиеРасширеннаяПодсказка" id="12"/>
+		</InputField>
+		<InputField name="Инициатор" id="13">
+			<DataPath>Объект.Инициатор</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ИнициаторКонтекстноеМеню" id="14"/>
+			<ExtendedTooltip name="ИнициаторРасширеннаяПодсказка" id="15"/>
+		</InputField>
+		<InputField name="КонтрольныйСрок" id="16">
+			<DataPath>Объект.КонтрольныйСрок</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="КонтрольныйСрокКонтекстноеМеню" id="17"/>
+			<ExtendedTooltip name="КонтрольныйСрокРасширеннаяПодсказка" id="18"/>
+		</InputField>
+		<CheckBoxField name="Важно" id="19">
+			<DataPath>Объект.Важно</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="ВажноКонтекстноеМеню" id="20"/>
+			<ExtendedTooltip name="ВажноРасширеннаяПодсказка" id="21"/>
+		</CheckBoxField>
+		<CheckBoxField name="Согласовано" id="22">
+			<DataPath>Объект.Согласовано</DataPath>
+			<Enabled>false</Enabled>
+			<EditMode>EnterOnInput</EditMode>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="СогласованоКонтекстноеМеню" id="23"/>
+			<ExtendedTooltip name="СогласованоРасширеннаяПодсказка" id="24"/>
+		</CheckBoxField>
+		<InputField name="Пояснение" id="25">
+			<DataPath>Объект.Пояснение</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ПояснениеКонтекстноеМеню" id="26"/>
+			<ExtendedTooltip name="ПояснениеРасширеннаяПодсказка" id="27"/>
+		</InputField>
+		<Table name="Рецензии" id="28">
+			<Representation>List</Representation>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Объект.Рецензии</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="РецензииКонтекстноеМеню" id="29"/>
+			<AutoCommandBar name="РецензииКоманднаяПанель" id="30"/>
+			<ExtendedTooltip name="РецензииРасширеннаяПодсказка" id="31"/>
+			<SearchStringAddition name="РецензииСтрокаПоиска" id="32">
+				<AdditionSource>
+					<Item>Рецензии</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="РецензииСтрокаПоискаКонтекстноеМеню" id="35"/>
+				<ExtendedTooltip name="РецензииСтрокаПоискаРасширеннаяПодсказка" id="36"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="РецензииСостояниеПросмотра" id="37">
+				<AdditionSource>
+					<Item>Рецензии</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="РецензииСостояниеПросмотраКонтекстноеМеню" id="40"/>
+				<ExtendedTooltip name="РецензииСостояниеПросмотраРасширеннаяПодсказка" id="41"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="РецензииУправлениеПоиском" id="42">
+				<AdditionSource>
+					<Item>Рецензии</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="РецензииУправлениеПоискомКонтекстноеМеню" id="45"/>
+				<ExtendedTooltip name="РецензииУправлениеПоискомРасширеннаяПодсказка" id="46"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<LabelField name="РецензииНомерСтроки" id="47">
+					<DataPath>Объект.Рецензии.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РецензииНомерСтрокиКонтекстноеМеню" id="48"/>
+					<ExtendedTooltip name="РецензииНомерСтрокиРасширеннаяПодсказка" id="49"/>
+				</LabelField>
+				<InputField name="РецензииРецензент" id="50">
+					<DataPath>Объект.Рецензии.Рецензент</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РецензииРецензентКонтекстноеМеню" id="51"/>
+					<ExtendedTooltip name="РецензииРецензентРасширеннаяПодсказка" id="52"/>
+				</InputField>
+				<InputField name="РецензииРольИсполнителя" id="53">
+					<DataPath>Объект.Рецензии.РольИсполнителя</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РецензииРольИсполнителяКонтекстноеМеню" id="54"/>
+					<ExtendedTooltip name="РецензииРольИсполнителяРасширеннаяПодсказка" id="55"/>
+				</InputField>
+				<InputField name="РецензииПодразделение" id="56">
+					<DataPath>Объект.Рецензии.Подразделение</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РецензииПодразделениеКонтекстноеМеню" id="57"/>
+					<ExtendedTooltip name="РецензииПодразделениеРасширеннаяПодсказка" id="58"/>
+				</InputField>
+				<InputField name="РецензииРецензия" id="59">
+					<DataPath>Объект.Рецензии.Рецензия</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РецензииРецензияКонтекстноеМеню" id="60"/>
+					<ExtendedTooltip name="РецензииРецензияРасширеннаяПодсказка" id="61"/>
+				</InputField>
+				<CheckBoxField name="РецензииСогласовано" id="62">
+					<DataPath>Объект.Рецензии.Согласовано</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="РецензииСогласованоКонтекстноеМеню" id="63"/>
+					<ExtendedTooltip name="РецензииСогласованоРасширеннаяПодсказка" id="64"/>
+				</CheckBoxField>
+			</ChildItems>
+		</Table>
+		<CheckBoxField name="Стартован" id="65">
+			<DataPath>Объект.Started</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="СтартованКонтекстноеМеню" id="66"/>
+			<ExtendedTooltip name="СтартованРасширеннаяПодсказка" id="67"/>
+		</CheckBoxField>
+		<CheckBoxField name="Завершен" id="68">
+			<DataPath>Объект.Completed</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="ЗавершенКонтекстноеМеню" id="69"/>
+			<ExtendedTooltip name="ЗавершенРасширеннаяПодсказка" id="70"/>
+		</CheckBoxField>
+		<GraphicalSchemaField name="Маршрут" id="71">
+			<DataPath>Маршрут</DataPath>
+			<ContextMenu name="МаршрутКонтекстноеМеню" id="72"/>
+			<ExtendedTooltip name="МаршрутРасширеннаяПодсказка" id="73"/>
+		</GraphicalSchemaField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:BusinessProcessObject.ит_Согласование</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="Маршрут" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Маршрут</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type xmlns:d5p1="http://v8.1c.ru/8.2/data/graphscheme">d5p1:FlowchartContextType</v8:Type>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="Обновить" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Обновить</Action>
+		</Command>
+	</Commands>
+</Form>

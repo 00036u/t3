@@ -1,0 +1,785 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Корректировки консолидированной доп.потребности</v8:content>
+		</v8:item>
+	</Title>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаКнопка3" id="64">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ДобавитьНовуюСтроку</CommandName>
+				<ExtendedTooltip name="ФормаКнопка3РасширеннаяПодсказка" id="65"/>
+			</Button>
+			<Button name="ФормаКнопка1" id="60">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ПересчитатьИтоги</CommandName>
+				<ExtendedTooltip name="ФормаКнопка1РасширеннаяПодсказка" id="61"/>
+			</Button>
+			<Button name="ФормаКнопка2" id="62">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.СоздатьКорректировки</CommandName>
+				<ExtendedTooltip name="ФормаКнопка2РасширеннаяПодсказка" id="63"/>
+			</Button>
+			<Popup name="ФормаГруппа1" id="72">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Промежуточные данные</v8:content>
+					</v8:item>
+				</Title>
+				<ExtendedTooltip name="ФормаГруппа1РасширеннаяПодсказка" id="73"/>
+				<ChildItems>
+					<Button name="ФормаКнопка4" id="74">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.Сохранить</CommandName>
+						<ExtendedTooltip name="ФормаКнопка4РасширеннаяПодсказка" id="75"/>
+					</Button>
+					<Button name="ФормаКнопка5" id="76">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.Восстановить</CommandName>
+						<ExtendedTooltip name="ФормаКнопка5РасширеннаяПодсказка" id="77"/>
+					</Button>
+				</ChildItems>
+			</Popup>
+			<Button name="ФормаОтправитьНаРасценку" id="78">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ОтправитьНаРасценку</CommandName>
+				<ExtendedTooltip name="ФормаОтправитьНаРасценкуРасширеннаяПодсказка" id="79"/>
+			</Button>
+			<Button name="ФормаОбновитьЦены" id="80">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ОбновитьЦены</CommandName>
+				<ExtendedTooltip name="ФормаОбновитьЦеныРасширеннаяПодсказка" id="81"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<Table name="ТЗ" id="1">
+			<Representation>Tree</Representation>
+			<Footer>true</Footer>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<DataPath>ТЗ</DataPath>
+			<ContextMenu name="ТЗКонтекстноеМеню" id="2"/>
+			<AutoCommandBar name="ТЗКоманднаяПанель" id="3">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
+			<ExtendedTooltip name="ТЗРасширеннаяПодсказка" id="4"/>
+			<SearchStringAddition name="ТЗСтрокаПоиска" id="5">
+				<AdditionSource>
+					<Item>ТЗ</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ТЗСтрокаПоискаКонтекстноеМеню" id="6"/>
+				<ExtendedTooltip name="ТЗСтрокаПоискаРасширеннаяПодсказка" id="7"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ТЗСостояниеПросмотра" id="8">
+				<AdditionSource>
+					<Item>ТЗ</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ТЗСостояниеПросмотраКонтекстноеМеню" id="9"/>
+				<ExtendedTooltip name="ТЗСостояниеПросмотраРасширеннаяПодсказка" id="10"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ТЗУправлениеПоиском" id="11">
+				<AdditionSource>
+					<Item>ТЗ</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ТЗУправлениеПоискомКонтекстноеМеню" id="12"/>
+				<ExtendedTooltip name="ТЗУправлениеПоискомРасширеннаяПодсказка" id="13"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="OnEditEnd">ТЗПриОкончанииРедактирования</Event>
+				<Event name="BeforeRowChange">ТЗПередНачаломИзменения</Event>
+				<Event name="OnStartEdit">ТЗПриНачалеРедактирования</Event>
+				<Event name="OnActivateCell">ТЗПриАктивизацииЯчейки</Event>
+				<Event name="OnChange">ТЗПриИзменении</Event>
+			</Events>
+			<ChildItems>
+				<InputField name="ТЗПодразделениеОрганизации" id="17">
+					<DataPath>ТЗ.ПодразделениеОрганизации</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ТЗПодразделениеОрганизацииКонтекстноеМеню" id="18"/>
+					<ExtendedTooltip name="ТЗПодразделениеОрганизацииРасширеннаяПодсказка" id="19"/>
+				</InputField>
+				<InputField name="ТЗНоменклатура" id="14">
+					<DataPath>ТЗ.Номенклатура</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ТЗНоменклатураКонтекстноеМеню" id="15"/>
+					<ExtendedTooltip name="ТЗНоменклатураРасширеннаяПодсказка" id="16"/>
+				</InputField>
+				<InputField name="ТЗХарактеристика" id="82">
+					<DataPath>ТЗ.ХарактеристикаНоменклатуры</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ТЗХарактеристикаКонтекстноеМеню" id="83"/>
+					<ExtendedTooltip name="ТЗХарактеристикаРасширеннаяПодсказка" id="84"/>
+				</InputField>
+				<InputField name="ТЗСтатьяОборотов" id="20">
+					<DataPath>ТЗ.СтатьяОборотов</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ТЗСтатьяОборотовКонтекстноеМеню" id="21"/>
+					<ExtendedTooltip name="ТЗСтатьяОборотовРасширеннаяПодсказка" id="22"/>
+				</InputField>
+				<InputField name="ТЗЕдиницаИзмерения" id="69">
+					<DataPath>ТЗ.ЕдиницаИзмерения</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<Width>5</Width>
+					<MaxWidth>3</MaxWidth>
+					<ContextMenu name="ТЗЕдиницаИзмеренияКонтекстноеМеню" id="70"/>
+					<ExtendedTooltip name="ТЗЕдиницаИзмеренияРасширеннаяПодсказка" id="71"/>
+				</InputField>
+				<InputField name="ТЗКоличество" id="26">
+					<DataPath>ТЗ.Количество</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ТЗКоличествоКонтекстноеМеню" id="27"/>
+					<ExtendedTooltip name="ТЗКоличествоРасширеннаяПодсказка" id="28"/>
+				</InputField>
+				<InputField name="ТЗКоэффициент" id="29">
+					<DataPath>ТЗ.Коэффициент</DataPath>
+					<Visible>false</Visible>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ТЗКоэффициентКонтекстноеМеню" id="30"/>
+					<ExtendedTooltip name="ТЗКоэффициентРасширеннаяПодсказка" id="31"/>
+				</InputField>
+				<InputField name="ТЗЦена" id="35">
+					<DataPath>ТЗ.Цена</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ТЗЦенаКонтекстноеМеню" id="36"/>
+					<ExtendedTooltip name="ТЗЦенаРасширеннаяПодсказка" id="37"/>
+				</InputField>
+				<InputField name="ТЗСумма" id="32">
+					<DataPath>ТЗ.Сумма</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<FooterFont ref="style:NormalTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+					<FooterHorizontalAlign>Right</FooterHorizontalAlign>
+					<ContextMenu name="ТЗСуммаКонтекстноеМеню" id="33"/>
+					<ExtendedTooltip name="ТЗСуммаРасширеннаяПодсказка" id="34"/>
+				</InputField>
+				<ColumnGroup name="ТЗГруппаМинус" id="56">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Минус</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ТЗГруппа минус</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Horizontal</Group>
+					<ShowInHeader>true</ShowInHeader>
+					<HeaderHorizontalAlign>Center</HeaderHorizontalAlign>
+					<ExtendedTooltip name="ТЗГруппаМинусРасширеннаяПодсказка" id="57"/>
+					<ChildItems>
+						<InputField name="ТЗКоличествоМинус" id="38">
+							<DataPath>ТЗ.КоличествоМинус</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Количество</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТЗКоличествоМинусКонтекстноеМеню" id="39"/>
+							<ExtendedTooltip name="ТЗКоличествоМинусРасширеннаяПодсказка" id="40"/>
+							<Events>
+								<Event name="OnChange">ТЗКоличествоМинусПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="ТЗСуммаМинус" id="41">
+							<DataPath>ТЗ.СуммаМинус</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Сумма</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<FooterFont ref="style:NormalTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+							<FooterHorizontalAlign>Right</FooterHorizontalAlign>
+							<ContextMenu name="ТЗСуммаМинусКонтекстноеМеню" id="42"/>
+							<ExtendedTooltip name="ТЗСуммаМинусРасширеннаяПодсказка" id="43"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="ТЗГруппаПлюс" id="58">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Плюс</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ТЗГруппа плюс</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Horizontal</Group>
+					<ShowInHeader>true</ShowInHeader>
+					<HeaderHorizontalAlign>Center</HeaderHorizontalAlign>
+					<ExtendedTooltip name="ТЗГруппаПлюсРасширеннаяПодсказка" id="59"/>
+					<ChildItems>
+						<InputField name="ТЗКоличествоПлюс" id="44">
+							<DataPath>ТЗ.КоличествоПлюс</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Количество</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТЗКоличествоПлюсКонтекстноеМеню" id="45"/>
+							<ExtendedTooltip name="ТЗКоличествоПлюсРасширеннаяПодсказка" id="46"/>
+							<Events>
+								<Event name="OnChange">ТЗКоличествоПлюсПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="ТЗЦенаПлюс" id="47">
+							<DataPath>ТЗ.ЦенаПлюс</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Цена</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТЗЦенаПлюсКонтекстноеМеню" id="48"/>
+							<ExtendedTooltip name="ТЗЦенаПлюсРасширеннаяПодсказка" id="49"/>
+							<Events>
+								<Event name="OnChange">ТЗЦенаПлюсПриИзменении</Event>
+								<Event name="EditTextChange">ТЗЦенаПлюсИзменениеТекстаРедактирования</Event>
+								<Event name="TextEditEnd">ТЗЦенаПлюсОкончаниеВводаТекста</Event>
+							</Events>
+						</InputField>
+						<InputField name="ТЗСуммаПлюс" id="50">
+							<DataPath>ТЗ.СуммаПлюс</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Сумма</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<FooterFont ref="style:NormalTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+							<FooterHorizontalAlign>Right</FooterHorizontalAlign>
+							<ContextMenu name="ТЗСуммаПлюсКонтекстноеМеню" id="51"/>
+							<ExtendedTooltip name="ТЗСуммаПлюсРасширеннаяПодсказка" id="52"/>
+							<Events>
+								<Event name="OnChange">ТЗСуммаПлюсПриИзменении</Event>
+							</Events>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<InputField name="ТЗСуммаИтого" id="53">
+					<DataPath>ТЗ.СуммаИтого</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<FooterFont ref="style:NormalTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+					<FooterHorizontalAlign>Right</FooterHorizontalAlign>
+					<ContextMenu name="ТЗСуммаИтогоКонтекстноеМеню" id="54"/>
+					<ExtendedTooltip name="ТЗСуммаИтогоРасширеннаяПодсказка" id="55"/>
+				</InputField>
+				<InputField name="ТЗСтатус" id="66">
+					<DataPath>ТЗ.Статус</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ТЗСтатусКонтекстноеМеню" id="67"/>
+					<ExtendedTooltip name="ТЗСтатусРасширеннаяПодсказка" id="68"/>
+				</InputField>
+				<InputField name="ТЗВнутреннийЗаказ" id="23">
+					<DataPath>ТЗ.ВнутреннийЗаказ</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ТЗВнутреннийЗаказКонтекстноеМеню" id="24"/>
+					<ExtendedTooltip name="ТЗВнутреннийЗаказРасширеннаяПодсказка" id="25"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="ТЗ" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ТЗ</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTree</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Номенклатура" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Номенклатура</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Номенклатура</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ПодразделениеОрганизации" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Подразделение организации</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ПодразделенияОрганизаций</v8:Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="СтатьяОборотов" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Статья оборотов</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ит_СтатьиОборотовПоБюджетам</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ВнутреннийЗаказ" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Внутренний заказ</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:DocumentRef.ВнутреннийЗаказ</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Количество" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Количество</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>3</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="Коэффициент" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Коэффициент</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>3</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="Сумма" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сумма</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>2</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="Цена" id="8">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Цена</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>2</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="КоличествоМинус" id="9">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Количество минус</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>2</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="СуммаМинус" id="10">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сумма минус</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>2</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="КоличествоПлюс" id="11">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Количество плюс</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>2</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ЦенаПлюс" id="12">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Цена плюс</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>2</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="СуммаПлюс" id="13">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сумма плюс</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>2</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="СуммаИтого" id="14">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сумма итого</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>2</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ДокументКорректировки" id="15">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Документ корректировки</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:DocumentRef.КорректировкаВнутреннегоЗаказа</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Статус" id="16">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Статус</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ит_СтатусыИсполненияПланаЗакупок</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ЕдиницаИзмерения" id="17">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Единица измерения</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ЕдиницыИзмерения</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ХарактеристикаНоменклатуры" id="18">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Характеристика</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ХарактеристикиНоменклатуры</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="БюджетСсылка" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Бюджет ссылка</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DocumentRef.ит_ЗаявкаНаОперацию</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="СписокУзлов" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Список узлов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Номенклатура" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Номенклатура</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Номенклатура</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Подразделение" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Подразделение</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ПодразделенияОрганизаций</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ТЗСумма</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ТЗСуммаМинус</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ТЗСуммаПлюс</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ТЗСуммаИтого</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ТЗ.Номенклатура</dcsset:left>
+							<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ТЗ.ПодразделениеОрганизации</dcsset:left>
+							<dcsset:comparisonType>NotContains</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:string">Новый</dcsset:right>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Шрифт</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Font" ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+	<Commands>
+		<Command name="ПересчитатьИтоги" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Пересчитать итоги</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Пересчитать итоги</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПересчитатьИтоги1</Action>
+		</Command>
+		<Command name="СоздатьКорректировки" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать корректировки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать корректировки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СоздатьКорректировки</Action>
+		</Command>
+		<Command name="ДобавитьНовуюСтроку" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Добавить новую строку</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Добавить новую строку</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ДобавитьНовуюСтроку</Action>
+		</Command>
+		<Command name="Сохранить" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить промежуточные результаты</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Сохранить</Action>
+		</Command>
+		<Command name="Восстановить" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Восстановить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Восстановить промежуточные результаты</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Восстановить</Action>
+		</Command>
+		<Command name="ОтправитьНаРасценку" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отправить на расценку</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отправить на расценку</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОтправитьНаРасценку</Action>
+		</Command>
+		<Command name="ОбновитьЦены" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить цены</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить цены</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОбновитьЦены</Action>
+		</Command>
+	</Commands>
+	<Parameters>
+		<Parameter name="ТекДокумент">
+			<Type>
+				<v8:Type>cfg:DocumentRef.ит_ЗаявкаНаОперацию</v8:Type>
+			</Type>
+		</Parameter>
+	</Parameters>
+</Form>

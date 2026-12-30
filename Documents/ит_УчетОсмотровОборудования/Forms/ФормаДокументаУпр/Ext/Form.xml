@@ -1,0 +1,581 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Учет осмотров оборудования</v8:content>
+		</v8:item>
+	</Title>
+	<AutoTitle>false</AutoTitle>
+	<CommandSet>
+		<ExcludedCommand>Post</ExcludedCommand>
+	</CommandSet>
+	<ShowTitle>false</ShowTitle>
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаСкрытьЛишнее" id="124">
+				<Type>CommandBarButton</Type>
+				<Representation>PictureAndText</Representation>
+				<CommandName>Form.Command.ШапкаВидимость</CommandName>
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Скрыть шапку</v8:content>
+					</v8:item>
+				</Title>
+				<ExtendedTooltip name="ФормаСкрытьЛишнееРасширеннаяПодсказка" id="125"/>
+			</Button>
+			<Button name="ФормаУзлыОборудованияВидимость" id="131">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.УзлыОборудованияВидимость</CommandName>
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Скрыть узлы</v8:content>
+					</v8:item>
+				</Title>
+				<ExtendedTooltip name="ФормаУзлыОборудованияВидимостьРасширеннаяПодсказка" id="132"/>
+			</Button>
+			<Button name="ФормаЗамечанияВидимость" id="133">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ЗамечанияВидимость</CommandName>
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Скрыть замечания</v8:content>
+					</v8:item>
+				</Title>
+				<ExtendedTooltip name="ФормаЗамечанияВидимостьРасширеннаяПодсказка" id="134"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="OnClose">ПриЗакрытии</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Группа1" id="111">
+			<Group>AlwaysHorizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="112"/>
+			<ChildItems>
+				<UsualGroup name="Группа4" id="120">
+					<Group>AlwaysHorizontal</Group>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа4РасширеннаяПодсказка" id="121"/>
+					<ChildItems>
+						<InputField name="Номер" id="1">
+							<DataPath>Объект.Number</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+							<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="3"/>
+						</InputField>
+						<InputField name="Дата" id="4">
+							<DataPath>Объект.Date</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ДатаКонтекстноеМеню" id="5"/>
+							<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="6"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<InputField name="Должность" id="10">
+					<DataPath>Объект.Должность</DataPath>
+					<Visible>false</Visible>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДолжностьКонтекстноеМеню" id="11"/>
+					<ExtendedTooltip name="ДолжностьРасширеннаяПодсказка" id="12"/>
+				</InputField>
+				<UsualGroup name="Группа5" id="122">
+					<Group>Vertical</Group>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа5РасширеннаяПодсказка" id="123"/>
+					<ChildItems>
+						<InputField name="ОбъектОсмотра" id="13">
+							<DataPath>Объект.ОбъектОсмотра</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ОбъектОсмотраКонтекстноеМеню" id="14"/>
+							<ExtendedTooltip name="ОбъектОсмотраРасширеннаяПодсказка" id="15"/>
+							<Events>
+								<Event name="OnChange">ОбъектОсмотраПриИзменении</Event>
+								<Event name="Clearing">ОбъектОсмотраОчистка</Event>
+								<Event name="ChoiceProcessing">ОбъектОсмотраОбработкаВыбора</Event>
+							</Events>
+						</InputField>
+						<UsualGroup name="Группа6" id="135">
+							<Group>AlwaysHorizontal</Group>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа6РасширеннаяПодсказка" id="136"/>
+							<ChildItems>
+								<InputField name="ВидОсмотра" id="117">
+									<DataPath>Объект.ВидОсмотра</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<ContextMenu name="ВидОсмотраКонтекстноеМеню" id="118"/>
+									<ExtendedTooltip name="ВидОсмотраРасширеннаяПодсказка" id="119"/>
+								</InputField>
+								<Button name="ИзменитьВидОсмотра" id="137">
+									<Type>UsualButton</Type>
+									<CommandName>Form.Command.ИзменитьВидОсмотра</CommandName>
+									<ExtendedTooltip name="ИзменитьВидОсмотраРасширеннаяПодсказка" id="138"/>
+								</Button>
+							</ChildItems>
+						</UsualGroup>
+						<InputField name="Ответственный" id="7">
+							<DataPath>Объект.Ответственный</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ОтветственныйКонтекстноеМеню" id="8"/>
+							<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="9"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Группа2" id="113">
+			<Group>AlwaysHorizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="114"/>
+			<ChildItems>
+				<UsualGroup name="Группа3" id="115">
+					<Group>Vertical</Group>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="116"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаОсмотрыОборудования" id="18">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Узлы оборудования</v8:content>
+								</v8:item>
+							</Title>
+							<Group>Vertical</Group>
+							<Representation>None</Representation>
+							<ExtendedTooltip name="ГруппаОсмотрыОборудованияРасширеннаяПодсказка" id="19"/>
+							<ChildItems>
+								<Table name="УзлыОборудования" id="20">
+									<Representation>List</Representation>
+									<AutoInsertNewRow>true</AutoInsertNewRow>
+									<EnableStartDrag>true</EnableStartDrag>
+									<EnableDrag>true</EnableDrag>
+									<DataPath>Объект.УзлыОборудования</DataPath>
+									<RowFilter xsi:nil="true"/>
+									<ContextMenu name="УзлыОборудованияКонтекстноеМеню" id="21"/>
+									<AutoCommandBar name="УзлыОборудованияКоманднаяПанель" id="22">
+										<Autofill>false</Autofill>
+										<ChildItems>
+											<Button name="УзлыОборудованияПрочитатьМеткуУзла" id="126">
+												<Type>CommandBarButton</Type>
+												<Representation>PictureAndText</Representation>
+												<CommandName>Form.Command.ПрочитатьМеткуУзла</CommandName>
+												<Picture>
+													<xr:Ref>CommonPicture.ТОТерминалСбораДанных16</xr:Ref>
+													<xr:LoadTransparent>true</xr:LoadTransparent>
+												</Picture>
+												<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+												<ExtendedTooltip name="УзлыОборудованияПрочитатьМеткуУзлаРасширеннаяПодсказка" id="127"/>
+											</Button>
+										</ChildItems>
+									</AutoCommandBar>
+									<ExtendedTooltip name="УзлыОборудованияРасширеннаяПодсказка" id="23"/>
+									<SearchStringAddition name="УзлыОборудованияСтрокаПоиска" id="24">
+										<AdditionSource>
+											<Item>УзлыОборудования</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="УзлыОборудованияСтрокаПоискаКонтекстноеМеню" id="25"/>
+										<ExtendedTooltip name="УзлыОборудованияСтрокаПоискаРасширеннаяПодсказка" id="26"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="УзлыОборудованияСостояниеПросмотра" id="27">
+										<AdditionSource>
+											<Item>УзлыОборудования</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="УзлыОборудованияСостояниеПросмотраКонтекстноеМеню" id="28"/>
+										<ExtendedTooltip name="УзлыОборудованияСостояниеПросмотраРасширеннаяПодсказка" id="29"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="УзлыОборудованияУправлениеПоиском" id="30">
+										<AdditionSource>
+											<Item>УзлыОборудования</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="УзлыОборудованияУправлениеПоискомКонтекстноеМеню" id="31"/>
+										<ExtendedTooltip name="УзлыОборудованияУправлениеПоискомРасширеннаяПодсказка" id="32"/>
+									</SearchControlAddition>
+									<Events>
+										<Event name="OnEditEnd">УзлыОборудованияПриОкончанииРедактирования</Event>
+										<Event name="BeforeAddRow">УзлыОборудованияПередНачаломДобавления</Event>
+										<Event name="BeforeDeleteRow">УзлыОборудованияПередУдалением</Event>
+										<Event name="BeforeEditEnd">УзлыОборудованияПередОкончаниемРедактирования</Event>
+										<Event name="OnActivateRow">УзлыОборудованияПриАктивизацииСтроки</Event>
+									</Events>
+									<ChildItems>
+										<LabelField name="ОсмотрыОборудованияНомерСтроки" id="33">
+											<DataPath>Объект.УзлыОборудования.LineNumber</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ОсмотрыОборудованияНомерСтрокиКонтекстноеМеню" id="34"/>
+											<ExtendedTooltip name="ОсмотрыОборудованияНомерСтрокиРасширеннаяПодсказка" id="35"/>
+										</LabelField>
+										<InputField name="ОсмотрыОборудованияID" id="36">
+											<DataPath>Объект.УзлыОборудования.ID</DataPath>
+											<Visible>false</Visible>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ОсмотрыОборудованияIDКонтекстноеМеню" id="37"/>
+											<ExtendedTooltip name="ОсмотрыОборудованияIDРасширеннаяПодсказка" id="38"/>
+										</InputField>
+										<CheckBoxField name="ОсмотрыОборудованияДобавленВручную" id="39">
+											<DataPath>Объект.УзлыОборудования.ДобавленВручную</DataPath>
+											<Visible>false</Visible>
+											<EditMode>EnterOnInput</EditMode>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ОсмотрыОборудованияДобавленВручнуюКонтекстноеМеню" id="40"/>
+											<ExtendedTooltip name="ОсмотрыОборудованияДобавленВручнуюРасширеннаяПодсказка" id="41"/>
+										</CheckBoxField>
+										<InputField name="ОсмотрыОборудованияУзелОсмотра" id="42">
+											<DataPath>Объект.УзлыОборудования.УзелОсмотра</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ОсмотрыОборудованияУзелОсмотраКонтекстноеМеню" id="43"/>
+											<ExtendedTooltip name="ОсмотрыОборудованияУзелОсмотраРасширеннаяПодсказка" id="44"/>
+											<Events>
+												<Event name="StartChoice">ОсмотрыОборудованияУзелОсмотраНачалоВыбора</Event>
+											</Events>
+										</InputField>
+									</ChildItems>
+								</Table>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаЗамечания" id="81">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Замечания</v8:content>
+								</v8:item>
+							</Title>
+							<Group>Vertical</Group>
+							<Representation>None</Representation>
+							<ExtendedTooltip name="ГруппаЗамечанияРасширеннаяПодсказка" id="82"/>
+							<ChildItems>
+								<Table name="Замечания" id="83">
+									<Representation>List</Representation>
+									<AutoInsertNewRow>true</AutoInsertNewRow>
+									<EnableStartDrag>true</EnableStartDrag>
+									<EnableDrag>true</EnableDrag>
+									<DataPath>Объект.Замечания</DataPath>
+									<RowFilter xsi:nil="true"/>
+									<ContextMenu name="ЗамечанияКонтекстноеМеню" id="84"/>
+									<AutoCommandBar name="ЗамечанияКоманднаяПанель" id="85"/>
+									<ExtendedTooltip name="ЗамечанияРасширеннаяПодсказка" id="86"/>
+									<SearchStringAddition name="ЗамечанияСтрокаПоиска" id="87">
+										<AdditionSource>
+											<Item>Замечания</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ЗамечанияСтрокаПоискаКонтекстноеМеню" id="88"/>
+										<ExtendedTooltip name="ЗамечанияСтрокаПоискаРасширеннаяПодсказка" id="89"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="ЗамечанияСостояниеПросмотра" id="90">
+										<AdditionSource>
+											<Item>Замечания</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ЗамечанияСостояниеПросмотраКонтекстноеМеню" id="91"/>
+										<ExtendedTooltip name="ЗамечанияСостояниеПросмотраРасширеннаяПодсказка" id="92"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="ЗамечанияУправлениеПоиском" id="93">
+										<AdditionSource>
+											<Item>Замечания</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="ЗамечанияУправлениеПоискомКонтекстноеМеню" id="94"/>
+										<ExtendedTooltip name="ЗамечанияУправлениеПоискомРасширеннаяПодсказка" id="95"/>
+									</SearchControlAddition>
+									<Events>
+										<Event name="BeforeAddRow">ЗамечанияПередНачаломДобавления</Event>
+										<Event name="BeforeEditEnd">ЗамечанияПередОкончаниемРедактирования</Event>
+									</Events>
+									<ChildItems>
+										<LabelField name="ЗамечанияНомерСтроки" id="96">
+											<DataPath>Объект.Замечания.LineNumber</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ЗамечанияНомерСтрокиКонтекстноеМеню" id="97"/>
+											<ExtendedTooltip name="ЗамечанияНомерСтрокиРасширеннаяПодсказка" id="98"/>
+										</LabelField>
+										<InputField name="ЗамечанияОсмотрыОборудования_ID" id="99">
+											<DataPath>Объект.Замечания.УзлыОборудования_ID</DataPath>
+											<Visible>false</Visible>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ЗамечанияОсмотрыОборудования_IDКонтекстноеМеню" id="100"/>
+											<ExtendedTooltip name="ЗамечанияОсмотрыОборудования_IDРасширеннаяПодсказка" id="101"/>
+										</InputField>
+										<InputField name="ЗамечанияОперацииОсмотра_ID" id="102">
+											<DataPath>Объект.Замечания.ОперацииОсмотра_ID</DataPath>
+											<Visible>false</Visible>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ЗамечанияОперацииОсмотра_IDКонтекстноеМеню" id="103"/>
+											<ExtendedTooltip name="ЗамечанияОперацииОсмотра_IDРасширеннаяПодсказка" id="104"/>
+										</InputField>
+										<InputField name="ЗамечанияID" id="105">
+											<DataPath>Объект.Замечания.ID</DataPath>
+											<Visible>false</Visible>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ЗамечанияIDКонтекстноеМеню" id="106"/>
+											<ExtendedTooltip name="ЗамечанияIDРасширеннаяПодсказка" id="107"/>
+										</InputField>
+										<InputField name="ЗамечанияЗамечание" id="108">
+											<DataPath>Объект.Замечания.Замечание</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ЗамечанияЗамечаниеКонтекстноеМеню" id="109"/>
+											<ExtendedTooltip name="ЗамечанияЗамечаниеРасширеннаяПодсказка" id="110"/>
+										</InputField>
+									</ChildItems>
+								</Table>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ГруппаОперацииОсмотра" id="45">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Операции осмотра</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<Representation>None</Representation>
+					<ExtendedTooltip name="ГруппаОперацииОсмотраРасширеннаяПодсказка" id="46"/>
+					<ChildItems>
+						<Table name="ОперацииОсмотра" id="47">
+							<Representation>List</Representation>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>Объект.ОперацииОсмотра</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ОперацииОсмотраКонтекстноеМеню" id="48"/>
+							<AutoCommandBar name="ОперацииОсмотраКоманднаяПанель" id="49">
+								<Autofill>false</Autofill>
+							</AutoCommandBar>
+							<ExtendedTooltip name="ОперацииОсмотраРасширеннаяПодсказка" id="50"/>
+							<SearchStringAddition name="ОперацииОсмотраСтрокаПоиска" id="51">
+								<AdditionSource>
+									<Item>ОперацииОсмотра</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ОперацииОсмотраСтрокаПоискаКонтекстноеМеню" id="52"/>
+								<ExtendedTooltip name="ОперацииОсмотраСтрокаПоискаРасширеннаяПодсказка" id="53"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ОперацииОсмотраСостояниеПросмотра" id="54">
+								<AdditionSource>
+									<Item>ОперацииОсмотра</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ОперацииОсмотраСостояниеПросмотраКонтекстноеМеню" id="55"/>
+								<ExtendedTooltip name="ОперацииОсмотраСостояниеПросмотраРасширеннаяПодсказка" id="56"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ОперацииОсмотраУправлениеПоиском" id="57">
+								<AdditionSource>
+									<Item>ОперацииОсмотра</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ОперацииОсмотраУправлениеПоискомКонтекстноеМеню" id="58"/>
+								<ExtendedTooltip name="ОперацииОсмотраУправлениеПоискомРасширеннаяПодсказка" id="59"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="BeforeAddRow">ОперацииОсмотраПередНачаломДобавления</Event>
+								<Event name="BeforeDeleteRow">ОперацииОсмотраПередУдалением</Event>
+								<Event name="OnActivateRow">ОперацииОсмотраПриАктивизацииСтроки</Event>
+							</Events>
+							<ChildItems>
+								<LabelField name="ОперацииОсмотраНомерСтроки" id="60">
+									<DataPath>Объект.ОперацииОсмотра.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ОперацииОсмотраНомерСтрокиКонтекстноеМеню" id="61"/>
+									<ExtendedTooltip name="ОперацииОсмотраНомерСтрокиРасширеннаяПодсказка" id="62"/>
+								</LabelField>
+								<InputField name="ОперацииОсмотраID" id="63">
+									<DataPath>Объект.ОперацииОсмотра.ID</DataPath>
+									<Visible>false</Visible>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ОперацииОсмотраIDКонтекстноеМеню" id="64"/>
+									<ExtendedTooltip name="ОперацииОсмотраIDРасширеннаяПодсказка" id="65"/>
+								</InputField>
+								<InputField name="ОперацииОсмотраОсмотрыОборудования_ID" id="66">
+									<DataPath>Объект.ОперацииОсмотра.УзлыОборудования_ID</DataPath>
+									<Visible>false</Visible>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ОперацииОсмотраОсмотрыОборудования_IDКонтекстноеМеню" id="67"/>
+									<ExtendedTooltip name="ОперацииОсмотраОсмотрыОборудования_IDРасширеннаяПодсказка" id="68"/>
+								</InputField>
+								<InputField name="ОперацииОсмотраОперация" id="128">
+									<DataPath>Объект.ОперацииОсмотра.Операция</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ОперацииОсмотраОперацияКонтекстноеМеню" id="129"/>
+									<ExtendedTooltip name="ОперацииОсмотраОперацияРасширеннаяПодсказка" id="130"/>
+								</InputField>
+								<CheckBoxField name="ОперацииОсмотраЗамечанияЕсть" id="69">
+									<DataPath>Объект.ОперацииОсмотра.ЗамечанияЕсть</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Есть замечания</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="ОперацииОсмотраЗамечанияЕстьКонтекстноеМеню" id="70"/>
+									<ExtendedTooltip name="ОперацииОсмотраЗамечанияЕстьРасширеннаяПодсказка" id="71"/>
+									<Events>
+										<Event name="OnChange">ОперацииОсмотраЗамечанияЕстьПриИзменении</Event>
+									</Events>
+								</CheckBoxField>
+								<CheckBoxField name="ОперацииОсмотраЗамечанияНет" id="72">
+									<DataPath>Объект.ОперацииОсмотра.ЗамечанияНет</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Нет замечаний</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="ОперацииОсмотраЗамечанияНетКонтекстноеМеню" id="73"/>
+									<ExtendedTooltip name="ОперацииОсмотраЗамечанияНетРасширеннаяПодсказка" id="74"/>
+									<Events>
+										<Event name="OnChange">ОперацииОсмотраЗамечанияНетПриИзменении</Event>
+									</Events>
+								</CheckBoxField>
+								<InputField name="ОперацииОсмотраКомментарий" id="75">
+									<DataPath>Объект.ОперацииОсмотра.Комментарий</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ОперацииОсмотраКомментарийКонтекстноеМеню" id="76"/>
+									<ExtendedTooltip name="ОперацииОсмотраКомментарийРасширеннаяПодсказка" id="77"/>
+								</InputField>
+								<InputField name="ОперацииОсмотраДатаПроверки" id="78">
+									<DataPath>Объект.ОперацииОсмотра.ДатаПроверки</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ОперацииОсмотраДатаПроверкиКонтекстноеМеню" id="79"/>
+									<ExtendedTooltip name="ОперацииОсмотраДатаПроверкиРасширеннаяПодсказка" id="80"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.ит_УчетОсмотровОборудования</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ШапкаВидимость" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ШапкаВидимость</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Управление видимостью реквизитов шапки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ШапкаВидимость</Action>
+		</Command>
+		<Command name="ПрочитатьМеткуУзла" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Считать</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Прочитать метку узла</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПрочитатьМеткуУзла</Action>
+		</Command>
+		<Command name="УзлыОборудованияВидимость" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>УзлыОборудованияВидимость</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Управление видимостью табличной части</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>УзлыОборудованияВидимость</Action>
+		</Command>
+		<Command name="ЗамечанияВидимость" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ЗамечанияВидимость</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Управление видимостью табличной части</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗамечанияВидимость</Action>
+		</Command>
+		<Command name="ИзменитьВидОсмотра" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Изменить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Изменить вид осмотра</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ИзменитьВидОсмотра</Action>
+		</Command>
+	</Commands>
+	<CommandInterface>
+		<NavigationPanel>
+			<Item>
+				<Command>InformationRegister.ит_КонтрольныеСуммыОбъектов.StandardCommand.OpenByValue.Объект</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>InformationRegister.УведомленияПоЭлектроннойПочте.StandardCommand.OpenByValue.Документ</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+		</NavigationPanel>
+	</CommandInterface>
+</Form>

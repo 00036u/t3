@@ -1,0 +1,670 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОстатокКОтгрузке</dataPath>
+			<field>ОстатокКОтгрузке</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Остаток к отгрузке</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОрганизацияСпецификации</dataPath>
+			<field>ОрганизацияСпецификации</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Организация спецификации</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОрганизацияЗадания</dataPath>
+			<field>ОрганизацияЗадания</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Организация задания</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СуммаСпецификации</dataPath>
+			<field>СуммаСпецификации</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сумма спецификации</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Номенклатура</dataPath>
+			<field>Номенклатура</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НоменклатураКод</dataPath>
+			<field>НоменклатураКод</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КоличествоЗадания</dataPath>
+			<field>КоличествоЗадания</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество задания</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЕдиницаИзмерения</dataPath>
+			<field>ЕдиницаИзмерения</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>АдресДоставки</dataPath>
+			<field>АдресДоставки</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЦенаСпецификации</dataPath>
+			<field>ЦенаСпецификации</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Цена спецификации</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЦенаПобедителя</dataPath>
+			<field>ЦенаПобедителя</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КонтрагентВ2В</dataPath>
+			<field>КонтрагентВ2В</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КоличествоФактическое</dataPath>
+			<field>КоличествоФактическое</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество фактическое</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КонтрагентАТИ</dataPath>
+			<field>КонтрагентАТИ</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОбъемПеревозки</dataPath>
+			<field>ОбъемПеревозки</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Объем перевозки</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>АдресОтгрузки</dataPath>
+			<field>АдресОтгрузки</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СуммаЗадания</dataPath>
+			<field>СуммаЗадания</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сумма задания</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КоличествоСпецификации</dataPath>
+			<field>КоличествоСпецификации</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество спецификации</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КонтрагентТракер</dataPath>
+			<field>КонтрагентТракер</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЦенаТракер</dataPath>
+			<field>ЦенаТракер</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЦенаАТИ</dataPath>
+			<field>ЦенаАТИ</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЦенаВ2В</dataPath>
+			<field>ЦенаВ2В</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КонтрагентДЛ</dataPath>
+			<field>КонтрагентДЛ</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЦенаДЛ</dataPath>
+			<field>ЦенаДЛ</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КонтрагентПоставщик</dataPath>
+			<field>КонтрагентПоставщик</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЦенаПоставщик</dataPath>
+			<field>ЦенаПоставщик</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОрганизацияЗаявки</dataPath>
+			<field>ОрганизацияЗаявки</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Организация заявки</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЗаданиеНаОтгрузку</dataPath>
+			<field>ЗаданиеНаОтгрузку</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Задание на отгрузку</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДатаПогрузки</dataPath>
+			<field>ДатаПогрузки</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДатаРазгрузки</dataPath>
+			<field>ДатаРазгрузки</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Статус</dataPath>
+			<field>Статус</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Статус</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ
+	ит_ЗаданиеНаОтгрузкуНоменклатура.Ссылка.Организация КАК ОрганизацияЗадания,
+	ит_ЗаданиеНаОтгрузкуНоменклатура.Номенклатура,
+	ит_ЗаданиеНаОтгрузкуНоменклатура.Номенклатура.Код,
+	ит_ЗаданиеНаОтгрузкуНоменклатура.Количество КАК КоличествоЗадания,
+	ит_ЗаданиеНаОтгрузкуНоменклатура.ЕдиницаИзмерения,
+	ит_СпецификацияПоставщикаНоменклатура.Цена КАК ЦенаСпецификации,
+	ит_ЗаданиеНаОтгрузкуНоменклатура.Количество * ит_СпецификацияПоставщикаНоменклатура.Цена КАК СуммаСпецификации,
+	ит_ЗаданиеНаОтгрузкуНоменклатура.Количество КАК КоличествоФактическое,
+	ит_СпецификацияПоставщикаНоменклатура.Количество - ит_ЗаданиеНаОтгрузкуНоменклатура.Количество КАК ОстатокКОтгрузке,
+	ит_ЗаданиеНаОтгрузкуНоменклатура.ВесМеста КАК ОбъемПеревозки,
+	ит_ЗаданиеНаОтгрузкуНоменклатура.Ссылка.АдресОтгрузки,
+	ит_ЗаданиеНаОтгрузкуНоменклатура.Ссылка.АдресДоставки,
+	ит_ЗаданиеНаОтгрузкуНоменклатура.Сумма КАК СуммаЗадания,
+	ит_СпецификацияПоставщикаНоменклатура.Количество КАК КоличествоСпецификации,
+	ит_СпецификацияПоставщикаНоменклатура.Ссылка.Организация КАК ОрганизацияСпецификации,
+	ит_ЗаданиеНаОтгрузкуНоменклатура.Ссылка
+ПОМЕСТИТЬ втЗаданияНаОтгрузку
+ИЗ
+	Документ.ит_ЗаданиеНаОтгрузку.Номенклатура КАК ит_ЗаданиеНаОтгрузкуНоменклатура
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Документ.ит_СпецификацияПоставщика.Номенклатура КАК ит_СпецификацияПоставщикаНоменклатура
+		ПО ит_ЗаданиеНаОтгрузкуНоменклатура.Номенклатура = ит_СпецификацияПоставщикаНоменклатура.Номенклатура
+			И ит_ЗаданиеНаОтгрузкуНоменклатура.Ссылка.Спецификация = ит_СпецификацияПоставщикаНоменклатура.Ссылка
+			И ит_ЗаданиеНаОтгрузкуНоменклатура.Ссылка.Организация = ит_СпецификацияПоставщикаНоменклатура.Ссылка.Организация
+ГДЕ
+	ит_ЗаданиеНаОтгрузкуНоменклатура.Ссылка.Дата МЕЖДУ &amp;НачПериода И &amp;КонПериода
+	И НЕ ит_ЗаданиеНаОтгрузкуНоменклатура.Ссылка.ПометкаУдаления
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ит_ЗаявкаНаПеревозку.КонтрагентТракер,
+	ит_ЗаявкаНаПеревозку.ЦенаТракер,
+	ит_ЗаявкаНаПеревозку.КонтрагентАТИ,
+	ит_ЗаявкаНаПеревозку.ЦенаАТИ,
+	ит_ЗаявкаНаПеревозку.КонтрагентВ2В,
+	ит_ЗаявкаНаПеревозку.ЦенаВ2В,
+	ит_ЗаявкаНаПеревозку.КонтрагентДЛ,
+	ит_ЗаявкаНаПеревозку.ЦенаДЛ,
+	ит_ЗаявкаНаПеревозку.КонтрагентПоставщик,
+	ит_ЗаявкаНаПеревозку.ЦенаПоставщик,
+	ит_ЗаявкаНаПеревозку.ЦенаПобедителя,
+	ит_ЗаявкаНаПеревозку.Организация,
+	ВЫБОР
+		КОГДА ТИПЗНАЧЕНИЯ(ит_ЗаявкаНаПеревозку.ДокументОснование) = ТИП(Документ.ит_ЗаданиеНаОтгрузку)
+			ТОГДА ит_ЗаявкаНаПеревозку.ДокументОснование
+		ИНАЧЕ ит_ЗаявкаНаПеревозку.ДокументОснование.ДокументОснование.ит_ЗаданиеНаОтгрузку
+	КОНЕЦ КАК ЗаданиеНаОтгрузку,
+	ит_ЗаявкаНаПеревозку.ДатаРазгрузки,
+	ит_ЗаявкаНаПеревозку.ДатаПогрузки
+ПОМЕСТИТЬ втЗаявкиНаПеревозку
+ИЗ
+	Документ.ит_ЗаявкаНаПеревозку КАК ит_ЗаявкаНаПеревозку
+ГДЕ
+	НЕ ит_ЗаявкаНаПеревозку.ПометкаУдаления
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	втЗаданияНаОтгрузку.ОрганизацияЗадания,
+	втЗаданияНаОтгрузку.Номенклатура,
+	втЗаданияНаОтгрузку.НоменклатураКод,
+	втЗаданияНаОтгрузку.КоличествоЗадания,
+	втЗаданияНаОтгрузку.ЕдиницаИзмерения,
+	втЗаданияНаОтгрузку.ЦенаСпецификации,
+	втЗаданияНаОтгрузку.СуммаСпецификации,
+	втЗаданияНаОтгрузку.КоличествоФактическое,
+	втЗаданияНаОтгрузку.ОстатокКОтгрузке,
+	втЗаданияНаОтгрузку.ОбъемПеревозки,
+	втЗаданияНаОтгрузку.АдресОтгрузки,
+	втЗаданияНаОтгрузку.АдресДоставки,
+	втЗаданияНаОтгрузку.СуммаЗадания,
+	втЗаданияНаОтгрузку.КоличествоСпецификации,
+	втЗаданияНаОтгрузку.ОрганизацияСпецификации,
+	втЗаявкиНаПеревозку.КонтрагентТракер,
+	втЗаявкиНаПеревозку.ЦенаТракер,
+	втЗаявкиНаПеревозку.КонтрагентАТИ,
+	втЗаявкиНаПеревозку.ЦенаАТИ,
+	втЗаявкиНаПеревозку.КонтрагентВ2В,
+	втЗаявкиНаПеревозку.ЦенаВ2В,
+	втЗаявкиНаПеревозку.КонтрагентДЛ,
+	втЗаявкиНаПеревозку.ЦенаДЛ,
+	втЗаявкиНаПеревозку.КонтрагентПоставщик,
+	втЗаявкиНаПеревозку.ЦенаПоставщик,
+	втЗаявкиНаПеревозку.ЦенаПобедителя,
+	втЗаявкиНаПеревозку.Организация КАК ОрганизацияЗаявки,
+	втЗаявкиНаПеревозку.ЗаданиеНаОтгрузку,
+	втЗаявкиНаПеревозку.ДатаРазгрузки,
+	втЗаявкиНаПеревозку.ДатаПогрузки,
+	"Статус перевозки" КАК Статус
+ИЗ
+	втЗаданияНаОтгрузку КАК втЗаданияНаОтгрузку
+		ЛЕВОЕ СОЕДИНЕНИЕ втЗаявкиНаПеревозку КАК втЗаявкиНаПеревозку
+		ПО втЗаданияНаОтгрузку.Ссылка = втЗаявкиНаПеревозку.ЗаданиеНаОтгрузку</query>
+	</dataSet>
+	<parameter>
+		<name>КонПериода</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Кон периода</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+		<expression>&amp;Период.ДатаОкончания</expression>
+	</parameter>
+	<parameter>
+		<name>НачПериода</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Нач периода</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+		<expression>&amp;Период.ДатаНачала</expression>
+	</parameter>
+	<parameter>
+		<name>Период</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>v8:StandardPeriod</v8:Type>
+		</valueType>
+		<value xsi:type="v8:StandardPeriod">
+			<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+			<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+			<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+		</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ОрганизацияЗадания</dcsset:field>
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Организация</v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Номенклатура</dcsset:field>
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Наименование ТМЦ</v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>НоменклатураКод</dcsset:field>
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ЕНС</v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>КоличествоЗадания</dcsset:field>
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Количество</v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ЕдиницаИзмерения</dcsset:field>
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Ед.изм.</v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ЦенаСпецификации</dcsset:field>
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Цена</v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СуммаСпецификации</dcsset:field>
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сумма</v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>КоличествоФактическое</dcsset:field>
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Фактически отгружено</v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ОстатокКОтгрузке</dcsset:field>
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Остаток к отгрузке</v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ОбъемПеревозки</dcsset:field>
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Объем перевозки</v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Маршрут</v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>АдресОтгрузки</dcsset:field>
+						<dcsset:lwsTitle>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Адрес отгрузки</v8:content>
+							</v8:item>
+						</dcsset:lwsTitle>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>АдресДоставки</dcsset:field>
+						<dcsset:lwsTitle>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Адрес доставки</v8:content>
+							</v8:item>
+						</dcsset:lwsTitle>
+					</dcsset:item>
+					<dcsset:placement>Auto</dcsset:placement>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ДатаПогрузки</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ДатаРазгрузки</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Тракер</v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ЦенаТракер</dcsset:field>
+						<dcsset:lwsTitle>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Цена</v8:content>
+							</v8:item>
+						</dcsset:lwsTitle>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>КонтрагентТракер</dcsset:field>
+						<dcsset:lwsTitle>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Поставщик</v8:content>
+							</v8:item>
+						</dcsset:lwsTitle>
+					</dcsset:item>
+					<dcsset:placement>Vertically</dcsset:placement>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>АТИ</v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ЦенаАТИ</dcsset:field>
+						<dcsset:lwsTitle>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Цена</v8:content>
+							</v8:item>
+						</dcsset:lwsTitle>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>КонтрагентАТИ</dcsset:field>
+						<dcsset:lwsTitle>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Поставщик</v8:content>
+							</v8:item>
+						</dcsset:lwsTitle>
+					</dcsset:item>
+					<dcsset:placement>Vertically</dcsset:placement>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>В2В</v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ЦенаВ2В</dcsset:field>
+						<dcsset:lwsTitle>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Цена</v8:content>
+							</v8:item>
+						</dcsset:lwsTitle>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>КонтрагентВ2В</dcsset:field>
+						<dcsset:lwsTitle>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Поставщик</v8:content>
+							</v8:item>
+						</dcsset:lwsTitle>
+					</dcsset:item>
+					<dcsset:placement>Vertically</dcsset:placement>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ДЛ</v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ЦенаДЛ</dcsset:field>
+						<dcsset:lwsTitle>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Цена</v8:content>
+							</v8:item>
+						</dcsset:lwsTitle>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>КонтрагентДЛ</dcsset:field>
+						<dcsset:lwsTitle>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Поставщик</v8:content>
+							</v8:item>
+						</dcsset:lwsTitle>
+					</dcsset:item>
+					<dcsset:placement>Vertically</dcsset:placement>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Поставщик</v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ЦенаПоставщик</dcsset:field>
+						<dcsset:lwsTitle>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Цена</v8:content>
+							</v8:item>
+						</dcsset:lwsTitle>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>КонтрагентПоставщик</dcsset:field>
+						<dcsset:lwsTitle>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Поставщик</v8:content>
+							</v8:item>
+						</dcsset:lwsTitle>
+					</dcsset:item>
+					<dcsset:placement>Vertically</dcsset:placement>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ЦенаПобедителя</dcsset:field>
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Цена победителя</v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Статус</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:filter>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ОрганизацияЗадания</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>7b0092c1-4cb2-498a-9af6-6b247a593ad9</dcsset:userSettingID>
+					<dcsset:userSettingPresentation xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Организация</v8:content>
+						</v8:item>
+					</dcsset:userSettingPresentation>
+				</dcsset:item>
+			</dcsset:filter>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Период</dcscor:parameter>
+					<dcscor:value xsi:type="v8:StandardPeriod">
+						<v8:variant xsi:type="v8:StandardPeriodVariant">ThisMonth</v8:variant>
+					</dcscor:value>
+					<dcsset:userSettingID>f83a4534-7a53-4c64-9a7c-a2faf13cb81c</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

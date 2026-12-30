@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoCommandBar name="" id="-1"/>
+	<ChildItems>
+		<InputField name="Дата" id="1">
+			<DataPath>Запись.Дата</DataPath>
+			<ContextMenu name="ДатаКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="15"/>
+		</InputField>
+		<InputField name="Документ" id="3">
+			<DataPath>Запись.Документ</DataPath>
+			<ContextMenu name="ДокументКонтекстноеМеню" id="4"/>
+			<ExtendedTooltip name="ДокументРасширеннаяПодсказка" id="16"/>
+		</InputField>
+		<InputField name="Пользователь" id="5">
+			<DataPath>Запись.Пользователь</DataPath>
+			<ContextMenu name="ПользовательКонтекстноеМеню" id="6"/>
+			<ExtendedTooltip name="ПользовательРасширеннаяПодсказка" id="17"/>
+		</InputField>
+		<InputField name="Статус" id="7">
+			<DataPath>Запись.Статус</DataPath>
+			<ContextMenu name="СтатусКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="СтатусРасширеннаяПодсказка" id="18"/>
+		</InputField>
+		<CheckBoxField name="УведомлениеОтправлено" id="9">
+			<DataPath>Запись.УведомлениеОтправлено</DataPath>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="УведомлениеОтправленоКонтекстноеМеню" id="10"/>
+			<ExtendedTooltip name="УведомлениеОтправленоРасширеннаяПодсказка" id="19"/>
+		</CheckBoxField>
+		<InputField name="ДатаОтправки" id="11">
+			<DataPath>Запись.ДатаОтправки</DataPath>
+			<ContextMenu name="ДатаОтправкиКонтекстноеМеню" id="12"/>
+			<ExtendedTooltip name="ДатаОтправкиРасширеннаяПодсказка" id="20"/>
+		</InputField>
+		<InputField name="ТекстСообщения" id="13">
+			<DataPath>Запись.ТекстСообщения</DataPath>
+			<ContextMenu name="ТекстСообщенияКонтекстноеМеню" id="14"/>
+			<ExtendedTooltip name="ТекстСообщенияРасширеннаяПодсказка" id="21"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Запись" id="1">
+			<Type>
+				<v8:Type>cfg:InformationRegisterRecordManager.УведомленияПоЭлектроннойПочте</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+	</Attributes>
+</Form>

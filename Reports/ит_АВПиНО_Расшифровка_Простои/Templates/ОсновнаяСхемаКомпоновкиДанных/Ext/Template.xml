@@ -1,0 +1,366 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОбъектРемонта</dataPath>
+			<field>ОбъектРемонта</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Регистратор</dataPath>
+			<field>Регистратор</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВремяПростояВРемонте</dataPath>
+			<field>ВремяПростояВРемонте</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Время простоя (ремонт)</v8:content>
+				</v8:item>
+			</title>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">ЧЦ=15; ЧДЦ=2</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВремяПростояВсего</dataPath>
+			<field>ВремяПростояВсего</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Время простоя (всего)</v8:content>
+				</v8:item>
+			</title>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">ЧЦ=15; ЧДЦ=2</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Период</dataPath>
+			<field>Период</field>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ
+	торо_ВидыПростояОборудования.Ссылка
+ПОМЕСТИТЬ ВидыПростояРемонт
+ИЗ
+	Перечисление.торо_ВидыПростояОборудования КАК торо_ВидыПростояОборудования
+ГДЕ
+	(торо_ВидыПростояОборудования.Ссылка = ЗНАЧЕНИЕ(Перечисление.торо_ВидыПростояОборудования.АварийныеРемонтныеРаботы)
+			ИЛИ торо_ВидыПростояОборудования.Ссылка = ЗНАЧЕНИЕ(Перечисление.торо_ВидыПростояОборудования.ПлановыеРемонтныеРаботы)
+			ИЛИ торо_ВидыПростояОборудования.Ссылка = ЗНАЧЕНИЕ(Перечисление.торо_ВидыПростояОборудования.ОжиданиеЗапчастей))
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	торо_ПричиныПростояОборудования.Ссылка
+ПОМЕСТИТЬ ПричиныПростояРемонт
+ИЗ
+	Справочник.торо_ПричиныПростояОборудования КАК торо_ПричиныПростояОборудования
+ГДЕ
+	(торо_ПричиныПростояОборудования.Код = 355
+			ИЛИ торо_ПричиныПростояОборудования.Код = 433
+			ИЛИ торо_ПричиныПростояОборудования.Код = 559)
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ит_ВремяПростояОборудования.ОбъектРемонта,
+	ВЫБОР
+		КОГДА &amp;д1 = ДАТАВРЕМЯ(1, 1, 1, 0, 0, 0)
+				И &amp;д2 = ДАТАВРЕМЯ(1, 1, 1, 0, 0, 0)
+			ТОГДА РАЗНОСТЬДАТ(ит_ВремяПростояОборудования.Период, ит_ВремяПростояОборудования.ДатаЗапуска, СЕКУНДА)
+		ИНАЧЕ ВЫБОР
+				КОГДА ит_ВремяПростояОборудования.Период &gt;= &amp;д1
+						И ит_ВремяПростояОборудования.ДатаЗапуска &lt;= &amp;д2
+					ТОГДА РАЗНОСТЬДАТ(ит_ВремяПростояОборудования.Период, ит_ВремяПростояОборудования.ДатаЗапуска, СЕКУНДА)
+				КОГДА ит_ВремяПростояОборудования.Период &lt;= &amp;д1
+						И ит_ВремяПростояОборудования.ДатаЗапуска &lt;= &amp;д2
+					ТОГДА РАЗНОСТЬДАТ(&amp;д1, ит_ВремяПростояОборудования.ДатаЗапуска, СЕКУНДА)
+				КОГДА ит_ВремяПростояОборудования.Период &gt;= &amp;д1
+						И ит_ВремяПростояОборудования.ДатаЗапуска &gt;= &amp;д2
+					ТОГДА РАЗНОСТЬДАТ(ит_ВремяПростояОборудования.Период, &amp;д2, СЕКУНДА)
+				КОГДА ит_ВремяПростояОборудования.Период &lt;= &amp;д1
+						И ит_ВремяПростояОборудования.ДатаЗапуска &gt;= &amp;д2
+					ТОГДА РАЗНОСТЬДАТ(&amp;д1, &amp;д2, СЕКУНДА)
+			КОНЕЦ
+	КОНЕЦ / 3600 КАК ВремяПростояВсего,
+	NULL КАК ВремяПростояРемонты,
+	ит_ВремяПростояОборудования.Регистратор,
+	ит_ВремяПростояОборудования.Период
+ПОМЕСТИТЬ Простои
+ИЗ
+	РегистрНакопления.ит_ВремяПростояОборудования КАК ит_ВремяПростояОборудования
+ГДЕ
+	(ит_ВремяПростояОборудования.Период МЕЖДУ &amp;д1 И &amp;д2
+			ИЛИ (ит_ВремяПростояОборудования.ДатаЗапуска МЕЖДУ &amp;д1 И &amp;д2
+				ИЛИ ит_ВремяПростояОборудования.Период &lt;= &amp;д1
+					И ит_ВремяПростояОборудования.ДатаЗапуска &gt;= &amp;д2))
+	И ит_ВремяПростояОборудования.ОбъектРемонта.Организация = &amp;Организация
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	ит_ВремяПростояОборудования.ОбъектРемонта,
+	NULL,
+	ВЫБОР
+		КОГДА ит_ВремяПростояОборудования.ПричинаПростоя.ВидПростоя В
+					(ВЫБРАТЬ
+						ВидыПростояРемонт.Ссылка
+					ИЗ
+						ВидыПростояРемонт КАК ВидыПростояРемонт)
+				ИЛИ ит_ВремяПростояОборудования.ПричинаПростоя В
+					(ВЫБРАТЬ
+						ПричиныПростояРемонт.Ссылка
+					ИЗ
+						ПричиныПростояРемонт КАК ПричиныПростояРемонт)
+			ТОГДА ВЫБОР
+					КОГДА &amp;д1 = ДАТАВРЕМЯ(1, 1, 1, 0, 0, 0)
+							И &amp;д2 = ДАТАВРЕМЯ(1, 1, 1, 0, 0, 0)
+						ТОГДА РАЗНОСТЬДАТ(ит_ВремяПростояОборудования.Период, ит_ВремяПростояОборудования.ДатаЗапуска, СЕКУНДА)
+					ИНАЧЕ ВЫБОР
+							КОГДА ит_ВремяПростояОборудования.Период &gt;= &amp;д1
+									И ит_ВремяПростояОборудования.ДатаЗапуска &lt;= &amp;д2
+								ТОГДА РАЗНОСТЬДАТ(ит_ВремяПростояОборудования.Период, ит_ВремяПростояОборудования.ДатаЗапуска, СЕКУНДА)
+							КОГДА ит_ВремяПростояОборудования.Период &lt;= &amp;д1
+									И ит_ВремяПростояОборудования.ДатаЗапуска &lt;= &amp;д2
+								ТОГДА РАЗНОСТЬДАТ(&amp;д1, ит_ВремяПростояОборудования.ДатаЗапуска, СЕКУНДА)
+							КОГДА ит_ВремяПростояОборудования.Период &gt;= &amp;д1
+									И ит_ВремяПростояОборудования.ДатаЗапуска &gt;= &amp;д2
+								ТОГДА РАЗНОСТЬДАТ(ит_ВремяПростояОборудования.Период, &amp;д2, СЕКУНДА)
+							КОГДА ит_ВремяПростояОборудования.Период &lt;= &amp;д1
+									И ит_ВремяПростояОборудования.ДатаЗапуска &gt;= &amp;д2
+								ТОГДА РАЗНОСТЬДАТ(&amp;д1, &amp;д2, СЕКУНДА)
+						КОНЕЦ
+				КОНЕЦ / 3600
+	КОНЕЦ,
+	ит_ВремяПростояОборудования.Регистратор,
+	ит_ВремяПростояОборудования.Период
+ИЗ
+	РегистрНакопления.ит_ВремяПростояОборудования КАК ит_ВремяПростояОборудования
+ГДЕ
+	(ит_ВремяПростояОборудования.Период МЕЖДУ &amp;д1 И &amp;д2
+			ИЛИ (ит_ВремяПростояОборудования.ДатаЗапуска МЕЖДУ &amp;д1 И &amp;д2
+				ИЛИ ит_ВремяПростояОборудования.Период &lt;= &amp;д1
+					И ит_ВремяПростояОборудования.ДатаЗапуска &gt;= &amp;д2))
+	И ит_ВремяПростояОборудования.ОбъектРемонта.Организация = &amp;Организация
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	Простои.ОбъектРемонта,
+	ЕСТЬNULL(Простои.ВремяПростояВсего, 0) КАК ВремяПростояВсего,
+	ЕСТЬNULL(Простои.ВремяПростояРемонты, 0) КАК ВремяПростояВРемонте,
+	Простои.Регистратор,
+	Простои.Период
+ИЗ
+	Простои КАК Простои</query>
+	</dataSet>
+	<totalField>
+		<dataPath>ВремяПростояВРемонте</dataPath>
+		<expression>Сумма(ВремяПростояВРемонте)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ВремяПростояВсего</dataPath>
+		<expression>Сумма(ВремяПростояВсего)</expression>
+	</totalField>
+	<parameter>
+		<name>д1</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Д1</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+		<expression>&amp;Период.ДатаНачала</expression>
+	</parameter>
+	<parameter>
+		<name>д2</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Д2</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+		<expression>&amp;Период.ДатаОкончания</expression>
+	</parameter>
+	<parameter>
+		<name>Организация</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Организация</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Организации</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>Период</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>v8:StandardPeriod</v8:Type>
+		</valueType>
+		<value xsi:type="v8:StandardPeriod">
+			<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+			<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+			<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+		</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ОбъектРемонта</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Период</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Регистратор</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ВремяПростояВРемонте</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ВремяПростояВсего</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>Организация</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">00000000-0000-0000-0000-000000000000</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Период</dcscor:parameter>
+					<dcscor:value xsi:type="v8:StandardPeriod">
+						<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+						<v8:startDate>2016-02-01T00:00:00</v8:startDate>
+						<v8:endDate>2016-02-29T23:59:59</v8:endDate>
+					</dcscor:value>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>МакетОформления</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">Арктика</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьОтбор</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">ВремяПростояВРемонте</dcsset:left>
+						<dcsset:comparisonType>NotEqual</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:decimal">0</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ОбъектРемонта</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>Период</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>Регистратор</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ВремяПростояВРемонте</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:use>false</dcsset:use>
+						<dcsset:field>ВремяПростояВсего</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:outputParameters>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ВыводитьОтбор</dcscor:parameter>
+						<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+					</dcscor:item>
+				</dcsset:outputParameters>
+			</dcsset:item>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">ВремяПростояВсего</dcsset:left>
+						<dcsset:comparisonType>NotEqual</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:decimal">0</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ОбъектРемонта</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>Период</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>Регистратор</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:use>false</dcsset:use>
+						<dcsset:field>ВремяПростояВРемонте</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ВремяПростояВсего</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:outputParameters>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ВыводитьОтбор</dcscor:parameter>
+						<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+					</dcscor:item>
+				</dcsset:outputParameters>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

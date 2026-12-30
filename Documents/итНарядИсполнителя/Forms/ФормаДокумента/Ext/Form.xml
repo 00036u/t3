@@ -1,0 +1,269 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<ChildItems>
+		<InputField name="Номер" id="1">
+			<DataPath>Объект.Number</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="3"/>
+		</InputField>
+		<InputField name="Дата" id="4">
+			<DataPath>Объект.Date</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ДатаКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="6"/>
+		</InputField>
+		<InputField name="Организация" id="59">
+			<DataPath>Объект.Организация</DataPath>
+			<ContextMenu name="ОрганизацияКонтекстноеМеню" id="60"/>
+			<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="61"/>
+		</InputField>
+		<InputField name="Сотрудник" id="7">
+			<DataPath>Объект.Сотрудник</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="СотрудникКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="СотрудникРасширеннаяПодсказка" id="9"/>
+		</InputField>
+		<InputField name="СтатусНаряда" id="74">
+			<DataPath>Объект.СтатусНаряда</DataPath>
+			<ContextMenu name="СтатусНарядаКонтекстноеМеню" id="75"/>
+			<ExtendedTooltip name="СтатусНарядаРасширеннаяПодсказка" id="76"/>
+		</InputField>
+		<InputField name="СменаНаряда" id="144">
+			<DataPath>Объект.СменаНаряда</DataPath>
+			<ContextMenu name="СменаНарядаКонтекстноеМеню" id="145"/>
+			<ExtendedTooltip name="СменаНарядаРасширеннаяПодсказка" id="146"/>
+		</InputField>
+		<CheckBoxField name="Подтвержден" id="77">
+			<DataPath>Объект.Подтвержден</DataPath>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="ПодтвержденКонтекстноеМеню" id="78"/>
+			<ExtendedTooltip name="ПодтвержденРасширеннаяПодсказка" id="79"/>
+		</CheckBoxField>
+		<CheckBoxField name="Невыход" id="141">
+			<DataPath>Объект.Невыход</DataPath>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="НевыходКонтекстноеМеню" id="142"/>
+			<ExtendedTooltip name="НевыходРасширеннаяПодсказка" id="143"/>
+		</CheckBoxField>
+		<InputField name="ДатаВыдачи" id="153">
+			<DataPath>Объект.ДатаВыдачи</DataPath>
+			<ContextMenu name="ДатаВыдачиКонтекстноеМеню" id="154"/>
+			<ExtendedTooltip name="ДатаВыдачиРасширеннаяПодсказка" id="155"/>
+		</InputField>
+		<InputField name="ДатаПриостановки" id="156">
+			<DataPath>Объект.ДатаПриостановки</DataPath>
+			<ContextMenu name="ДатаПриостановкиКонтекстноеМеню" id="157"/>
+			<ExtendedTooltip name="ДатаПриостановкиРасширеннаяПодсказка" id="158"/>
+		</InputField>
+		<InputField name="ДатаВыполнения" id="159">
+			<DataPath>Объект.ДатаВыполнения</DataPath>
+			<ContextMenu name="ДатаВыполненияКонтекстноеМеню" id="160"/>
+			<ExtendedTooltip name="ДатаВыполненияРасширеннаяПодсказка" id="161"/>
+		</InputField>
+		<Table name="Наряды" id="10">
+			<Representation>List</Representation>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Объект.Наряды</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="НарядыКонтекстноеМеню" id="11"/>
+			<AutoCommandBar name="НарядыКоманднаяПанель" id="12"/>
+			<ExtendedTooltip name="НарядыРасширеннаяПодсказка" id="13"/>
+			<SearchStringAddition name="НарядыСтрокаПоиска" id="14">
+				<AdditionSource>
+					<Item>Наряды</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="НарядыСтрокаПоискаКонтекстноеМеню" id="17"/>
+				<ExtendedTooltip name="НарядыСтрокаПоискаРасширеннаяПодсказка" id="18"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="НарядыСостояниеПросмотра" id="19">
+				<AdditionSource>
+					<Item>Наряды</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="НарядыСостояниеПросмотраКонтекстноеМеню" id="22"/>
+				<ExtendedTooltip name="НарядыСостояниеПросмотраРасширеннаяПодсказка" id="23"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="НарядыУправлениеПоиском" id="24">
+				<AdditionSource>
+					<Item>Наряды</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="НарядыУправлениеПоискомКонтекстноеМеню" id="27"/>
+				<ExtendedTooltip name="НарядыУправлениеПоискомРасширеннаяПодсказка" id="28"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<LabelField name="НарядыНомерСтроки" id="29">
+					<DataPath>Объект.Наряды.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НарядыНомерСтрокиКонтекстноеМеню" id="30"/>
+					<ExtendedTooltip name="НарядыНомерСтрокиРасширеннаяПодсказка" id="31"/>
+				</LabelField>
+				<InputField name="НарядыОбъектРемонта" id="32">
+					<DataPath>Объект.Наряды.ОбъектРемонта</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НарядыОбъектРемонтаКонтекстноеМеню" id="33"/>
+					<ExtendedTooltip name="НарядыОбъектРемонтаРасширеннаяПодсказка" id="34"/>
+				</InputField>
+				<InputField name="НарядыВидРемонтныхРабот" id="68">
+					<DataPath>Объект.Наряды.ВидРемонтныхРабот</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НарядыВидРемонтныхРаботКонтекстноеМеню" id="69"/>
+					<ExtendedTooltip name="НарядыВидРемонтныхРаботРасширеннаяПодсказка" id="70"/>
+				</InputField>
+				<InputField name="НарядыРемонтнаяРабота" id="35">
+					<DataPath>Объект.Наряды.РемонтнаяРабота</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НарядыРемонтнаяРаботаКонтекстноеМеню" id="36"/>
+					<ExtendedTooltip name="НарядыРемонтнаяРаботаРасширеннаяПодсказка" id="37"/>
+				</InputField>
+				<InputField name="НарядыВремяВыполненияПлан" id="38">
+					<DataPath>Объект.Наряды.ВремяВыполненияПлан</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НарядыВремяВыполненияПланКонтекстноеМеню" id="39"/>
+					<ExtendedTooltip name="НарядыВремяВыполненияПланРасширеннаяПодсказка" id="40"/>
+				</InputField>
+				<InputField name="НарядыВремяВыполненияФакт" id="41">
+					<DataPath>Объект.Наряды.ВремяВыполненияФакт</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НарядыВремяВыполненияФактКонтекстноеМеню" id="42"/>
+					<ExtendedTooltip name="НарядыВремяВыполненияФактРасширеннаяПодсказка" id="43"/>
+				</InputField>
+				<InputField name="НарядыНеназначенноеВремя" id="83">
+					<DataPath>Объект.Наряды.НеназначенноеВремя</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НарядыНеназначенноеВремяКонтекстноеМеню" id="84"/>
+					<ExtendedTooltip name="НарядыНеназначенноеВремяРасширеннаяПодсказка" id="85"/>
+				</InputField>
+				<InputField name="НарядыКоличество" id="162">
+					<DataPath>Объект.Наряды.Количество</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НарядыКоличествоКонтекстноеМеню" id="163"/>
+					<ExtendedTooltip name="НарядыКоличествоРасширеннаяПодсказка" id="164"/>
+				</InputField>
+				<InputField name="НарядыЕдиницаИзмерения" id="165">
+					<DataPath>Объект.Наряды.ЕдиницаИзмерения</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НарядыЕдиницаИзмеренияКонтекстноеМеню" id="166"/>
+					<ExtendedTooltip name="НарядыЕдиницаИзмеренияРасширеннаяПодсказка" id="167"/>
+				</InputField>
+				<CheckBoxField name="НарядыОтметкаОВыполнении" id="44">
+					<DataPath>Объект.Наряды.ОтметкаОВыполнении</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="НарядыОтметкаОВыполненииКонтекстноеМеню" id="45"/>
+					<ExtendedTooltip name="НарядыОтметкаОВыполненииРасширеннаяПодсказка" id="46"/>
+				</CheckBoxField>
+				<CheckBoxField name="НарядыПриостановитьВыполнение" id="47">
+					<DataPath>Объект.Наряды.ПриостановитьВыполнение</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="НарядыПриостановитьВыполнениеКонтекстноеМеню" id="48"/>
+					<ExtendedTooltip name="НарядыПриостановитьВыполнениеРасширеннаяПодсказка" id="49"/>
+				</CheckBoxField>
+				<InputField name="НарядыПричинаПриостановки" id="50">
+					<DataPath>Объект.Наряды.ПричинаПриостановки</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ClearButton>true</ClearButton>
+					<ContextMenu name="НарядыПричинаПриостановкиКонтекстноеМеню" id="51"/>
+					<ExtendedTooltip name="НарядыПричинаПриостановкиРасширеннаяПодсказка" id="52"/>
+				</InputField>
+				<InputField name="НарядыКомментарийКПричине" id="56">
+					<DataPath>Объект.Наряды.КомментарийКПричине</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НарядыКомментарийКПричинеКонтекстноеМеню" id="57"/>
+					<ExtendedTooltip name="НарядыКомментарийКПричинеРасширеннаяПодсказка" id="58"/>
+				</InputField>
+				<InputField name="НарядыВремяВыполненияФактРаспределенный" id="62">
+					<DataPath>Объект.Наряды.ВремяВыполненияФактРаспределенный</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НарядыВремяВыполненияФактРаспределенныйКонтекстноеМеню" id="63"/>
+					<ExtendedTooltip name="НарядыВремяВыполненияФактРаспределенныйРасширеннаяПодсказка" id="64"/>
+				</InputField>
+				<InputField name="НарядыДокументОснование" id="71">
+					<DataPath>Объект.Наряды.ДокументОснование</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НарядыДокументОснованиеКонтекстноеМеню" id="72"/>
+					<ExtendedTooltip name="НарядыДокументОснованиеРасширеннаяПодсказка" id="73"/>
+				</InputField>
+				<InputField name="НарядыЧасы" id="89">
+					<DataPath>Объект.Наряды.Часы</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НарядыЧасыКонтекстноеМеню" id="90"/>
+					<ExtendedTooltip name="НарядыЧасыРасширеннаяПодсказка" id="91"/>
+				</InputField>
+				<InputField name="НарядыМинуты" id="92">
+					<DataPath>Объект.Наряды.Минуты</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НарядыМинутыКонтекстноеМеню" id="93"/>
+					<ExtendedTooltip name="НарядыМинутыРасширеннаяПодсказка" id="94"/>
+				</InputField>
+				<InputField name="НарядыВремяВыполненияФактСкорректированный" id="95">
+					<DataPath>Объект.Наряды.ВремяВыполненияФактСкорректированный</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НарядыВремяВыполненияФактСкорректированныйКонтекстноеМеню" id="96"/>
+					<ExtendedTooltip name="НарядыВремяВыполненияФактСкорректированныйРасширеннаяПодсказка" id="97"/>
+				</InputField>
+				<CheckBoxField name="НарядыПодтвердить" id="138">
+					<DataPath>Объект.Наряды.Подтвердить</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="НарядыПодтвердитьКонтекстноеМеню" id="139"/>
+					<ExtendedTooltip name="НарядыПодтвердитьРасширеннаяПодсказка" id="140"/>
+				</CheckBoxField>
+				<CheckBoxField name="НарядыитДобавленаИзТехКарты" id="150">
+					<DataPath>Объект.Наряды.итДобавленаИзТехКарты</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="НарядыитДобавленаИзТехКартыКонтекстноеМеню" id="151"/>
+					<ExtendedTooltip name="НарядыитДобавленаИзТехКартыРасширеннаяПодсказка" id="152"/>
+				</CheckBoxField>
+			</ChildItems>
+		</Table>
+		<InputField name="ДокументОснование" id="65">
+			<DataPath>1/0:309a08f1-5cd0-4b44-84cd-86c52f732540</DataPath>
+			<ContextMenu name="ДокументОснованиеКонтекстноеМеню" id="66"/>
+			<ExtendedTooltip name="ДокументОснованиеРасширеннаяПодсказка" id="67"/>
+		</InputField>
+		<InputField name="КраткийИнструктаж" id="86">
+			<DataPath>Объект.КраткийИнструктаж</DataPath>
+			<ContextMenu name="КраткийИнструктажКонтекстноеМеню" id="87"/>
+			<ExtendedTooltip name="КраткийИнструктажРасширеннаяПодсказка" id="88"/>
+		</InputField>
+		<InputField name="Ответственный" id="80">
+			<DataPath>Объект.Ответственный</DataPath>
+			<ContextMenu name="ОтветственныйКонтекстноеМеню" id="81"/>
+			<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="82"/>
+		</InputField>
+		<InputField name="Комментарий" id="53">
+			<DataPath>Объект.Комментарий</DataPath>
+			<ContextMenu name="КомментарийКонтекстноеМеню" id="54"/>
+			<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="55"/>
+		</InputField>
+		<InputField name="ПодразделениеОрганизации" id="147">
+			<DataPath>Объект.ПодразделениеОрганизации</DataPath>
+			<ContextMenu name="ПодразделениеОрганизацииКонтекстноеМеню" id="148"/>
+			<ExtendedTooltip name="ПодразделениеОрганизацииРасширеннаяПодсказка" id="149"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.итНарядИсполнителя</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+	</Attributes>
+</Form>

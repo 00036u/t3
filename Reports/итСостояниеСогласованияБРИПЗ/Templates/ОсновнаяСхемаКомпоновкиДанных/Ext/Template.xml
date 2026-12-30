@@ -1,0 +1,626 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ТекущееСостояниеСогласованияПЗ</dataPath>
+			<field>ТекущееСостояниеСогласованияПЗ</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Текущее состояние согласования ПЗ</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Завод</dataPath>
+			<field>Завод</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Завод</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДатаПодготовкиПЗ</dataPath>
+			<field>ДатаПодготовкиПЗ</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата подготовки ПЗ</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДатаКонкурентнойПроработки</dataPath>
+			<field>ДатаКонкурентнойПроработки</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата конкурентной проработки</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДатаПодготовкиБР1</dataPath>
+			<field>ДатаПодготовкиБР1</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата подготовки б р1</v8:content>
+				</v8:item>
+			</title>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДатаПодготовкиБР2</dataPath>
+			<field>ДатаПодготовкиБР2</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата подготовки б р2</v8:content>
+				</v8:item>
+			</title>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ТекущееСостояниеСогласованияБР1</dataPath>
+			<field>ТекущееСостояниеСогласованияБР1</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Текущее состояние согласования б р1</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ТекущееСостояниеСогласованияБР2</dataPath>
+			<field>ТекущееСостояниеСогласованияБР2</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Текущее состояние согласования б р2</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ
+	итЗаводы.Ссылка КАК Завод,
+	итЗаводы.Организация
+ПОМЕСТИТЬ ТабЗаводы
+ИЗ
+	Справочник.итЗаводы КАК итЗаводы
+ГДЕ
+	итЗаводы.ПометкаУдаления = ЛОЖЬ
+	И итЗаводы.АдресСервера &lt;&gt; ""
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	МАКСИМУМ(ВЫБОР
+			КОГДА МаршрутыСогласования.АктивныйУровень
+				ТОГДА МаршрутыСогласования.Пользователь
+			ИНАЧЕ ЗНАЧЕНИЕ(Справочник.Пользователи.ПустаяСсылка)
+		КОНЕЦ) КАК Пользователь,
+	Согласование.Объект,
+	МАКСИМУМ(Согласование.ДатаСообщения) КАК ДатаПоступленияНаСогласование,
+	Согласование.Объект.Организация КАК Организация,
+	МАКСИМУМ(ВЫБОР
+			КОГДА Согласование.Объект.ит_ЭтапПланирования = ЗНАЧЕНИЕ(Перечисление.ит_ЭтапПланированияБюджет.Этап2)
+				ТОГДА ЗНАЧЕНИЕ(Справочник.СтатусыДокументов.Утверждено)
+			ИНАЧЕ ЕСТЬNULL(СогласованиеУтверждено.Статус, ЗначенияСтатусовДокументов.Статус)
+		КОНЕЦ) КАК Статус,
+	МАКСИМУМ(ВЫБОР
+			КОГДА МаршрутыСогласования.АктивныйУровень
+				ТОГДА МаршрутыСогласования.Уровень
+			ИНАЧЕ 9999
+		КОНЕЦ) КАК Уровень,
+	МАКСИМУМ(ВЫБОР
+			КОГДА МаршрутыСогласования.АктивныйУровень
+				ТОГДА ит_РолиСогласованияПользователей.Роль
+			ИНАЧЕ 9999
+		КОНЕЦ) КАК Роль
+ПОМЕСТИТЬ ТабСогласованиеБР_Э1
+ИЗ
+	РегистрСведений.Согласование КАК Согласование
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.МаршрутыСогласования КАК МаршрутыСогласования
+			ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.ит_РолиСогласованияПользователей КАК ит_РолиСогласованияПользователей
+			ПО МаршрутыСогласования.Пользователь = ит_РолиСогласованияПользователей.Пользователь
+				И (ВЫБОР
+					КОГДА ит_РолиСогласованияПользователей.Организация = ЗНАЧЕНИЕ(Справочник.Организации.ПустаяСсылка)
+						ТОГДА ИСТИНА
+					ИНАЧЕ МаршрутыСогласования.Документ.Организация = ит_РолиСогласованияПользователей.Организация
+				КОНЕЦ)
+		ПО (ВЫБОР
+				КОГДА Согласование.Объект.ит_ЭтапПланирования = ЗНАЧЕНИЕ(Перечисление.ит_ЭтапПланированияБюджет.Этап2)
+					ТОГДА ЛОЖЬ
+				ИНАЧЕ Согласование.Объект = МаршрутыСогласования.Документ
+			КОНЕЦ)
+			И (ВЫБОР
+				КОГДА Согласование.Объект.ит_ЭтапПланирования = ЗНАЧЕНИЕ(Перечисление.ит_ЭтапПланированияБюджет.Этап2)
+					ТОГДА ЛОЖЬ
+				ИНАЧЕ МаршрутыСогласования.АктивныйУровень
+			КОНЕЦ)
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ЗначенияСтатусовДокументов КАК ЗначенияСтатусовДокументов
+		ПО (ВЫБОР
+				КОГДА Согласование.Объект.ит_ЭтапПланирования = ЗНАЧЕНИЕ(Перечисление.ит_ЭтапПланированияБюджет.Этап2)
+					ТОГДА ЛОЖЬ
+				ИНАЧЕ Согласование.Объект = ЗначенияСтатусовДокументов.Документ
+			КОНЕЦ)
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.Согласование КАК СогласованиеУтверждено
+		ПО Согласование.Объект = СогласованиеУтверждено.Объект
+			И (СогласованиеУтверждено.Статус = ЗНАЧЕНИЕ(Справочник.СтатусыДокументов.Утверждено))
+ГДЕ
+	Согласование.Объект ССЫЛКА Документ.ит_БюджетРемонтов
+	И Согласование.Объект.ПериодПланирования МЕЖДУ НАЧАЛОПЕРИОДА(&amp;МесяцПланирования, МЕСЯЦ) И КОНЕЦПЕРИОДА(&amp;МесяцПланирования, МЕСЯЦ)
+	И Согласование.Маршрут.Наименование = "Оперативный бюджет ремонтов (этап 1)"
+	И Согласование.Статус = ЗНАЧЕНИЕ(Справочник.СтатусыДокументов.НаСогласовании)
+
+СГРУППИРОВАТЬ ПО
+	Согласование.Объект,
+	Согласование.Объект.Организация
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	МАКСИМУМ(ВЫБОР
+			КОГДА МаршрутыСогласования.АктивныйУровень
+				ТОГДА МаршрутыСогласования.Пользователь
+			ИНАЧЕ ЗНАЧЕНИЕ(Справочник.Пользователи.ПустаяСсылка)
+		КОНЕЦ) КАК Пользователь,
+	Согласование.Объект,
+	МАКСИМУМ(Согласование.ДатаСообщения) КАК ДатаПоступленияНаСогласование,
+	Согласование.Объект.Организация КАК Организация,
+	МАКСИМУМ(ЗначенияСтатусовДокументов.Статус) КАК Статус,
+	МАКСИМУМ(ВЫБОР
+			КОГДА МаршрутыСогласования.АктивныйУровень
+				ТОГДА МаршрутыСогласования.Уровень
+			ИНАЧЕ 9999
+		КОНЕЦ) КАК Уровень,
+	МАКСИМУМ(ВЫБОР
+			КОГДА МаршрутыСогласования.АктивныйУровень
+				ТОГДА ит_РолиСогласованияПользователей.Роль
+			ИНАЧЕ ""
+		КОНЕЦ) КАК Роль
+ПОМЕСТИТЬ ТабСогласованиеБР_Э2
+ИЗ
+	РегистрСведений.Согласование КАК Согласование
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.МаршрутыСогласования КАК МаршрутыСогласования
+			ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.ит_РолиСогласованияПользователей КАК ит_РолиСогласованияПользователей
+			ПО МаршрутыСогласования.Пользователь = ит_РолиСогласованияПользователей.Пользователь
+				И (ВЫБОР
+					КОГДА ит_РолиСогласованияПользователей.Организация = ЗНАЧЕНИЕ(Справочник.Организации.ПустаяСсылка)
+						ТОГДА ИСТИНА
+					ИНАЧЕ МаршрутыСогласования.Документ.Организация = ит_РолиСогласованияПользователей.Организация
+				КОНЕЦ)
+		ПО (ВЫБОР
+				КОГДА Согласование.Объект.ит_ЭтапПланирования = ЗНАЧЕНИЕ(Перечисление.ит_ЭтапПланированияБюджет.Этап1)
+					ТОГДА ЛОЖЬ
+				ИНАЧЕ Согласование.Объект = МаршрутыСогласования.Документ
+			КОНЕЦ)
+			И (ВЫБОР
+				КОГДА Согласование.Объект.ит_ЭтапПланирования = ЗНАЧЕНИЕ(Перечисление.ит_ЭтапПланированияБюджет.Этап1)
+					ТОГДА ЛОЖЬ
+				ИНАЧЕ МаршрутыСогласования.АктивныйУровень
+			КОНЕЦ)
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ЗначенияСтатусовДокументов КАК ЗначенияСтатусовДокументов
+		ПО (ВЫБОР
+				КОГДА Согласование.Объект.ит_ЭтапПланирования = ЗНАЧЕНИЕ(Перечисление.ит_ЭтапПланированияБюджет.Этап1)
+					ТОГДА ЛОЖЬ
+				ИНАЧЕ Согласование.Объект = ЗначенияСтатусовДокументов.Документ
+			КОНЕЦ)
+ГДЕ
+	Согласование.Объект ССЫЛКА Документ.ит_БюджетРемонтов
+	И Согласование.Объект.ПериодПланирования МЕЖДУ НАЧАЛОПЕРИОДА(&amp;МесяцПланирования, МЕСЯЦ) И КОНЕЦПЕРИОДА(&amp;МесяцПланирования, МЕСЯЦ)
+	И Согласование.Маршрут.Наименование = "Оперативный бюджет ремонтов (этап 2)"
+	И Согласование.Статус = ЗНАЧЕНИЕ(Справочник.СтатусыДокументов.ОтправленоНаСогласование)
+
+СГРУППИРОВАТЬ ПО
+	Согласование.Объект,
+	Согласование.Объект.Организация
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	МАКСИМУМ(ВЫБОР
+			КОГДА МаршрутыСогласования.АктивныйУровень
+				ТОГДА МаршрутыСогласования.Пользователь
+			ИНАЧЕ ЗНАЧЕНИЕ(Справочник.Пользователи.ПустаяСсылка)
+		КОНЕЦ) КАК Пользователь,
+	МаршрутыСогласования.Документ,
+	МИНИМУМ(ВЫБОР
+			КОГДА МаршрутыСогласования.ДатаПоступленияНаСогласование = ДАТАВРЕМЯ(1, 1, 1)
+				ТОГДА ДАТАВРЕМЯ(2099, 1, 1)
+			ИНАЧЕ МаршрутыСогласования.ДатаПоступленияНаСогласование
+		КОНЕЦ) КАК ДатаПоступленияНаСогласование,
+	МаршрутыСогласования.Документ.Организация КАК Организация,
+	МАКСИМУМ(ЗначенияСтатусовДокументов.Статус) КАК Статус,
+	МАКСИМУМ(ВЫБОР
+			КОГДА МаршрутыСогласования.АктивныйУровень
+				ТОГДА МаршрутыСогласования.Уровень
+			ИНАЧЕ 9999
+		КОНЕЦ) КАК Уровень,
+	МАКСИМУМ(ВЫБОР
+			КОГДА МаршрутыСогласования.АктивныйУровень
+				ТОГДА ит_РолиСогласованияПользователей.Роль
+			ИНАЧЕ 9999
+		КОНЕЦ) КАК Роль
+ПОМЕСТИТЬ ТабСогласованиеПЗ
+ИЗ
+	РегистрСведений.МаршрутыСогласования КАК МаршрутыСогласования
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ЗначенияСтатусовДокументов КАК ЗначенияСтатусовДокументов
+		ПО МаршрутыСогласования.Документ = ЗначенияСтатусовДокументов.Документ
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ит_РолиСогласованияПользователей КАК ит_РолиСогласованияПользователей
+		ПО МаршрутыСогласования.Пользователь = ит_РолиСогласованияПользователей.Пользователь
+			И (ВЫБОР
+				КОГДА ит_РолиСогласованияПользователей.Организация = ЗНАЧЕНИЕ(Справочник.Организации.ПустаяСсылка)
+					ТОГДА ИСТИНА
+				ИНАЧЕ МаршрутыСогласования.Документ.Организация = ит_РолиСогласованияПользователей.Организация
+			КОНЕЦ)
+ГДЕ
+	МаршрутыСогласования.Документ ССЫЛКА Документ.ит_ПланЗакупок
+	И МаршрутыСогласования.Документ.МесяцПланирования МЕЖДУ НАЧАЛОПЕРИОДА(&amp;МесяцПланирования, МЕСЯЦ) И КОНЕЦПЕРИОДА(&amp;МесяцПланирования, МЕСЯЦ)
+
+СГРУППИРОВАТЬ ПО
+	МаршрутыСогласования.Документ,
+	МаршрутыСогласования.Документ.Организация
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ТабЗаводы.Завод,
+	ЕСТЬNULL(ТабСогласованиеБР_Э1.ДатаПоступленияНаСогласование, "-") КАК ДатаПодготовкиБР1,
+	МАКСИМУМ(ЕСТЬNULL(ВЫБОР
+				КОГДА ТабСогласованиеБР_Э1.Пользователь = ЗНАЧЕНИЕ(Справочник.Пользователи.ПустаяСсылка)
+						ИЛИ ТабСогласованиеБР_Э1.Статус = ЗНАЧЕНИЕ(Справочник.СтатусыДокументов.Утверждено)
+					ТОГДА ТабСогласованиеБР_Э1.Статус
+				ИНАЧЕ ТабСогласованиеБР_Э1.Роль
+			КОНЕЦ, "-")) КАК ТекущееСостояниеСогласованияБР1,
+	ЕСТЬNULL(ТабСогласованиеПЗ.ДатаПоступленияНаСогласование, "-") КАК ДатаПодготовкиПЗ,
+	МАКСИМУМ(ЕСТЬNULL(ВЫБОР
+				КОГДА ТабСогласованиеПЗ.Пользователь = ЗНАЧЕНИЕ(Справочник.Пользователи.ПустаяСсылка)
+						ИЛИ ТабСогласованиеПЗ.Статус = ЗНАЧЕНИЕ(Справочник.СтатусыДокументов.Утверждено)
+					ТОГДА ТабСогласованиеПЗ.Статус
+				ИНАЧЕ ТабСогласованиеПЗ.Роль
+			КОНЕЦ, "-")) КАК ТекущееСостояниеСогласованияПЗ,
+	ЕСТЬNULL(ВЫБОР
+			КОГДА ит_ПланЗакупок.ДатаЗаполнения = ДАТАВРЕМЯ(1, 1, 1)
+				ТОГДА "-"
+			ИНАЧЕ ит_ПланЗакупок.ДатаЗаполнения
+		КОНЕЦ, "-") КАК ДатаКонкурентнойПроработки,
+	ЕСТЬNULL(ТабСогласованиеБР_Э2.ДатаПоступленияНаСогласование, "-") КАК ДатаПодготовкиБР2,
+	ЕСТЬNULL(ВЫБОР
+			КОГДА ТабСогласованиеБР_Э2.Пользователь = ЗНАЧЕНИЕ(Справочник.Пользователи.ПустаяСсылка)
+					ИЛИ ТабСогласованиеБР_Э2.Статус = ЗНАЧЕНИЕ(Справочник.СтатусыДокументов.Утверждено)
+				ТОГДА ТабСогласованиеБР_Э2.Статус
+			ИНАЧЕ ТабСогласованиеБР_Э2.Роль
+		КОНЕЦ, "-") КАК ТекущееСостояниеСогласованияБР2
+ИЗ
+	ТабЗаводы КАК ТабЗаводы
+		ЛЕВОЕ СОЕДИНЕНИЕ ТабСогласованиеБР_Э1 КАК ТабСогласованиеБР_Э1
+		ПО ТабЗаводы.Организация = ТабСогласованиеБР_Э1.Организация
+		ЛЕВОЕ СОЕДИНЕНИЕ ТабСогласованиеПЗ КАК ТабСогласованиеПЗ
+		ПО ТабЗаводы.Организация = ТабСогласованиеПЗ.Организация
+		ЛЕВОЕ СОЕДИНЕНИЕ Документ.ит_ПланЗакупок КАК ит_ПланЗакупок
+		ПО ТабЗаводы.Организация = ит_ПланЗакупок.Организация
+			И (ит_ПланЗакупок.МесяцПланирования МЕЖДУ НАЧАЛОПЕРИОДА(&amp;МесяцПланирования, МЕСЯЦ) И КОНЕЦПЕРИОДА(&amp;МесяцПланирования, МЕСЯЦ))
+			И (ит_ПланЗакупок.Проведен)
+		ЛЕВОЕ СОЕДИНЕНИЕ ТабСогласованиеБР_Э2 КАК ТабСогласованиеБР_Э2
+		ПО ТабЗаводы.Организация = ТабСогласованиеБР_Э2.Организация
+
+СГРУППИРОВАТЬ ПО
+	ТабЗаводы.Завод,
+	ЕСТЬNULL(ТабСогласованиеБР_Э1.ДатаПоступленияНаСогласование, "-"),
+	ЕСТЬNULL(ТабСогласованиеПЗ.ДатаПоступленияНаСогласование, "-"),
+	ЕСТЬNULL(ТабСогласованиеБР_Э2.ДатаПоступленияНаСогласование, "-"),
+	ЕСТЬNULL(ВЫБОР
+			КОГДА ТабСогласованиеБР_Э2.Пользователь = ЗНАЧЕНИЕ(Справочник.Пользователи.ПустаяСсылка)
+					ИЛИ ТабСогласованиеБР_Э2.Статус = ЗНАЧЕНИЕ(Справочник.СтатусыДокументов.Утверждено)
+				ТОГДА ТабСогласованиеБР_Э2.Статус
+			ИНАЧЕ ТабСогласованиеБР_Э2.Роль
+		КОНЕЦ, "-"),
+	ЕСТЬNULL(ВЫБОР
+			КОГДА ит_ПланЗакупок.ДатаЗаполнения = ДАТАВРЕМЯ(1, 1, 1)
+				ТОГДА "-"
+			ИНАЧЕ ит_ПланЗакупок.ДатаЗаполнения
+		КОНЕЦ, "-")</query>
+	</dataSet>
+	<parameter>
+		<name>МесяцПланирования</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Месяц планирования</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Завод</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>БР (1 этап)</v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ДатаПодготовкиБР1</dcsset:field>
+						<dcsset:lwsTitle>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Дата подготовки</v8:content>
+							</v8:item>
+						</dcsset:lwsTitle>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ТекущееСостояниеСогласованияБР1</dcsset:field>
+						<dcsset:lwsTitle>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Текущее состояние согласования</v8:content>
+							</v8:item>
+						</dcsset:lwsTitle>
+					</dcsset:item>
+					<dcsset:placement>Auto</dcsset:placement>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>БР (2 этап)</v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ДатаПодготовкиБР2</dcsset:field>
+						<dcsset:lwsTitle>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Дата подготовки</v8:content>
+							</v8:item>
+						</dcsset:lwsTitle>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ТекущееСостояниеСогласованияБР2</dcsset:field>
+						<dcsset:lwsTitle>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Текущее состояние согласования</v8:content>
+							</v8:item>
+						</dcsset:lwsTitle>
+					</dcsset:item>
+					<dcsset:placement>Auto</dcsset:placement>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ПЗ</v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ДатаКонкурентнойПроработки</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ДатаПодготовкиПЗ</dcsset:field>
+						<dcsset:lwsTitle>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Дата подготовки</v8:content>
+							</v8:item>
+						</dcsset:lwsTitle>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ТекущееСостояниеСогласованияПЗ</dcsset:field>
+						<dcsset:lwsTitle>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Текущее состояние согласования</v8:content>
+							</v8:item>
+						</dcsset:lwsTitle>
+					</dcsset:item>
+					<dcsset:placement>Auto</dcsset:placement>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>МесяцПланирования</dcscor:parameter>
+					<dcscor:value xsi:type="v8:StandardBeginningDate">
+						<v8:variant xsi:type="v8:StandardBeginningDateVariant">BeginningOfNextMonth</v8:variant>
+					</dcscor:value>
+					<dcsset:userSettingID>4cb757bf-677d-4a87-817d-30c51bb95641</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:conditionalAppearance>
+				<dcsset:item>
+					<dcsset:selection>
+						<dcsset:item>
+							<dcsset:field>ДатаПодготовкиБР1</dcsset:field>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:field>ТекущееСостояниеСогласованияБР1</dcsset:field>
+						</dcsset:item>
+					</dcsset:selection>
+					<dcsset:filter>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ТекущееСостояниеСогласованияБР1</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.СтатусыДокументов.Утверждено</dcsset:right>
+						</dcsset:item>
+					</dcsset:filter>
+					<dcsset:appearance>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>ЦветФона</dcscor:parameter>
+							<dcscor:value xsi:type="v8ui:Color">web:MediumGreen</dcscor:value>
+						</dcscor:item>
+					</dcsset:appearance>
+				</dcsset:item>
+				<dcsset:item>
+					<dcsset:selection>
+						<dcsset:item>
+							<dcsset:field>ДатаПодготовкиБР2</dcsset:field>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:field>ТекущееСостояниеСогласованияБР2</dcsset:field>
+						</dcsset:item>
+					</dcsset:selection>
+					<dcsset:filter>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ТекущееСостояниеСогласованияБР2</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.СтатусыДокументов.Утверждено</dcsset:right>
+						</dcsset:item>
+					</dcsset:filter>
+					<dcsset:appearance>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>ЦветФона</dcscor:parameter>
+							<dcscor:value xsi:type="v8ui:Color">web:MediumGreen</dcscor:value>
+						</dcscor:item>
+					</dcsset:appearance>
+				</dcsset:item>
+				<dcsset:item>
+					<dcsset:selection>
+						<dcsset:item>
+							<dcsset:field>ДатаПодготовкиПЗ</dcsset:field>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:field>ТекущееСостояниеСогласованияПЗ</dcsset:field>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:field>ДатаКонкурентнойПроработки</dcsset:field>
+						</dcsset:item>
+					</dcsset:selection>
+					<dcsset:filter>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ТекущееСостояниеСогласованияПЗ</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.СтатусыДокументов.Утверждено</dcsset:right>
+						</dcsset:item>
+					</dcsset:filter>
+					<dcsset:appearance>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>ЦветФона</dcscor:parameter>
+							<dcscor:value xsi:type="v8ui:Color">web:MediumGreen</dcscor:value>
+						</dcscor:item>
+					</dcsset:appearance>
+				</dcsset:item>
+				<dcsset:item>
+					<dcsset:selection>
+						<dcsset:item>
+							<dcsset:field>ДатаПодготовкиБР1</dcsset:field>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:field>ТекущееСостояниеСогласованияБР1</dcsset:field>
+						</dcsset:item>
+					</dcsset:selection>
+					<dcsset:filter>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ТекущееСостояниеСогласованияБР1</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.СтатусыДокументов.Отклонено</dcsset:right>
+						</dcsset:item>
+					</dcsset:filter>
+					<dcsset:appearance>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>ЦветФона</dcscor:parameter>
+							<dcscor:value xsi:type="v8ui:Color">web:Pink</dcscor:value>
+						</dcscor:item>
+					</dcsset:appearance>
+				</dcsset:item>
+				<dcsset:item>
+					<dcsset:selection>
+						<dcsset:item>
+							<dcsset:field>ДатаПодготовкиБР2</dcsset:field>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:field>ТекущееСостояниеСогласованияБР2</dcsset:field>
+						</dcsset:item>
+					</dcsset:selection>
+					<dcsset:filter>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ТекущееСостояниеСогласованияБР2</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.СтатусыДокументов.Отклонено</dcsset:right>
+						</dcsset:item>
+					</dcsset:filter>
+					<dcsset:appearance>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>ЦветФона</dcscor:parameter>
+							<dcscor:value xsi:type="v8ui:Color">web:Pink</dcscor:value>
+						</dcscor:item>
+					</dcsset:appearance>
+				</dcsset:item>
+				<dcsset:item>
+					<dcsset:selection>
+						<dcsset:item>
+							<dcsset:field>ДатаПодготовкиПЗ</dcsset:field>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:field>ТекущееСостояниеСогласованияПЗ</dcsset:field>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:field>ДатаКонкурентнойПроработки</dcsset:field>
+						</dcsset:item>
+					</dcsset:selection>
+					<dcsset:filter>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ТекущееСостояниеСогласованияПЗ</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.СтатусыДокументов.Отклонено</dcsset:right>
+						</dcsset:item>
+					</dcsset:filter>
+					<dcsset:appearance>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>ЦветФона</dcscor:parameter>
+							<dcscor:value xsi:type="v8ui:Color">web:Pink</dcscor:value>
+						</dcscor:item>
+					</dcsset:appearance>
+				</dcsset:item>
+			</dcsset:conditionalAppearance>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>МакетОформления</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">Арктика</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьПараметрыДанных</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьОтбор</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

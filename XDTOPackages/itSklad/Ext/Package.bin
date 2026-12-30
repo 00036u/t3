@@ -1,0 +1,27 @@
+﻿<package xmlns="http://v8.1c.ru/8.1/xdto" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" targetNamespace="itSklad">
+	<valueType name="Код" base="xs:string" variety="Atomic" maxLength="20"/>
+	<valueType name="Наименование" base="xs:string" variety="Atomic" maxLength="300"/>
+	<valueType name="Месяц" base="xs:dateTime" variety="Atomic"/>
+	<valueType name="Число" base="xs:double" variety="Atomic"/>
+	<objectType name="ОборотыТМЦ">
+		<property xmlns:d3p1="itSklad" name="КодТМЦ" type="d3p1:Код"/>
+		<property xmlns:d3p1="itSklad" name="НаименованиеТМЦ" type="d3p1:Наименование"/>
+		<property xmlns:d3p1="itSklad" name="Период" type="d3p1:Месяц"/>
+		<property xmlns:d3p1="itSklad" name="Завод" type="d3p1:Код"/>
+		<property xmlns:d3p1="itSklad" name="Контрагент" type="d3p1:Наименование" nillable="true"/>
+		<property xmlns:d3p1="itSklad" name="КонтрагентИНН" type="d3p1:Код" nillable="true"/>
+		<property xmlns:d3p1="itSklad" name="КоличествоЗакупки" type="d3p1:Число" nillable="true"/>
+		<property xmlns:d3p1="itSklad" name="СуммаЗакупки" type="d3p1:Число" nillable="true"/>
+		<property xmlns:d3p1="itSklad" name="КоличествоСписания" type="d3p1:Число" nillable="true"/>
+		<property xmlns:d3p1="itSklad" name="СуммаСписания" type="d3p1:Число" nillable="true"/>
+		<property xmlns:d3p1="itSklad" name="КоличествоОстаток" type="d3p1:Число" nillable="true"/>
+		<property xmlns:d3p1="itSklad" name="СуммаОстаток" type="d3p1:Число" nillable="true"/>
+		<property xmlns:d3p1="itSklad" name="УИД" type="d3p1:Наименование"/>
+		<property xmlns:d3p1="itSklad" name="Операция" type="d3p1:Наименование" nillable="true"/>
+		<property xmlns:d3p1="itSklad" name="Счет" type="d3p1:Наименование" nillable="true"/>
+		<property xmlns:d3p1="itSklad" name="Единица" type="d3p1:Наименование"/>
+	</objectType>
+	<objectType name="ТаблицаОборотовТМЦ">
+		<property xmlns:d3p1="itSklad" name="СтрокаОборотовТМЦ" type="d3p1:ОборотыТМЦ" lowerBound="0" upperBound="-1"/>
+	</objectType>
+</package>

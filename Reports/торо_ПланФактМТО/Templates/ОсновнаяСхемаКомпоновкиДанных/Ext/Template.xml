@@ -1,0 +1,552 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Количество</dataPath>
+			<field>Количество</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Номенклатура</dataPath>
+			<field>Номенклатура</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Номенклатура</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Сравнение</dataPath>
+			<field>Сравнение</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сравнение</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОбъектРемонта</dataPath>
+			<field>ОбъектРемонта</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>РемонтыОборудования_ID</dataPath>
+			<field>РемонтыОборудования_ID</field>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ВЫБОР
+		КОГДА торо_ПлановыеМатериальныеЗатратыРемонтныхРабот.Номенклатура ЕСТЬ NULL 
+			ТОГДА торо_ФактическиеМатериальныеЗатратыРемонтныхРабот.Номенклатура
+		ИНАЧЕ торо_ПлановыеМатериальныеЗатратыРемонтныхРабот.Номенклатура
+	КОНЕЦ КАК Номенклатура,
+	СУММА(ЕСТЬNULL(торо_ПлановыеМатериальныеЗатратыРемонтныхРабот.Количество, 0)) КАК ПлановоеКоличество,
+	СУММА(ЕСТЬNULL(торо_ФактическиеМатериальныеЗатратыРемонтныхРабот.Количество, 0)) КАК ФактическоеКоличество,
+	ВЫБОР
+		КОГДА торо_ПлановыеМатериальныеЗатратыРемонтныхРабот.ID ЕСТЬ NULL 
+			ТОГДА торо_ФактическиеМатериальныеЗатратыРемонтныхРабот.ID
+		ИНАЧЕ торо_ПлановыеМатериальныеЗатратыРемонтныхРабот.ID
+	КОНЕЦ КАК ID,
+	ВЫБОР
+		КОГДА торо_ПлановыеМатериальныеЗатратыРемонтныхРабот.ID ЕСТЬ NULL 
+			ТОГДА торо_ФактическиеМатериальныеЗатратыРемонтныхРабот.РемонтыОборудования_ID
+		ИНАЧЕ торо_ПлановыеМатериальныеЗатратыРемонтныхРабот.РемонтыОборудования_ID
+	КОНЕЦ КАК РемонтыОборудования_ID,
+	(ВЫБОР
+		КОГДА торо_ПлановыеМатериальныеЗатратыРемонтныхРабот.Номенклатура ЕСТЬ NULL 
+			ТОГДА торо_ФактическиеМатериальныеЗатратыРемонтныхРабот.Номенклатура
+		ИНАЧЕ торо_ПлановыеМатериальныеЗатратыРемонтныхРабот.Номенклатура
+	КОНЕЦ).ЕдиницаХраненияОстатков КАК ЕдиницаИзмерения,
+	торо_ПлановыеМатериальныеЗатратыРемонтныхРабот.Период КАК ПлановыйПериод,
+	торо_ФактическиеМатериальныеЗатратыРемонтныхРабот.Период КАК ФактическийПериод,
+	"Материальные затраты" КАК ВидЗатрат,
+	&amp;УчитыватьЗатратыЗапчастей КАК УчитыватьЗатратыЗапчастей
+ПОМЕСТИТЬ ЗатратыПланФакт
+ИЗ
+	РегистрНакопления.торо_ПлановыеМатериальныеЗатратыРемонтныхРабот КАК торо_ПлановыеМатериальныеЗатратыРемонтныхРабот
+		ПОЛНОЕ СОЕДИНЕНИЕ РегистрНакопления.торо_ФактическиеМатериальныеЗатратыРемонтныхРабот КАК торо_ФактическиеМатериальныеЗатратыРемонтныхРабот
+		ПО торо_ПлановыеМатериальныеЗатратыРемонтныхРабот.ID = торо_ФактическиеМатериальныеЗатратыРемонтныхРабот.ID
+			И торо_ПлановыеМатериальныеЗатратыРемонтныхРабот.РемонтыОборудования_ID = торо_ФактическиеМатериальныеЗатратыРемонтныхРабот.РемонтыОборудования_ID
+			И торо_ПлановыеМатериальныеЗатратыРемонтныхРабот.Номенклатура = торо_ФактическиеМатериальныеЗатратыРемонтныхРабот.Номенклатура
+{ГДЕ
+	(торо_ПлановыеМатериальныеЗатратыРемонтныхРабот.Период МЕЖДУ &amp;НачалоПериода И ВЫБОР
+				КОГДА &amp;КонецПериода = ДАТАВРЕМЯ(1, 1, 1)
+					ТОГДА ДАТАВРЕМЯ(3999, 12, 31)
+				ИНАЧЕ &amp;КонецПериода
+			КОНЕЦ
+			ИЛИ торо_ФактическиеМатериальныеЗатратыРемонтныхРабот.Период МЕЖДУ &amp;НачалоПериода И ВЫБОР
+				КОГДА &amp;КонецПериода = ДАТАВРЕМЯ(1, 1, 1)
+					ТОГДА ДАТАВРЕМЯ(3999, 12, 31)
+				ИНАЧЕ &amp;КонецПериода
+			КОНЕЦ)}
+
+СГРУППИРОВАТЬ ПО
+	ВЫБОР
+		КОГДА торо_ПлановыеМатериальныеЗатратыРемонтныхРабот.ID ЕСТЬ NULL 
+			ТОГДА торо_ФактическиеМатериальныеЗатратыРемонтныхРабот.ID
+		ИНАЧЕ торо_ПлановыеМатериальныеЗатратыРемонтныхРабот.ID
+	КОНЕЦ,
+	ВЫБОР
+		КОГДА торо_ПлановыеМатериальныеЗатратыРемонтныхРабот.ID ЕСТЬ NULL 
+			ТОГДА торо_ФактическиеМатериальныеЗатратыРемонтныхРабот.РемонтыОборудования_ID
+		ИНАЧЕ торо_ПлановыеМатериальныеЗатратыРемонтныхРабот.РемонтыОборудования_ID
+	КОНЕЦ,
+	ВЫБОР
+		КОГДА торо_ПлановыеМатериальныеЗатратыРемонтныхРабот.Номенклатура ЕСТЬ NULL 
+			ТОГДА торо_ФактическиеМатериальныеЗатратыРемонтныхРабот.Номенклатура
+		ИНАЧЕ торо_ПлановыеМатериальныеЗатратыРемонтныхРабот.Номенклатура
+	КОНЕЦ,
+	(ВЫБОР
+		КОГДА торо_ПлановыеМатериальныеЗатратыРемонтныхРабот.Номенклатура ЕСТЬ NULL 
+			ТОГДА торо_ФактическиеМатериальныеЗатратыРемонтныхРабот.Номенклатура
+		ИНАЧЕ торо_ПлановыеМатериальныеЗатратыРемонтныхРабот.Номенклатура
+	КОНЕЦ).ЕдиницаХраненияОстатков,
+	торо_ПлановыеМатериальныеЗатратыРемонтныхРабот.Период,
+	торо_ФактическиеМатериальныеЗатратыРемонтныхРабот.Период
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	ВЫБОР
+		КОГДА торо_ПлановыеЗатратыЗапчастей.Номенклатура ЕСТЬ NULL 
+			ТОГДА торо_ФактическиеЗатратыЗапчастей.Номенклатура
+		ИНАЧЕ торо_ПлановыеЗатратыЗапчастей.Номенклатура
+	КОНЕЦ,
+	СУММА(ЕСТЬNULL(торо_ПлановыеЗатратыЗапчастей.Количество, 0)),
+	СУММА(ЕСТЬNULL(торо_ФактическиеЗатратыЗапчастей.Количество, 0)),
+	NULL,
+	ВЫБОР
+		КОГДА торо_ПлановыеЗатратыЗапчастей.РемонтыОборудования_ID ЕСТЬ NULL 
+			ТОГДА торо_ФактическиеЗатратыЗапчастей.РемонтыОборудования_ID
+		ИНАЧЕ торо_ПлановыеЗатратыЗапчастей.РемонтыОборудования_ID
+	КОНЕЦ,
+	(ВЫБОР
+		КОГДА торо_ПлановыеЗатратыЗапчастей.Номенклатура ЕСТЬ NULL 
+			ТОГДА торо_ФактическиеЗатратыЗапчастей.Номенклатура
+		ИНАЧЕ торо_ПлановыеЗатратыЗапчастей.Номенклатура
+	КОНЕЦ).ЕдиницаХраненияОстатков,
+	торо_ПлановыеЗатратыЗапчастей.Период,
+	торо_ФактическиеЗатратыЗапчастей.Период,
+	"Затраты запчастей",
+	&amp;УчитыватьЗатратыЗапчастей
+ИЗ
+	РегистрНакопления.торо_ПлановыеЗатратыЗапчастей КАК торо_ПлановыеЗатратыЗапчастей
+		ПОЛНОЕ СОЕДИНЕНИЕ РегистрНакопления.торо_ФактическиеЗатратыЗапчастей КАК торо_ФактическиеЗатратыЗапчастей
+		ПО торо_ПлановыеЗатратыЗапчастей.РемонтыОборудования_ID = торо_ФактическиеЗатратыЗапчастей.РемонтыОборудования_ID
+			И торо_ПлановыеЗатратыЗапчастей.Номенклатура = торо_ФактическиеЗатратыЗапчастей.Номенклатура
+ГДЕ
+	&amp;УчитыватьЗатратыЗапчастей = ИСТИНА
+{ГДЕ
+	(торо_ПлановыеЗатратыЗапчастей.Период МЕЖДУ &amp;НачалоПериода И ВЫБОР
+				КОГДА &amp;КонецПериода = ДАТАВРЕМЯ(1, 1, 1)
+					ТОГДА ДАТАВРЕМЯ(3999, 12, 31)
+				ИНАЧЕ &amp;КонецПериода
+			КОНЕЦ
+			ИЛИ торо_ФактическиеЗатратыЗапчастей.Период МЕЖДУ &amp;НачалоПериода И ВЫБОР
+				КОГДА &amp;КонецПериода = ДАТАВРЕМЯ(1, 1, 1)
+					ТОГДА ДАТАВРЕМЯ(3999, 12, 31)
+				ИНАЧЕ &amp;КонецПериода
+			КОНЕЦ)}
+
+СГРУППИРОВАТЬ ПО
+	ВЫБОР
+		КОГДА торо_ПлановыеЗатратыЗапчастей.РемонтыОборудования_ID ЕСТЬ NULL 
+			ТОГДА торо_ФактическиеЗатратыЗапчастей.РемонтыОборудования_ID
+		ИНАЧЕ торо_ПлановыеЗатратыЗапчастей.РемонтыОборудования_ID
+	КОНЕЦ,
+	ВЫБОР
+		КОГДА торо_ПлановыеЗатратыЗапчастей.Номенклатура ЕСТЬ NULL 
+			ТОГДА торо_ФактическиеЗатратыЗапчастей.Номенклатура
+		ИНАЧЕ торо_ПлановыеЗатратыЗапчастей.Номенклатура
+	КОНЕЦ,
+	(ВЫБОР
+		КОГДА торо_ПлановыеЗатратыЗапчастей.Номенклатура ЕСТЬ NULL 
+			ТОГДА торо_ФактическиеЗатратыЗапчастей.Номенклатура
+		ИНАЧЕ торо_ПлановыеЗатратыЗапчастей.Номенклатура
+	КОНЕЦ).ЕдиницаХраненияОстатков,
+	торо_ПлановыеЗатратыЗапчастей.Период,
+	торо_ФактическиеЗатратыЗапчастей.Период
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	МАКСИМУМ(ЦеныНоменклатуры.Период) КАК ПлановыйПериод,
+	МАКСИМУМ(ЦеныНоменклатуры1.Период) КАК ФактическийПериод,
+	ЗатратыПланФакт.РемонтыОборудования_ID,
+	ЗатратыПланФакт.ЕдиницаИзмерения,
+	ЗатратыПланФакт.Номенклатура,
+	Константы.торо_ТипЦеныДляРасчетаСебестоимостиРемонта
+ПОМЕСТИТЬ ПлановыйФактическиеПериодыИзРегистра
+ИЗ
+	ЗатратыПланФакт КАК ЗатратыПланФакт
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ЦеныНоменклатуры КАК ЦеныНоменклатуры
+		ПО ЗатратыПланФакт.ПлановыйПериод &gt;= ЦеныНоменклатуры.Период
+			И ЗатратыПланФакт.Номенклатура = ЦеныНоменклатуры.Номенклатура
+			И ЗатратыПланФакт.ЕдиницаИзмерения = ЦеныНоменклатуры.ЕдиницаИзмерения
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ЦеныНоменклатуры КАК ЦеныНоменклатуры1
+		ПО ЗатратыПланФакт.ФактическийПериод &gt;= ЦеныНоменклатуры1.Период
+			И ЗатратыПланФакт.ЕдиницаИзмерения = ЦеныНоменклатуры1.ЕдиницаИзмерения
+			И ЗатратыПланФакт.Номенклатура = ЦеныНоменклатуры1.Номенклатура
+		ЛЕВОЕ СОЕДИНЕНИЕ Константы КАК Константы
+		ПО (ИСТИНА)
+
+СГРУППИРОВАТЬ ПО
+	ЗатратыПланФакт.РемонтыОборудования_ID,
+	ЗатратыПланФакт.ЕдиницаИзмерения,
+	ЗатратыПланФакт.Номенклатура,
+	Константы.торо_ТипЦеныДляРасчетаСебестоимостиРемонта
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ЕСТЬNULL(ЦеныНоменклатуры.Цена, 0) КАК ПлановаяЦена,
+	ЕСТЬNULL(ЦеныНоменклатуры1.Цена, 0) КАК ФактическаяЦена,
+	ПлановыйФактическиеПериодыИзРегистра.РемонтыОборудования_ID,
+	ПлановыйФактическиеПериодыИзРегистра.Номенклатура
+ПОМЕСТИТЬ ЦенаПланФакт
+ИЗ
+	ПлановыйФактическиеПериодыИзРегистра КАК ПлановыйФактическиеПериодыИзРегистра
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ЦеныНоменклатуры КАК ЦеныНоменклатуры
+		ПО ПлановыйФактическиеПериодыИзРегистра.ПлановыйПериод = ЦеныНоменклатуры.Период
+			И ПлановыйФактическиеПериодыИзРегистра.ЕдиницаИзмерения = ЦеныНоменклатуры.ЕдиницаИзмерения
+			И ПлановыйФактическиеПериодыИзРегистра.торо_ТипЦеныДляРасчетаСебестоимостиРемонта = ЦеныНоменклатуры.ТипЦен
+			И ПлановыйФактическиеПериодыИзРегистра.Номенклатура = ЦеныНоменклатуры.Номенклатура
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ЦеныНоменклатуры КАК ЦеныНоменклатуры1
+		ПО ПлановыйФактическиеПериодыИзРегистра.ФактическийПериод = ЦеныНоменклатуры1.Период
+			И ПлановыйФактическиеПериодыИзРегистра.ЕдиницаИзмерения = ЦеныНоменклатуры1.ЕдиницаИзмерения
+			И ПлановыйФактическиеПериодыИзРегистра.торо_ТипЦеныДляРасчетаСебестоимостиРемонта = ЦеныНоменклатуры1.ТипЦен
+			И ПлановыйФактическиеПериодыИзРегистра.Номенклатура = ЦеныНоменклатуры1.Номенклатура
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ РАЗЛИЧНЫЕ
+	ЗатратыПланФакт.Номенклатура,
+	ЗатратыПланФакт.РемонтыОборудования_ID,
+	торо_Ремонты.ОбъектРемонта,
+	торо_Ремонты.ВидРемонта КАК ВидРемонта,
+	торо_Ремонты.Регистратор КАК ДокументИсточник,
+	торо_Ремонты.ДатаНачалаПлан КАК ДатаНачалаПлан,
+	СУММА(ЗатратыПланФакт.ПлановоеКоличество * ЦенаПланФакт.ПлановаяЦена) КАК ПлановаяСумма,
+	СУММА(ЗатратыПланФакт.ФактическоеКоличество * ЦенаПланФакт.ФактическаяЦена) КАК ФактическаяСумма,
+	СУММА(ЕСТЬNULL(ЗатратыПланФакт.ФактическоеКоличество * ЦенаПланФакт.ФактическаяЦена, 0) - ЕСТЬNULL(ЗатратыПланФакт.ПлановоеКоличество * ЦенаПланФакт.ПлановаяЦена, 0)) КАК СравнениеПланаФакта
+ПОМЕСТИТЬ ПланФактМТО
+ИЗ
+	ЗатратыПланФакт КАК ЗатратыПланФакт
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.торо_Ремонты КАК торо_Ремонты
+		ПО ЗатратыПланФакт.РемонтыОборудования_ID = торо_Ремонты.ID
+			И (торо_Ремонты.Регистратор ССЫЛКА Документ.торо_ПланГрафикРемонта
+				ИЛИ торо_Ремонты.Регистратор ССЫЛКА Документ.торо_ВыявленныеДефекты
+				ИЛИ торо_Ремонты.Регистратор ССЫЛКА Документ.торо_Предписание)
+		ЛЕВОЕ СОЕДИНЕНИЕ ЦенаПланФакт КАК ЦенаПланФакт
+		ПО ЗатратыПланФакт.РемонтыОборудования_ID = ЦенаПланФакт.РемонтыОборудования_ID
+			И ЗатратыПланФакт.Номенклатура = ЦенаПланФакт.Номенклатура
+
+СГРУППИРОВАТЬ ПО
+	ЗатратыПланФакт.Номенклатура,
+	ЗатратыПланФакт.РемонтыОборудования_ID,
+	торо_Ремонты.ОбъектРемонта,
+	торо_Ремонты.ВидРемонта,
+	торо_Ремонты.Регистратор,
+	торо_Ремонты.ДатаНачалаПлан
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ПланФактМТО.Номенклатура КАК Номенклатура,
+	ПланФактМТО.РемонтыОборудования_ID,
+	ПланФактМТО.ОбъектРемонта,
+	ПланФактМТО.ВидРемонта,
+	ПланФактМТО.ДокументИсточник,
+	ПланФактМТО.ДатаНачалаПлан,
+	ВЫБОР
+		КОГДА ПланФактМТО.ПлановаяСумма &gt; 0
+				И ПланФактМТО.СравнениеПланаФакта / ПланФактМТО.ПлановаяСумма &lt;= 0.1
+				И ПланФактМТО.СравнениеПланаФакта / ПланФактМТО.ПлановаяСумма &gt;= -0.1
+			ТОГДА "Ремонт выполнен в пределах лимита"
+		КОГДА ПланФактМТО.ПлановаяСумма = 0
+				ИЛИ ПланФактМТО.СравнениеПланаФакта / ПланФактМТО.ПлановаяСумма &lt; -0.1
+			ТОГДА "Превышение лимита"
+		ИНАЧЕ "Экономия лимита"
+	КОНЕЦ КАК СравнениеПланаФакта,
+	1 КАК Количество
+ПОМЕСТИТЬ ОтклонениеОтПланаМТО
+ИЗ
+	ПланФактМТО КАК ПланФактМТО
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ЕСТЬNULL(ОтклонениеОтПланаМТО.Номенклатура, ЗНАЧЕНИЕ(Справочник.Номенклатура.ПустаяСсылка)) КАК Номенклатура,
+	ЕСТЬNULL(ОтклонениеОтПланаМТО.ОбъектРемонта, ЗНАЧЕНИЕ(Справочник.торо_ОбъектыРемонта.ПустаяСсылка)) КАК ОбъектРемонта,
+	ЕСТЬNULL(ОтклонениеОтПланаМТО.РемонтыОборудования_ID, "") КАК РемонтыОборудования_ID,
+	ВложенныйЗапрос.СравнениеПланаФакта КАК Сравнение,
+	ЕСТЬNULL(ОтклонениеОтПланаМТО.Количество, 0) КАК Количество
+ИЗ
+	(ВЫБРАТЬ
+		"Ремонт выполнен в пределах лимита" КАК СравнениеПланаФакта
+	
+	ОБЪЕДИНИТЬ ВСЕ
+	
+	ВЫБРАТЬ
+		"Превышение лимита"
+	
+	ОБЪЕДИНИТЬ ВСЕ
+	
+	ВЫБРАТЬ
+		"Экономия лимита") КАК ВложенныйЗапрос
+		ЛЕВОЕ СОЕДИНЕНИЕ ОтклонениеОтПланаМТО КАК ОтклонениеОтПланаМТО
+		ПО ВложенныйЗапрос.СравнениеПланаФакта = ОтклонениеОтПланаМТО.СравнениеПланаФакта
+
+УПОРЯДОЧИТЬ ПО
+	Сравнение</query>
+	</dataSet>
+	<totalField>
+		<dataPath>Количество</dataPath>
+		<expression>Сумма(Количество)</expression>
+	</totalField>
+	<parameter>
+		<name>Период</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>v8:StandardPeriod</v8:Type>
+		</valueType>
+		<value xsi:type="v8:StandardPeriod">
+			<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+			<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+			<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+		</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>КонецПериода</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Конец периода</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>Date</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>НачалоПериода</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Начало периода</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>УчитыватьЗатратыЗапчастей</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Учитывать затраты запчастей</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:boolean</v8:Type>
+		</valueType>
+		<value xsi:type="xs:boolean">false</value>
+		<useRestriction>true</useRestriction>
+		<expression>&amp;УчитыватьЗапчастиПольз</expression>
+	</parameter>
+	<parameter>
+		<name>УчитыватьЗапчастиПольз</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Учитывать ззатраты запчастей</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:boolean</v8:Type>
+		</valueType>
+		<value xsi:type="xs:boolean">false</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ЗаявкаНаРемонт</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Номенклатура</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СравнениеПланаФакта</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Количество</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ПлановаяСумма</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ФактическаяСумма</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Период</dcscor:parameter>
+					<dcscor:value xsi:type="v8:StandardPeriod">
+						<v8:variant xsi:type="v8:StandardPeriodVariant">ThisQuarter</v8:variant>
+					</dcscor:value>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:conditionalAppearance>
+				<dcsset:item>
+					<dcsset:selection>
+						<dcsset:item>
+							<dcsset:field>Сравнение</dcsset:field>
+						</dcsset:item>
+					</dcsset:selection>
+					<dcsset:filter>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Сравнение</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:string">Привышение лимита</dcsset:right>
+						</dcsset:item>
+					</dcsset:filter>
+					<dcsset:appearance>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>ЦветВДиаграмме</dcscor:parameter>
+							<dcscor:value xsi:type="v8ui:Color">style:SpecialTextColor</dcscor:value>
+						</dcscor:item>
+					</dcsset:appearance>
+				</dcsset:item>
+				<dcsset:item>
+					<dcsset:selection>
+						<dcsset:item>
+							<dcsset:field>Сравнение</dcsset:field>
+						</dcsset:item>
+					</dcsset:selection>
+					<dcsset:filter>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Сравнение</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:string">Экономия лимита</dcsset:right>
+						</dcsset:item>
+					</dcsset:filter>
+					<dcsset:appearance>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>ЦветВДиаграмме</dcscor:parameter>
+							<dcscor:value xsi:type="v8ui:Color">web:Yellow</dcscor:value>
+						</dcscor:item>
+					</dcsset:appearance>
+				</dcsset:item>
+				<dcsset:item>
+					<dcsset:selection>
+						<dcsset:item>
+							<dcsset:field>Сравнение</dcsset:field>
+						</dcsset:item>
+					</dcsset:selection>
+					<dcsset:filter>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Сравнение</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:string">Ремонт выполнен в пределах лимита</dcsset:right>
+						</dcsset:item>
+					</dcsset:filter>
+					<dcsset:appearance>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>ЦветВДиаграмме</dcscor:parameter>
+							<dcscor:value xsi:type="v8ui:Color">web:Chartreuse</dcscor:value>
+						</dcscor:item>
+					</dcsset:appearance>
+				</dcsset:item>
+			</dcsset:conditionalAppearance>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьЗаголовок</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">Output</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Заголовок</dcscor:parameter>
+					<dcscor:value xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>План-факт МТО</v8:content>
+						</v8:item>
+					</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemChart">
+				<dcsset:series>
+					<dcsset:groupItems>
+						<dcsset:item xsi:type="dcsset:GroupItemField">
+							<dcsset:field>Сравнение</dcsset:field>
+							<dcsset:groupType>Items</dcsset:groupType>
+							<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+							<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+							<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+						</dcsset:item>
+					</dcsset:groupItems>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+					</dcsset:selection>
+				</dcsset:series>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>Количество</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:outputParameters>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ТипДиаграммы</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:ChartType">Pie3D</dcscor:value>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>ТипДиаграммы.ВидПодписей</dcscor:parameter>
+							<dcscor:value xsi:type="v8ui:ChartLabelType">Percent</dcscor:value>
+						</dcscor:item>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>ТипДиаграммы.Окантовка</dcscor:parameter>
+							<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+						</dcscor:item>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>ТипДиаграммы.Градиент</dcscor:parameter>
+							<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+						</dcscor:item>
+					</dcscor:item>
+				</dcsset:outputParameters>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>
